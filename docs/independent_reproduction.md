@@ -19,7 +19,7 @@ bash scripts/reproduce.sh
 - provjeri da u release tree nema privatnih ključeva;
 - pokrene 25 unit testova.
 
-Ako sve prođe: `ok: true`, `valid_mandates: 10`, `lumi: {ok: true, n_runs: 32, sig_ok: 32}`, `25/25 OK`.
+Ako sve prođe: `ok: true`, `valid_mandates: 10`, `lumi: {ok: true, n_runs: 32, sig_ok: 32}`, `37/37 OK` (current v1.4; 25/25 at v1.0 candidate milestone).
 Ovo je već testirano na čistoj kopiji staging tree-a (`/tmp/opencode/thirdparty_check`).
 
 ## Nivo 2 — ponovno pokretanje modela (GPU, opciono, teže)
@@ -33,3 +33,9 @@ Ako želiš da nezavisna strana **ponovo izvrši inferenciju** (ne samo verifiku
 
 **Za objavu v1.0 kandidata Nivo 1 je dovoljan i obavezan; Nivo 2 je opciona eksterna validacija.**
 Ne moraš uključivati sopstvenu grafiku za Nivo 1.
+
+
+## Current check (v1.4, clean linux3 without `/root/gamaos` or `cbor2`)
+
+`bash scripts/reproduce.sh` → validator `ok: true` (LUMI 32/32, online 32/32 + attestation, local SCITT 32/32,
+external TS anchor leaf 95094 + 32 statements leaves 95095–95126), `verify_clean` `ok: true`, **37/37 tests OK**.

@@ -1,4 +1,4 @@
-# Pre-publication checklist — v1.0 candidate (2026-12-30)
+# Publication checklist — v1.4.1 (updated 2026-12-30)
 
 ## Done (technical)
 
@@ -13,18 +13,18 @@
 - [x] Provenance: raw JSON sha256 + SLURM job ids + sacct resource evidence (dev-g, gpu:mi250:1, AllocCPUS 8, no CPU partition).
 - [x] HUDERIA draft mapping + explicit non-certification claim (`docs/huderia-mapping.md`).
 - [x] Release gate + manifest (`reports/release_gate_v1.0.md`, `release_manifest.json`).
-- [x] Sanitized staging tree rebuilt (`dist/gama-assurance-v1.0-candidate/`, 145 files, no private keys).
-- [x] Clean-copy check of staging: `validate_bundle.py` ok (32/32 sigs) + 25/25 unit tests pass.
+- [x] Sanitized staging tree rebuilt (`dist/gama-assurance-v1.0-candidate/`, 234 files, no private keys).
+- [x] Clean-copy check of staging: `validate_bundle.py` ok (all sections) + **37/37** unit tests pass.
 - [x] Pre-publication audit ok (`reports/prepublication_audit.json`): validator, raw hashes, heldout manifest, release manifest, release key, staging hygiene.
 - [x] CPU-only independent verification script `scripts/reproduce.sh` + `scripts/verify_clean.py` (no GPU/private key) and docs `docs/independent_reproduction.md`.
 
 ## Open before public release (owner decisions/actions)
 
 - [x] License chosen: **Apache-2.0** for our bundle code/docs (`LICENSE`, `NOTICE`; base model also Apache-2.0).
-- [x] Public target published: GitHub `renatoschust-dot/gama-verifiable-agent-assurance` (tag `v1.0-candidate`),
+- [x] Public target published: GitHub `renatoschust-dot/gama-verifiable-agent-assurance` (latest tag `v1.4.1`; earlier tags retained),
   HF dataset `BH-Language-AI/gama-verifiable-agent-assurance`,
-  Zenodo concept DOI `10.5281/zenodo.25792299` (version DOIs under same concept; v1.0-candidate.1 `10.5281/zenodo.25792474`).
-- [x] Independent clean-machine checks: `oracle` (commit 354ac40) and `linux3` (no `/root/gamaos`) → initial failure found in adapters; fixed with self-contained fallback; linux3 now 25/25 OK (`reports/independent_reproduction.md`, tag `v1.0-candidate.1`). External human third party still optional.
+  Zenodo concept DOI `10.5281/zenodo.25792299` (latest archived version DOI `10.5281/zenodo.25795166` for v1.4).
+- [x] Independent clean-machine checks: `oracle` (commit 354ac40) and `linux3` (no `/root/gamaos`) → initial failure found in adapters; fixed with self-contained fallback; linux3 now 37/37 OK (`reports/independent_reproduction.md`, current `v1.4`; earlier milestone 25/25 at `v1.0-candidate.1`). External human third party still optional.
 - [x] v1.1 online event signing inside the LUMI GPU job (ephemeral job key) + release-key attestation (`reports/online_signing_v11.md`, job 24774042).
 - [ ] Production/HSM key or hardware attestation (current online key is ephemeral on compute node + post-job release attestation).
 - [x] Local SCITT-compatible transparency log layer: 32 signed statements, 32 signed Merkle inclusion receipts, signed checkpoint, validator + tests (`reports/scitt_transparency_v12.md`).

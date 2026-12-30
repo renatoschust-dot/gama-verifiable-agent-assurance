@@ -1,4 +1,4 @@
-# Candidate model×harness card (v1.0 candidate, 2026-12-30)
+# Candidate model×harness card (v1.4, 2026-12-30)
 
 ## Identity
 
@@ -26,6 +26,7 @@
 - Held-out run once after freeze (job 24771602); no post-hoc prompt/oracle changes.
 - Evidence bundle: `results/lumi_evidence/` — 32 runs, 32 signed hash-linked chains, validator + signatures OK.
 - Release key: public key `keys/release_ed25519.pub.pem`; private key held **outside** the release tree.
+- External SCITT registration (v1.3/v1.4): local log root anchored at public `witness.agentactioncapsule.org` (leaf 95094/tree 95095) and 32 COSE_Sign1 statements registered at leaves 95095–95126 (tree 95127); offline proofs verified 32/32. Open policy: inclusion, not issuer identity.
 - Provenance limitation: events signed post-run from saved LUMI raw JSON, not online inside the GPU job.
 
 ## Limitations / not claimed

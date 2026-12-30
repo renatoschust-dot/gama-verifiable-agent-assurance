@@ -1,5 +1,7 @@
 # Week 1 gate report (offline pilot, 2026-12-29)
 
+> Historical offline-pilot report; current published status is v1.4 (see README).
+
 ## Scope
 
 Validate the **Verifiable Agent Assurance** plumbing without GPU:

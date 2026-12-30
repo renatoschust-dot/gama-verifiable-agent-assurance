@@ -1,5 +1,7 @@
 # LUMI GPU baseline (2026-12-30)
 
+> Historical intermediate report; final held-out run: `reports/heldout_lumi.md`; replication: `reports/replication_lumi.md`; online signing: `reports/online_signing_v11.md`.
+
 - Job: **24766038** (`gama-assurance-9b`), partition **dev-g** (GPU), account **project_465003886**
 - Resources: `--nodes=1 --ntasks=1 --cpus-per-task=4 --gpus-per-node=1 --time=00:20:00`
   (no CPU partition, no CPU-only job; `--cpus-per-task=4` within LUMI GPU rule)

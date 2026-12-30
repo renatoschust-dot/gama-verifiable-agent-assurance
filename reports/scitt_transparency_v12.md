@@ -19,13 +19,13 @@ offline today: signed statements, Merkle inclusion receipts, signed checkpoint, 
     private key held outside repo at `/root/.config/gama-assurance/transparency_ed25519.pem`).
   - **32 signed inclusion receipts** (`receipts.jsonl`) with leaf index, Merkle proof, checkpoint binding.
 - `validate_bundle.py` now also validates `--scitt-dir` (`scitt: {ok: true, n_statements: 32,
-  n_receipts: 32, tree_size: 32, root_hash: …, checkpoint_sig_ok: true, external_ts_registered: false}`).
+  n_receipts: 32, tree_size: 32, root_hash: …, checkpoint_sig_ok: true, external_ts_registered: true}` (v1.2 originally false; v1.3+ external anchor registered).
 - Tests: `tests/test_scitt_bundle.py` (valid bundle, checkpoint signature, tampered statement,
-  tampered receipt) → total **33/33** tests.
+  tampered receipt); current total **37/37** tests including external TS verifier tests.
 - `verify_clean.py` / `reproduce.sh` check statements + receipts + Merkle proofs + root.
 
 ## What is NOT claimed
 
-- Not an external SCITT transparency service registration and not a SCITT conformance certificate.
+- v1.2 was local only; v1.3/v1.4 add external public TS anchor and 32 per-statement registrations (still not a conformance certificate).
 - Log is self-hosted; log key is software-held (not HSM); transparency service availability/SLA not claimed.
 - External witness/registration remains a future step.

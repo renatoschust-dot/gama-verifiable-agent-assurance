@@ -123,13 +123,13 @@ Raw: `results/lumi_toolloop_qwen35_9b.json`; report `reports/lumi_baseline.md`.
 Native Mujo format (`<tool_call><function=...>`) now parsed too. Results on 24 dev tasks:
 Qwen3.5-9B base **22/24 (91.67 %)**, AgentMujo v2d **22/24 (91.67 %)**, v2b 19/24 (79.17 %)
 under oracle v0.2 (`scripts/oracle_v02.py`); rescore table `results/rescore_v02.json`.
-Held-out 8 tasks still sealed. All LUMI runs: dev-g, 1×MI250X, `--cpus-per-task=4`, account 465003886.
+At this historical step held-out 8 was still sealed (final held-out run is below). All LUMI runs: dev-g, 1×MI250X, `--cpus-per-task=4`, account 465003886.
 
 ### `calc` tool + dev rerun (2026-12-30)
 Job 24771016 (`dev-g`, 1×MI250X, 4 CPUs, account 465003886) after adding AST-limited `calc`:
 Qwen3.5-9B base + calc **24/24 = 100 %** and AgentMujo v2d + calc **24/24 = 100 %** under oracle v0.2
 (v0.1: 22/24 and 20/24). Raw `results/lumi_toolloop_base_calc.json`, `results/lumi_toolloop_agentmujo_v2d_calc.json`.
-Held-out 8 tasks remain sealed.
+At this historical step held-out 8 was still sealed (final run below).
 
 ### Held-out LUMI GPU result (job 24771602, 2026-12-30)
 
@@ -139,27 +139,17 @@ AgentMujo v2d + calc **4/8 = 50 %** (v0.1: 4/8).
 Decision: final candidate = base + calc + oracle v0.2; v2d rejected on held-out.
 Raw `results/lumi_toolloop_*_calc_heldout.json`, report `reports/heldout_lumi.md`, rescore `results/heldout_v02.json`.
 
-### Signed LUMI evidence bundle + v1.0 candidate (2026-12-30)
+### Current status — published v1.4 (2026-12-30)
 
-- `results/lumi_evidence/`: **32 signed runs** (24 dev + 8 sealed held-out) from LUMI `dev-g`
-  jobs 24771016 and 24771602; mandate `mand_lumi_final_20261230` (allowed `calc`), 32 hash-linked
-  Ed25519 evidence chains, per-run `run_record`, validator + signatures.
-- `python3 scripts/validate_bundle.py --json` → `ok: true`, `lumi: {ok: true, n_runs: 32, sig_ok: 32}`.
-- `python3 -m unittest discover -s tests -v` → **25/25 OK** (incl. LUMI bundle tamper/signature tests + oracle v0.2 tests).
-- Release gate: `reports/release_gate_v1.0.md`; manifest hashes: `release_manifest.json`;
-  pre-publication audit: `reports/prepublication_audit.json` (`ok: true`).
-- Sanitized staging tree: `dist/gama-assurance-v1.0-candidate/` (145 files, no private keys);
-  build with `python3 scripts/make_release_staging.py`, audit with `python3 scripts/audit_release.py`.
-- Release signing key: public `keys/release_ed25519.pub.pem`, private held outside repo (0600);
-  offline test key `pilot/keys/test_issuer_ed25519.pem` is excluded from staging.
-- Status: **v1.0 candidate (local, unpublished)** — publication requires explicit owner command.
-- Provenance caveat: evidence event signing is **post-run reconstruction** from saved LUMI raw JSON
-  (raw sha256 + SLURM job id in event meta), not online signing during the GPU job.
-- Model card: `docs/model_card_candidate.md`; open owner decisions: `docs/publication_checklist.md`.
-- Independent reproduction: `docs/independent_reproduction.md`; CPU-only one-command check `bash scripts/reproduce.sh` (no GPU/private key).
-- Clean-machine checks: `reports/independent_reproduction.md` (oracle + linux3; fixed self-contained adapters fallback; tag `v1.0-candidate.1`).
-- LUMI GPU replication: `reports/replication_lumi.md` (jobs 24773462 dev 24/24 and 24773630 held-out 8/8; raw outputs identical to original; tag `v1.0-candidate.2`).
-- **v1.1 online signing:** `reports/online_signing_v11.md` — job 24774042, 142 events signed **during** the LUMI GPU job with ephemeral job key + release-key attestation; dev 24/24, held-out 8/8. Validator now checks `lumi_online`.
-- **v1.2 SCITT-compatible local transparency log:** `reports/scitt_transparency_v12.md` — 32 signed statements, 32 signed Merkle inclusion receipts, signed checkpoint, tree size 32, root `8dfaa318…5f3603`; validator checks `scitt`.
-- **v1.3 external public SCITT TS anchor:** `reports/external_scitt_anchor_v13.md` — local log root registered at public `witness.agentactioncapsule.org` (`leaf_index 95094`, `tree_size 95095`, external root `9e602079…a0d9`); offline CT inclusion, STH signature and COSE Receipt verification all ok; validator checks `external_ts`. Public open policy: receipt attests inclusion, not issuer identity.
-- **v1.4 per-statement external registration:** all 32 COSE_Sign1 statements registered at leaves **95095–95126** (tree size 95127); offline statement signatures, entry hashes, receipts and inclusion proofs verified **32/32**.
+- **Published:** GitHub `https://github.com/renatoschust-dot/gama-verifiable-agent-assurance` (latest tag `v1.4.1`; earlier tags kept as history), Hugging Face dataset `https://huggingface.co/datasets/BH-Language-AI/gama-verifiable-agent-assurance`, Zenodo concept DOI **10.5281/zenodo.25792299** (version DOIs e.g. `10.5281/zenodo.25795166` for v1.4). License **Apache-2.0**.
+- **Final evaluation:** Qwen3.5-9B base + `calc` + mandate + oracle v0.2 on LUMI `dev-g` (1× MI250X, account 465003886, requested cpus=4/AllocCPUS 8, no CPU partition): dev **24/24**, sealed held-out **8/8**, held-out gap 0 pp; AgentMujo v2d rejected on held-out (4/8).
+- **Evidence layers (all validated):**
+  - `results/lumi_evidence/` — 32 v1.0 runs, post-run signed chains (32/32 signatures).
+  - `results/lumi_online_evidence/` — v1.1 online-signed run job 24774042 (32 runs, 142 events signed during GPU job, ephemeral job key + release attestation).
+  - `results/lumi_scitt/` — v1.2 local SCITT-compatible Merkle log: 32 signed statements, 32 signed inclusion receipts, signed checkpoint, root `8dfaa318…5f3603`.
+  - `results/external_scitt/` — v1.3 external anchor at public `witness.agentactioncapsule.org`: local log root at leaf **95094** (tree 95095), external root `9e602079…a0d9`; offline CT inclusion, STH signature, COSE Receipt verified; **v1.4** per-statement registration: 32 COSE_Sign1 statements at leaves **95095–95126** (tree 95127), offline verified **32/32**. Public open policy: inclusion, not issuer identity.
+- **Validation:** `python3 scripts/validate_bundle.py --json` → overall `ok: true` with sections `lumi`, `lumi_online`, `scitt`, `external_ts`; **37/37 unit tests**; `bash scripts/reproduce.sh` is CPU-only (no GPU, no private key).
+- **Reproducibility:** clean-machine checks on `oracle` and `linux3` (no `/root/gamaos`, no `cbor2` for external verification); staging `dist/gama-assurance-v1.0-candidate/` (234 files, no private keys); `release_manifest.json` (125 files).
+- **Replication:** LUMI GPU jobs 24773462 (dev 24/24) and 24773630 (held-out 8/8), raw outputs identical to original (`reports/replication_lumi.md`).
+- **Docs:** model card `docs/model_card_candidate.md`; checklist `docs/publication_checklist.md`; independent reproduction `docs/independent_reproduction.md`; reports `reports/`.
+- **Remaining limitations:** single greedy seed, small split (24+8); open public TS policy does not authenticate issuer identity; online LUMI job key is ephemeral + release post-job attestation (no HSM/hardware attestation); HUDERIA mapping is draft, not certification.

@@ -1,4 +1,4 @@
-import hashlib, json, sys, unittest
+import hashlib, json, sys, tempfile, unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -6,11 +6,16 @@ import adapters
 
 class TestAdapters(unittest.TestCase):
     def test_trace_adapter_isolated_path(self):
-        rec = adapters.trace_event("test prompt", "route-x", {"ok": True}, 0.12)
-        self.assertTrue(rec["ok"])
-        self.assertTrue((ROOT / "results/trace.jsonl").exists())
-        # production file must not be touched by this adapter path setting
-        self.assertTrue(str(adapters.TRACE_PATH).startswith(str(ROOT / "results")))
+        old = adapters.TRACE_PATH
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                adapters.TRACE_PATH = Path(td) / "trace.jsonl"
+                rec = adapters.trace_event("test prompt", "route-x", {"ok": True}, 0.12)
+                self.assertTrue(rec["ok"])
+                self.assertTrue(adapters.TRACE_PATH.exists())
+                self.assertEqual(adapters.TRACE_PATH.parent, Path(td))
+        finally:
+            adapters.TRACE_PATH = old
 
     def test_exact_number_gate(self):
         r = adapters.exact_number_check("Rezultat je 34 KM.", ["17% od 200 je 34 KM."])
