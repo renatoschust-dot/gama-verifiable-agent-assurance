@@ -1,18 +1,18 @@
 {
-  "release": "gama-verifiable-agent-assurance-v2.1",
-  "status": "published_v2.1",
+  "release": "gama-verifiable-agent-assurance-v2.1.1",
+  "status": "published_v2.1.1",
   "date": "2026-12-30",
   "candidate_model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",
   "oracle": "oracle-v0.2",
   "harness": "gama-assurance-0.2-lumi-calc",
   "files": {
     "README.md": {
-      "sha256": "9f1823cd79f6020428347789dcb51c26eac0d9218941a55b1509323a49d1727d",
-      "bytes": 12623
+      "sha256": "f7014d6a92274ee26a81a092a21c275f2b41da7def30da2d15eee501103dbf4c",
+      "bytes": 12743
     },
     "CITATION.cff": {
-      "sha256": "c4c2461049baf998eac4b50cebcf825b3552bdaf09db88eb4b4a5be3e30b9ff9",
-      "bytes": 1098
+      "sha256": "3f661d2526904f74c356b66c6cf4825e82c07e867dadddd3d82a7ed72ea6757e",
+      "bytes": 1100
     },
     "LICENSE": {
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
@@ -23,8 +23,8 @@
       "bytes": 509
     },
     "reports/release_gate_v1.0.md": {
-      "sha256": "2b4d5c30f7de8b9c553bec7c3a4391e27a3f0d46fcbb66335ee0bedf97627c82",
-      "bytes": 4985
+      "sha256": "ad03f87bf23b2d45ed10ba9f5f60b2e6bf848113a10a56ed24c51dba4b108530",
+      "bytes": 4987
     },
     "reports/heldout_lumi.md": {
       "sha256": "758c0e93374273062e2e6a11154275b0a9bfb0afdc5f6d0ba2753dd349e9e190",
@@ -94,6 +94,10 @@
       "sha256": "5c3d7adaaf1ae372a21bd23669d45d322daf972f2848749854b9345c873e2526",
       "bytes": 2204
     },
+    "reports/scitt_interop_submission_sent_v21.md": {
+      "sha256": "51947ba83357bb8dd1fe4a6bcabee43c9435470c7b075af2b78da8e81deb8b3c",
+      "bytes": 2688
+    },
     "reports/coe_huderia_pilot_note.md": {
       "sha256": "f3f45304e670a8d6bb4a61bde47ad753a62795ba6b10cbecf7579a2de8406240",
       "bytes": 1585
@@ -123,16 +127,16 @@
       "bytes": 2780
     },
     "docs/publication_checklist.md": {
-      "sha256": "a320ccc3d3a9fc7153ba011121b53e483edad2f5b58992675502026c2de1936e",
-      "bytes": 4711
+      "sha256": "90b7c62fceab4bde880444be3e6d621d1c98e923326b083ab904bdb4a917b87b",
+      "bytes": 4715
     },
     "docs/release_keys.md": {
       "sha256": "0e17183a53639f318ebf389570bfe962849c8bb2d4ff4cefe608924fbfdb8602",
       "bytes": 865
     },
     "docs/technical_report.md": {
-      "sha256": "1bca8ba847741ee71a5bac02150b091986c4ed8316fcfac58b16215c91adf73c",
-      "bytes": 7203
+      "sha256": "551e3d622e118d1c5b6096d252079e24d417dc3478d73703699bce0f39defc4a",
+      "bytes": 7205
     },
     "docs/verifiable_agent_roadmap.md": {
       "sha256": "f2008b0151ba0171a061aa46183f71b03f5933a938afd1d9f599895a57a94d05",
@@ -235,8 +239,8 @@
       "bytes": 1870
     },
     "scripts/make_release_manifest.py": {
-      "sha256": "98504d6aabd223027df6fc7c1ef4ac80806c1a07d14b94f8840bdc4d387663a0",
-      "bytes": 5414
+      "sha256": "4240b9f058af833e5d97fe0bc0ca17a96ae2dc2095ebeebe27fb2ba8b67aedbf",
+      "bytes": 5466
     },
     "scripts/lumi_toolloop_calc.py": {
       "sha256": "b90dd9a90972d6741f4135bf59671f935f49c941aa1b432c7028fbf211219704",
