@@ -29,10 +29,15 @@ def ct_verify(leaf_hex: str, idx: int, tree_size: int, proof: list[str], root_he
 def main() -> int:
     errors = []
     try:
-        import cbor2
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
     except Exception as exc:
         print(json.dumps({"ok": False, "errors": ["missing dependency: " + str(exc)]})); return 1
+    try:
+        import cbor2
+        cbor_loads, cbor_dumps = cbor2.loads, cbor2.dumps
+    except Exception:
+        import cbor_min
+        cbor_loads, cbor_dumps = cbor_min.loads, cbor_min.dumps
     reg = json.loads((BASE / "registration.json").read_text())
     inc = json.loads((BASE / "inclusion.json").read_text())
     sth = json.loads((BASE / "sth.json").read_text())
@@ -68,10 +73,10 @@ def main() -> int:
     receipt_cose_ok = False
     try:
         raw = base64.b64decode(receipt_b64)
-        tag = cbor2.loads(raw)
+        tag = cbor_loads(raw)
         arr = tag.value if hasattr(tag, "value") else tag
         protected, unprot, payload, sig = arr
-        prot = cbor2.loads(protected)
+        prot = cbor_loads(protected)
         if prot.get(1) != -19 or prot.get(395) != 1:
             errors.append("COSE protected alg/vds unexpected")
         kid = prot.get(4)
@@ -79,7 +84,7 @@ def main() -> int:
         if kid_s != logpub["key_id"]:
             errors.append("COSE kid mismatch log key")
         root_bytes = bytes.fromhex(inc["root_hash"])
-        sig_structure = cbor2.dumps(["Signature1", protected, b"", root_bytes])
+        sig_structure = cbor_dumps(["Signature1", protected, b"", root_bytes])
         pub.verify(sig, sig_structure)
         receipt_cose_ok = True
     except Exception as exc:

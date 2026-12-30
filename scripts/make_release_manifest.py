@@ -17,7 +17,7 @@ FILES = [
     "scripts/lumi_replication.sbatch", "scripts/lumi_replication_heldout.sbatch",
     "scripts/lumi_online_assurance.py", "scripts/lumi_online.sbatch", "scripts/attest_online_bundle.py",
     "scripts/transparency_log.py", "scripts/register_scitt_bundle.py", "keys/transparency_ed25519.pub.pem",
-    "scripts/verify_external_scitt.py", "tests/test_scitt_bundle.py", "tests/test_external_ts.py",
+    "scripts/verify_external_scitt.py", "scripts/cbor_min.py", "tests/test_scitt_bundle.py", "tests/test_external_ts.py",
     "scripts/audit_release.py", "results/heldout_v02.json", "results/rescore_v02.json",
     "results/lumi_calc.log", "results/lumi_heldout.log",
     "results/lumi_toolloop_base_calc_repl.json", "results/lumi_toolloop_base_calc_heldout_repl.json",
@@ -39,7 +39,7 @@ for sub in ("results/lumi_online_evidence", "results/lumi_scitt", "results/exter
             if rel not in FILES:
                 FILES.append(rel)
 manifest = {
-    "release": "gama-verifiable-agent-assurance-v1.3",
+    "release": "gama-verifiable-agent-assurance-v1.3.1",
     "status": "local_unpublished_candidate",
     "date": "2026-12-30",
     "candidate_model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",

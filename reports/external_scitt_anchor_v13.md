@@ -17,6 +17,9 @@ was registered on the public **Agent Action Capsule** transparency service:
 - `validate_bundle.py` now checks `external_ts: {ok: true, inclusion_proof_ok: true, sth_signature_ok: true, cose_receipt_ok: true}`
   and ties `capsule_id` to the local SCITT `root_hash` (`lumi_scitt.summary.external_ts_registered: true`).
 
+**Clean-machine fix (v1.3.1):** external TS verification uses `scripts/cbor_min.py` minimal CBOR decoder/encoder
+when `cbor2` is not installed; clean clone on `linux3` (no `cbor2`) now passes validator, 37/37 tests and `reproduce.sh`.
+
 **Honest scope:** the public instance runs an open registration policy; the receipt attests
 temporal inclusion of our local log root digest, **not** issuer identity or conformance
 certification. It is a real external SCITT TS registration, but not a guarantee of our statements'

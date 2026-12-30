@@ -1,5 +1,5 @@
 {
-  "release": "gama-verifiable-agent-assurance-v1.3",
+  "release": "gama-verifiable-agent-assurance-v1.3.1",
   "status": "local_unpublished_candidate",
   "date": "2026-12-30",
   "candidate_model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",
@@ -59,8 +59,8 @@
       "bytes": 2262
     },
     "reports/external_scitt_anchor_v13.md": {
-      "sha256": "cf240a01e1bb73e24ba5b2540eae1b000bbc5bf5a52283fa1a9d3f27400c5af5",
-      "bytes": 1836
+      "sha256": "336672ffbdad9040505a41af5eb96279ee6695c391129ddde323082505dad5f5",
+      "bytes": 2072
     },
     "docs/huderia-mapping.md": {
       "sha256": "5da0de7fe851f6b0601ec5fd76013cac7968feeea41bb9b36441aafec62b491c",
@@ -135,8 +135,8 @@
       "bytes": 1022
     },
     "scripts/validate_bundle.py": {
-      "sha256": "655c60ff2b9d314aaac49e45a56933197c4af57065292c22e0926a4c4ec78f90",
-      "bytes": 23038
+      "sha256": "7a888e1cef1eb686ea40200c8de92d8e7660246f27de55a275372a9f3d6c5f74",
+      "bytes": 23212
     },
     "scripts/oracle_v02.py": {
       "sha256": "e7f51013905521ddacad240d3e3887fc7df3a68b59822aa6ac32540f328ed6f7",
@@ -155,8 +155,8 @@
       "bytes": 1870
     },
     "scripts/make_release_manifest.py": {
-      "sha256": "4a328d22a023f99290cd494fdb42ea38ea9fefb858701de7f1c1059de71228c5",
-      "bytes": 3814
+      "sha256": "ff2edad4c14cdf5f7a2fca0a6785683e39c6f89591439d19ee5b9c526af1d88d",
+      "bytes": 3839
     },
     "scripts/lumi_toolloop_calc.py": {
       "sha256": "b90dd9a90972d6741f4135bf59671f935f49c941aa1b432c7028fbf211219704",
@@ -199,8 +199,12 @@
       "bytes": 113
     },
     "scripts/verify_external_scitt.py": {
-      "sha256": "d525371be184cf86444648e06794593b4698c224d03fa0eb5e04952b5096f713",
-      "bytes": 4739
+      "sha256": "4efa9bfd5496c994ce50ea17ba981704e7eceaeb0308bd3ea64ad67bc64d0595",
+      "bytes": 4913
+    },
+    "scripts/cbor_min.py": {
+      "sha256": "5cf3f6704ff91c303ac7d055706a1d6ead59aa6af4b0a98d74ed656799a65bc5",
+      "bytes": 2839
     },
     "tests/test_scitt_bundle.py": {
       "sha256": "a5d84812e0b9c9f42bc4e0d3be683354fd2adf82df41f664a77fd6a795b409ae",

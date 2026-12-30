@@ -285,9 +285,14 @@ def validate_external_scitt(base: Path, scitt_base: Path | None = None) -> dict:
     import verify_external_scitt as EXT
     try:
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
-        import cbor2
     except Exception as exc:
         rep["ok"] = False; rep["errors"].append("missing dependency: " + str(exc)); return rep
+    try:
+        import cbor2
+        cbor_loads, cbor_dumps = cbor2.loads, cbor2.dumps
+    except Exception:
+        import cbor_min
+        cbor_loads, cbor_dumps = cbor_min.loads, cbor_min.dumps
     for name in ["registration.json", "inclusion.json", "sth.json", "log_pubkey.json"]:
         if not (base / name).exists():
             rep["ok"] = False; rep["errors"].append("missing " + name); return rep
@@ -328,13 +333,13 @@ def validate_external_scitt(base: Path, scitt_base: Path | None = None) -> dict:
         rep["ok"] = False; rep["errors"].append("registration/inclusion leaf mismatch")
     try:
         raw = base64.b64decode(reg.get("receipt_b64") or inc.get("receipt_b64"))
-        tag = cbor2.loads(raw)
+        tag = cbor_loads(raw)
         arr = tag.value if hasattr(tag, "value") else tag
         protected, unprot, payload, sig = arr
-        prot = cbor2.loads(protected)
+        prot = cbor_loads(protected)
         kid = prot.get(4); kid_s = kid.decode("ascii", "replace") if isinstance(kid, (bytes, bytearray)) else str(kid)
         ok_hdr = prot.get(1) == -19 and prot.get(395) == 1 and kid_s == logpub["key_id"]
-        ss = cbor2.dumps(["Signature1", protected, b"", bytes.fromhex(inc["root_hash"])])
+        ss = cbor_dumps(["Signature1", protected, b"", bytes.fromhex(inc["root_hash"])])
         pub.verify(sig, ss)
         rep["cose_receipt_ok"] = bool(ok_hdr)
         if not ok_hdr:
