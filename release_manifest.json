@@ -1,18 +1,18 @@
 {
-  "release": "gama-verifiable-agent-assurance-v1.9",
-  "status": "published_v1.9",
+  "release": "gama-verifiable-agent-assurance-v1.9.1",
+  "status": "published_v1.9.1",
   "date": "2026-12-30",
   "candidate_model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",
   "oracle": "oracle-v0.2",
   "harness": "gama-assurance-0.2-lumi-calc",
   "files": {
     "README.md": {
-      "sha256": "6b757fc62021d9c08d81fbeff4d0eab4e94fba884f67a89172d07bc0dafb7864",
-      "bytes": 11732
+      "sha256": "b2a9b4615e90159116b1c9f7995c9a2aa239ae8dea4e8a554884b4b1e14089a2",
+      "bytes": 11781
     },
     "CITATION.cff": {
-      "sha256": "6f828d437820d0bf80a143cdb5ab47de204022edeae528aa7a7e9dd9d3564109",
-      "bytes": 1086
+      "sha256": "29d4aa937f88d140b72185e509298183eafdff1b9aebef73f179c88fe5a52a8b",
+      "bytes": 1088
     },
     "LICENSE": {
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
@@ -23,8 +23,8 @@
       "bytes": 509
     },
     "reports/release_gate_v1.0.md": {
-      "sha256": "b7b5447bc1dbfceb9f68bd66223fbb14b806881ebebe04d8006a9c8ed65cf827",
-      "bytes": 4985
+      "sha256": "8738e75ab84b2c411cc9a954e14bcb9c940317e7d7759920668dbb44f37026cd",
+      "bytes": 4987
     },
     "reports/heldout_lumi.md": {
       "sha256": "758c0e93374273062e2e6a11154275b0a9bfb0afdc5f6d0ba2753dd349e9e190",
@@ -99,12 +99,16 @@
       "bytes": 2780
     },
     "docs/publication_checklist.md": {
-      "sha256": "adcfe1b9ec46850a348ab2c650b5acafdc0f72685b7598c511d1681eca1d4a4c",
-      "bytes": 4433
+      "sha256": "a2eefc85668975814b0abde220094128a28c399d5b23594a73f6b8a703a6672f",
+      "bytes": 4437
     },
     "docs/release_keys.md": {
       "sha256": "0e17183a53639f318ebf389570bfe962849c8bb2d4ff4cefe608924fbfdb8602",
       "bytes": 865
+    },
+    "docs/technical_report.md": {
+      "sha256": "d7fdd5817c8540f0d21994131b82e1cb476ff80f88a9a7a682d5d5746962eda5",
+      "bytes": 7018
     },
     "docs/independent_reproduction.md": {
       "sha256": "164ea7879410986b584c731077d4468d33d16a5318119fb21fcfc723aeccb6a9",
@@ -183,8 +187,8 @@
       "bytes": 1870
     },
     "scripts/make_release_manifest.py": {
-      "sha256": "cd9d2ed5e8bf7b834ebfec4e496d18dca5f810d8af616669268223e5a6f9f3b2",
-      "bytes": 4791
+      "sha256": "4d81eed5f49f17e0189357925d4bf28825be5cc6660906c48003bb4b3fa48dd5",
+      "bytes": 4823
     },
     "scripts/lumi_toolloop_calc.py": {
       "sha256": "b90dd9a90972d6741f4135bf59671f935f49c941aa1b432c7028fbf211219704",
