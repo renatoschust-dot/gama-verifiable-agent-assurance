@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FILES = [
     "README.md", "CITATION.cff", "LICENSE", "NOTICE", "reports/release_gate_v1.0.md", "reports/heldout_lumi.md", "reports/lumi_baseline.md",
-    "reports/kaggle_baseline.md", "reports/week1_gate.md", "reports/independent_reproduction.md",
+    "reports/kaggle_baseline.md", "reports/week1_gate.md", "reports/independent_reproduction.md", "reports/replication_lumi.md",
     "docs/huderia-mapping.md", "docs/evidence-contract.md", "docs/real_model_protocol.md",
     "docs/model_card_candidate.md", "docs/publication_checklist.md", "docs/release_keys.md",
     "docs/independent_reproduction.md", "scripts/reproduce.sh", "scripts/verify_clean.py",
@@ -13,8 +13,12 @@ FILES = [
     "pilot/tasks.jsonl", "pilot/heldout_tasks.jsonl", "pilot/heldout_manifest.json", "pilot/signed_mandate.json",
     "scripts/validate_bundle.py", "scripts/oracle_v02.py", "scripts/build_lumi_evidence.py",
     "scripts/rescore_v02.py", "scripts/rescore_heldout_v02.py", "scripts/make_release_manifest.py",
+    "scripts/lumi_toolloop_calc.py", "scripts/lumi_toolloop_heldout.py",
+    "scripts/lumi_replication.sbatch", "scripts/lumi_replication_heldout.sbatch",
     "scripts/audit_release.py", "results/heldout_v02.json", "results/rescore_v02.json",
     "results/lumi_calc.log", "results/lumi_heldout.log",
+    "results/lumi_toolloop_base_calc_repl.json", "results/lumi_toolloop_base_calc_heldout_repl.json",
+    "results/lumi_replication.log",
     "results/lumi_toolloop_base_calc.json", "results/lumi_toolloop_base_calc_heldout.json",
     "results/lumi_evidence/signed_mandate.json", "results/lumi_evidence/runs.jsonl",
     "results/lumi_evidence/summary.json", "results/lumi_evidence/validation.json",

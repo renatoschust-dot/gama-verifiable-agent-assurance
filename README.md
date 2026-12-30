@@ -158,3 +158,4 @@ Raw `results/lumi_toolloop_*_calc_heldout.json`, report `reports/heldout_lumi.md
 - Model card: `docs/model_card_candidate.md`; open owner decisions: `docs/publication_checklist.md`.
 - Independent reproduction: `docs/independent_reproduction.md`; CPU-only one-command check `bash scripts/reproduce.sh` (no GPU/private key).
 - Clean-machine checks: `reports/independent_reproduction.md` (oracle + linux3; fixed self-contained adapters fallback; tag `v1.0-candidate.1`).
+- LUMI GPU replication: `reports/replication_lumi.md` (jobs 24773462 dev 24/24 and 24773630 held-out 8/8; raw outputs identical to original; tag `v1.0-candidate.2`).

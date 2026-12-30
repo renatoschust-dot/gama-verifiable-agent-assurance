@@ -27,6 +27,7 @@
 - [x] Independent clean-machine checks: `oracle` (commit 354ac40) and `linux3` (no `/root/gamaos`) → initial failure found in adapters; fixed with self-contained fallback; linux3 now 25/25 OK (`reports/independent_reproduction.md`, tag `v1.0-candidate.1`). External human third party still optional.
 - [ ] Production/HSM key + online signing inside the runner (current bundle is post-run reconstruction).
 - [ ] Optional: SCITT transparency-service registration (local SCITT-shaped fields only today).
+- [x] LUMI GPU replication (post-publication): jobs 24773462/24773630, raw outputs identical to original; dev 24/24, held-out 8/8 under oracle v0.2 (`reports/replication_lumi.md`).
 - [ ] Optional: more tasks / multi-seed variance / broader model comparison (current split is small).
 
 ## Reproduce checks locally

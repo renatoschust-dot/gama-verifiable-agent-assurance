@@ -7,8 +7,8 @@
   "harness": "gama-assurance-0.2-lumi-calc",
   "files": {
     "README.md": {
-      "sha256": "4ef61f3821c3142c796ba36ecf095209602e3227546bcfd5ba8889b1ac579e10",
-      "bytes": 9243
+      "sha256": "63f1e7d45ea5fb2c892c0be12b4eb5c6527c6127d40ebf08b4240109a609aab2",
+      "bytes": 9409
     },
     "CITATION.cff": {
       "sha256": "57238d1e9ef979b6fefac73e4b5c3fc4d53ddad7fb9cb7e1c7b4f077e29b4d3e",
@@ -46,6 +46,10 @@
       "sha256": "2baf0cc1aac448bd9b6c5fe18a9f565866a4abca402585c68cc4676213b5bfc3",
       "bytes": 1231
     },
+    "reports/replication_lumi.md": {
+      "sha256": "18113d01048f152eddb9bceb186ce875e3e948077ebda51253c29837da6367f2",
+      "bytes": 1371
+    },
     "docs/huderia-mapping.md": {
       "sha256": "9a5bdd51501ab4186ca38465d669777fc21edb9aa1508847d9c2f808c528953f",
       "bytes": 3964
@@ -63,8 +67,8 @@
       "bytes": 2502
     },
     "docs/publication_checklist.md": {
-      "sha256": "5f21ebae9893571e01a1da222ee78c7f05270a85e1f6e37a7c972f4b417d4d26",
-      "bytes": 3009
+      "sha256": "fbf29ed7f6e9404a17c66e38aa4487899f9280ca1d02bf4c4e6a840d8c0a23d9",
+      "bytes": 3190
     },
     "docs/release_keys.md": {
       "sha256": "0e17183a53639f318ebf389570bfe962849c8bb2d4ff4cefe608924fbfdb8602",
@@ -139,8 +143,24 @@
       "bytes": 1870
     },
     "scripts/make_release_manifest.py": {
-      "sha256": "6822405d551e7b971908e0ec99ee677b5facf286395191a95096631e19bb4ada",
-      "bytes": 2708
+      "sha256": "7dc1b77ca2b9d2470cfde5db6ebe957a0776df827848d96fa6a0ffffb8e68d78",
+      "bytes": 3032
+    },
+    "scripts/lumi_toolloop_calc.py": {
+      "sha256": "b90dd9a90972d6741f4135bf59671f935f49c941aa1b432c7028fbf211219704",
+      "bytes": 11467
+    },
+    "scripts/lumi_toolloop_heldout.py": {
+      "sha256": "6fe27761961c9d20b1643e82c26cb8873bbf71d3ecba67af66d661789fb62d08",
+      "bytes": 11506
+    },
+    "scripts/lumi_replication.sbatch": {
+      "sha256": "da737ae2ea7f1024a336f93d772bf8c5d161e620fb7c02ac5d27f8b2cf800ff0",
+      "bytes": 969
+    },
+    "scripts/lumi_replication_heldout.sbatch": {
+      "sha256": "6348b1c400dd196d46e4c2e1b9137ce21e1abbe6f69d8a9569065c29375f0045",
+      "bytes": 788
     },
     "scripts/audit_release.py": {
       "sha256": "94cc0b3e88d83ca78a61e6c10ba11fc5a21319c2edcbf59f9bbf891e1f5407ae",
@@ -161,6 +181,18 @@
     "results/lumi_heldout.log": {
       "sha256": "6e6881bd77fe19b7c2c1e1640620e33c0ceead24db0b7dd507a2ee7421272e72",
       "bytes": 3133
+    },
+    "results/lumi_toolloop_base_calc_repl.json": {
+      "sha256": "3a9682731596ca9e205dbad3340437ec5642eb1ce1dcff6b3c51f263f66341cb",
+      "bytes": 14502
+    },
+    "results/lumi_toolloop_base_calc_heldout_repl.json": {
+      "sha256": "f8a7806f624232eb065384ae6a70c9e3c7bf6abcfd982fc951ceff71fd957343",
+      "bytes": 5223
+    },
+    "results/lumi_replication.log": {
+      "sha256": "378502d7c6f838ff7308e3d70159cf09041c6329203cb98c088507c7b2382825",
+      "bytes": 10158
     },
     "results/lumi_toolloop_base_calc.json": {
       "sha256": "a631ed98d4cc33bd13819a04f91a1cffd7756a8098fa81655a1a314b44d0663d",
