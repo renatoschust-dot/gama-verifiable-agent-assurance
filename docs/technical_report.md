@@ -1,4 +1,4 @@
-# Verifiable Agent Assurance — technical report (v1.9.1, 2026-12-30)
+# Verifiable Agent Assurance — technical report (v1.9.2, 2026-12-30)
 
 ## 1. Purpose
 
