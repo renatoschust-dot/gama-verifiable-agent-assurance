@@ -36,6 +36,7 @@ a certification or legal compliance statement.
 | Stress split v2 | `reports/stress_v2_v16.md` | 20 new frozen tasks: 19/20 = 95.00 % oracle v0.2; one strict wording fail documented |
 | Model comparison | `reports/model_comparison_v17.md` | bs-9b-chat-v0 5/52 vs Qwen3.5-9B base+calc 51/52 on same harness (9.62% vs 98.08%) |
 | Independent verifier | `reports/independent_verifier_v18.md` | agent-action-capsule 0.30.0: 32/32 signature + receipt verified; payload profile self_attested |
+| AAC anchored tier | `reports/aac_anchored_v19.md` | valid capsule + raw capsule_id statement at leaf 95165/tree 95166; independent verifier anchored/ok |
 | Held-out split frozen | `pilot/heldout_manifest.json` | 8 held-out tasks, sha256 c03fa8f5…; not used for pilot tuning |
 
 Limitation: the pilot agent is `scripted_fixture_not_model`; no claim about production model quality or legal compliance.

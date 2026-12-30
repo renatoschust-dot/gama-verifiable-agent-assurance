@@ -1,18 +1,18 @@
 {
-  "release": "gama-verifiable-agent-assurance-v1.8",
-  "status": "published_v1.8",
+  "release": "gama-verifiable-agent-assurance-v1.9",
+  "status": "published_v1.9",
   "date": "2026-12-30",
   "candidate_model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",
   "oracle": "oracle-v0.2",
   "harness": "gama-assurance-0.2-lumi-calc",
   "files": {
     "README.md": {
-      "sha256": "57cffcb8aee2c0585eecc855408f74b256d6e86aa6796642c83d1bbd6ef617a5",
-      "bytes": 11411
+      "sha256": "6b757fc62021d9c08d81fbeff4d0eab4e94fba884f67a89172d07bc0dafb7864",
+      "bytes": 11732
     },
     "CITATION.cff": {
-      "sha256": "8c72bebb121731aa48aff91488e598b0fd2a3bd293caa3c14014006e6c9d3bc0",
-      "bytes": 1049
+      "sha256": "6f828d437820d0bf80a143cdb5ab47de204022edeae528aa7a7e9dd9d3564109",
+      "bytes": 1086
     },
     "LICENSE": {
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
@@ -23,7 +23,7 @@
       "bytes": 509
     },
     "reports/release_gate_v1.0.md": {
-      "sha256": "ae8ec4818185fcd8b01a4a4e349a1239a565a85f99d83a4ba4d4984c0e621492",
+      "sha256": "b7b5447bc1dbfceb9f68bd66223fbb14b806881ebebe04d8006a9c8ed65cf827",
       "bytes": 4985
     },
     "reports/heldout_lumi.md": {
@@ -78,9 +78,13 @@
       "sha256": "b9bc181c9887c2a0e19ce0f97537a3c7996a9caa63c843344861b1be308e102b",
       "bytes": 1472
     },
+    "reports/aac_anchored_v19.md": {
+      "sha256": "25c7d28c21b92f2d79dc55c004bfc57a978b82d806baf3e5082aa6e6c76445be",
+      "bytes": 2037
+    },
     "docs/huderia-mapping.md": {
-      "sha256": "d1e00f2aa7dbf573200604e41efbd633f799bb6df6a09f4d9f25904d087dd1db",
-      "bytes": 4883
+      "sha256": "8fed8e6e8cf5aef54588495481627a749b14e89f6bad98f60418a8f44ef245c2",
+      "bytes": 5039
     },
     "docs/evidence-contract.md": {
       "sha256": "68fce7c807dddda679f717c6040b197bfb8e60877fe4b815499a6802815aea5e",
@@ -95,7 +99,7 @@
       "bytes": 2780
     },
     "docs/publication_checklist.md": {
-      "sha256": "286e841286cc3e28831c44e88927d9c9514db1a7eaa0b3179263098084f5ac4d",
+      "sha256": "adcfe1b9ec46850a348ab2c650b5acafdc0f72685b7598c511d1681eca1d4a4c",
       "bytes": 4433
     },
     "docs/release_keys.md": {
@@ -111,8 +115,8 @@
       "bytes": 246
     },
     "scripts/verify_clean.py": {
-      "sha256": "ab551b33a72247b0995cf4cfabce5d05083b65151939989745f931f756d6bf21",
-      "bytes": 4078
+      "sha256": "4fb2fdb6b5d6c67aa16de60c63ea5a749cc1ff3aea07dcc87b2b2e21d04a6068",
+      "bytes": 4365
     },
     "keys/release_ed25519.pub.pem": {
       "sha256": "316a3b4f0939d10c44a51a897a6a6f161a5667e060a0e490cb9c7e2c8c700642",
@@ -159,8 +163,8 @@
       "bytes": 332
     },
     "scripts/validate_bundle.py": {
-      "sha256": "bd0c457d0898e70d9d04ec11d54beabeb2c0b798d8c2d0bde92f752ccc993e44",
-      "bytes": 23964
+      "sha256": "de37052186521f83fad03c064265a6cd7b6a9d0fcd5be75183a50a6a784f9247",
+      "bytes": 29691
     },
     "scripts/oracle_v02.py": {
       "sha256": "e7f51013905521ddacad240d3e3887fc7df3a68b59822aa6ac32540f328ed6f7",
@@ -179,8 +183,8 @@
       "bytes": 1870
     },
     "scripts/make_release_manifest.py": {
-      "sha256": "6fc89a39366fea3e0b7f91a24d725309ab8f3ce48d882cda806283364c46e255",
-      "bytes": 4732
+      "sha256": "cd9d2ed5e8bf7b834ebfec4e496d18dca5f810d8af616669268223e5a6f9f3b2",
+      "bytes": 4791
     },
     "scripts/lumi_toolloop_calc.py": {
       "sha256": "b90dd9a90972d6741f4135bf59671f935f49c941aa1b432c7028fbf211219704",
@@ -297,6 +301,10 @@
     "tests/test_external_ts.py": {
       "sha256": "fea08d31a4e8ebc24b6d355d9eca832372aa38aa540e9090b52a92f77675fd58",
       "bytes": 2357
+    },
+    "tests/test_aac_anchor.py": {
+      "sha256": "7874524505f9295c651c9e9e8d7bc2c2fc3b0e801779ab32936e5d449b6b4b3e",
+      "bytes": 1694
     },
     "scripts/audit_release.py": {
       "sha256": "94cc0b3e88d83ca78a61e6c10ba11fc5a21319c2edcbf59f9bbf891e1f5407ae",
@@ -545,6 +553,30 @@
     "results/lumi_scitt/summary.json": {
       "sha256": "188b8c52e1810b298e0ab40089565a17868c65837b62a147d70d3fb03650e7c1",
       "bytes": 1249
+    },
+    "results/external_scitt/capsule_anchor/capsule.json": {
+      "sha256": "19fb496172154313a3c065729d5e06bf1aa30ff21acd2ed5da4e650357958c24",
+      "bytes": 701
+    },
+    "results/external_scitt/capsule_anchor/receipt.cose": {
+      "sha256": "f6e5a370fe000bfc187224a9c2e5678793e673a636b59750659f1be0ca3ce017",
+      "bytes": 614
+    },
+    "results/external_scitt/capsule_anchor/registration.json": {
+      "sha256": "8c256a66cf5900505ebfa105e025f294abc5f9c93d27058fdd94459a819404d0",
+      "bytes": 1096
+    },
+    "results/external_scitt/capsule_anchor/statement.cose": {
+      "sha256": "af46dd7bf72d4a51cf371e3598a42ab2a9f44be6d8e06c838f28f5bb5f9eb99a",
+      "bytes": 243
+    },
+    "results/external_scitt/capsule_anchor/transparent.cose": {
+      "sha256": "fb6be739e638d5b736c45505ecedd3b745b8d6afff65d6623a0be81aebc840b1",
+      "bytes": 864
+    },
+    "results/external_scitt/capsule_anchor/verification.json": {
+      "sha256": "2fc6016e1a882175bf3d718f7431d99f2f4d98a5f03287519191cf4e2ef6127f",
+      "bytes": 694
     },
     "results/external_scitt/inclusion.json": {
       "sha256": "f2322909ad7668dd13d643e891b01078270e5359c7f651cb253cd4c4a0424ff1",

@@ -366,6 +366,100 @@ def validate_external_scitt(base: Path, scitt_base: Path | None = None) -> dict:
     return rep
 
 
+def validate_aac_anchor(base: Path, logpub_path: Path | None = None) -> dict:
+    """Validate Agent Action Capsule anchor: capsule_id, COSE statement, external receipt, independent verifier output."""
+    rep = {"ok": True, "capsule_id": None, "leaf_index": None, "tree_size": None,
+           "statement_signature_ok": False, "receipt_ok": False, "attestation_tier": None, "errors": []}
+    import base64, hashlib, signing
+    try:
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    except Exception as exc:
+        rep["ok"] = False; rep["errors"].append("dependency: " + str(exc)); return rep
+    try:
+        import cbor2
+        cbor_loads, cbor_dumps = cbor2.loads, cbor2.dumps
+    except Exception:
+        import cbor_min
+        cbor_loads, cbor_dumps = cbor_min.loads, cbor_min.dumps
+    for name in ["capsule.json", "transparent.cose", "registration.json", "verification.json"]:
+        if not (base / name).exists():
+            rep["ok"] = False; rep["errors"].append("missing " + name); return rep
+    if logpub_path is None:
+        logpub_path = ROOT / "results/external_scitt/log_pubkey.json"
+    capsule = json.loads((base / "capsule.json").read_text())
+    body = {k: v for k, v in capsule.items() if k not in ("capsule_id", "signature", "key_id")}
+    cid = hashlib.sha256(signing.canonical(body)).hexdigest()
+    rep["capsule_id"] = cid
+    if capsule.get("capsule_id") != cid:
+        rep["ok"] = False; rep["errors"].append("capsule_id does not recompute")
+    reg = json.loads((base / "registration.json").read_text())
+    rep["leaf_index"] = reg.get("leaf_index"); rep["tree_size"] = reg.get("tree_size")
+    rel_pub = signing.load_public(ROOT / "keys/release_ed25519.pub.pem")
+    logpub = json.loads(logpub_path.read_text())
+    log_pub = Ed25519PublicKey.from_public_bytes(bytes.fromhex(logpub["pubkey_hex"]))
+    raw = (base / "transparent.cose").read_bytes()
+    try:
+        tag = cbor_loads(raw); arr = tag.value if hasattr(tag, "value") else tag
+        protected, unprot, payload, sig = arr[:4]
+        prot = cbor_loads(protected)
+        if payload != bytes.fromhex(cid):
+            rep["ok"] = False; rep["errors"].append("statement payload != raw capsule_id bytes")
+        if prot.get(3) != "application/agent-action-capsule-id":
+            rep["ok"] = False; rep["errors"].append("content_type != application/agent-action-capsule-id")
+        rel_pub.verify(sig, cbor_dumps(["Signature1", protected, b"", payload]))
+        rep["statement_signature_ok"] = True
+    except Exception as exc:
+        rep["ok"] = False; rep["errors"].append("statement verify failed: " + str(exc)[:100])
+    try:
+        protected, unprot, payload, sig = arr[:4]
+        ss = cbor_dumps(["Signature1", protected, b"", payload])
+        entry = hashlib.sha256(ss).hexdigest()
+        if entry != reg.get("entry_hash") or reg.get("entry_hash_scheme") != "sig_structure":
+            rep["ok"] = False; rep["errors"].append("entry_hash/scheme mismatch")
+        rec_tag = cbor_loads(base64.b64decode(reg["receipt_b64"]))
+        rarr = rec_tag.value if hasattr(rec_tag, "value") else rec_tag
+        rprot_b, runprot, rpayload, rsig = rarr
+        rprot = cbor_loads(rprot_b)
+        rkid = rprot.get(4); rkid_s = rkid.decode("ascii", "replace") if isinstance(rkid, (bytes, bytearray)) else str(rkid)
+        if rprot.get(1) != -19 or rprot.get(395) != 1 or rkid_s != logpub["key_id"]:
+            rep["ok"] = False; rep["errors"].append("receipt protected header mismatch")
+        u = runprot[396]
+        vals = u.values() if hasattr(u, "values") else u
+        v0 = list(vals)[0]
+        if isinstance(v0, tuple) and len(v0) == 1: v0 = v0[0]
+        proof_obj = cbor_loads(v0)
+        tree_size, leaf_index, audit_path = proof_obj
+        if tree_size != reg.get("tree_size") or leaf_index != reg.get("leaf_index"):
+            rep["ok"] = False; rep["errors"].append("receipt proof leaf/tree mismatch")
+        leaf_hash = hashlib.sha256(b"\x00" + bytes.fromhex(entry)).hexdigest()
+        def H(x): return hashlib.sha256(x).digest()
+        def node(a, b): return H(b"\x01" + a + b)
+        fn, sn, r = leaf_index, tree_size - 1, bytes.fromhex(leaf_hash)
+        for p in audit_path:
+            pb = p if isinstance(p, (bytes, bytearray)) else bytes.fromhex(str(p))
+            if sn == 0: raise ValueError("invalid proof")
+            if (fn & 1) or (fn == sn):
+                r = node(pb, r)
+                while fn != 0 and (fn & 1) == 0:
+                    fn >>= 1; sn >>= 1
+            else:
+                r = node(r, pb)
+            fn >>= 1; sn >>= 1
+        if sn != 0:
+            raise ValueError("proof did not reduce")
+        log_pub.verify(rsig, cbor_dumps(["Signature1", rprot_b, b"", r]))
+        rep["receipt_ok"] = True
+    except Exception as exc:
+        rep["ok"] = False; rep["errors"].append("receipt/proof verify failed: " + str(exc)[:120])
+    ver = json.loads((base / "verification.json").read_text())
+    rep["attestation_tier"] = ver.get("attestation_tier")
+    if not (ver.get("ok") is True and ver.get("attestation_tier") == "anchored"
+            and ver.get("signature_verified") is True and ver.get("receipt_verified") is True
+            and ver.get("authenticated_capsule_id") == cid):
+        rep["ok"] = False; rep["errors"].append("independent verifier output not anchored/ok")
+    return rep
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=str(ROOT))
@@ -373,6 +467,7 @@ def main() -> int:
     ap.add_argument("--online-dir", default=str(ROOT / "results/lumi_online_evidence"))
     ap.add_argument("--scitt-dir", default=str(ROOT / "results/lumi_scitt"))
     ap.add_argument("--external-ts-dir", default=str(ROOT / "results/external_scitt"))
+    ap.add_argument("--aac-anchor-dir", default=str(ROOT / "results/external_scitt/capsule_anchor"))
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     base = Path(args.dir)
@@ -424,6 +519,12 @@ def main() -> int:
         ext = validate_external_scitt(ext_dir, scitt_dir if (scitt_dir / "statements.jsonl").exists() else None)
         report["external_ts"] = ext
         if not ext["ok"]:
+            report["ok"] = False
+    aac_dir = Path(args.aac_anchor_dir)
+    if (aac_dir / "capsule.json").exists():
+        aac = validate_aac_anchor(aac_dir)
+        report["aac_anchor"] = aac
+        if not aac["ok"]:
             report["ok"] = False
     print(json.dumps(report, indent=2, ensure_ascii=False) if args.json else ("OK" if report["ok"] else "FAILED"))
     return 0 if report["ok"] else 1

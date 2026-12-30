@@ -1,0 +1,22 @@
+{
+  "spec_version": "draft-mih-scitt-agent-action-capsule-05",
+  "format_version": "4",
+  "canonicalization_id": "jcs",
+  "action_id": "gama-assurance-v11-lumi-job-24774042",
+  "action_type": "fyi",
+  "operator": "GAMA",
+  "developer": "GAMA",
+  "timestamp": "2026-12-30T13:22:44Z",
+  "gama_evidence": {
+    "bundle": "gama-verifiable-agent-assurance v1.8",
+    "lumi_job": "24774042",
+    "runs": 32,
+    "events": 142,
+    "oracle": "v0.2",
+    "dev": "24/24",
+    "heldout": "8/8",
+    "online_job_signing": true,
+    "external_scitt_root": "8dfaa3183b72d1550572b2fde7bd70fddc577c12e89540a9cd2eff48805f3603"
+  },
+  "capsule_id": "bc13cabed36ed85a066352328950602fb66431cd2db469834120a097d292bcfd"
+}

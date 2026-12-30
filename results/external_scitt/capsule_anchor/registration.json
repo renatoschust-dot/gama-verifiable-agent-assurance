@@ -1,0 +1,9 @@
+{
+  "receipt_b64": "0oRYcaQBMhkBiwEPowF4JmRpZDp3ZWI6d2l0bmVzcy5hZ2VudGFjdGlvbmNhcHN1bGUub3JnAngkZ2FtYS1hc3N1cmFuY2UtdjExLWx1bWktam9iLTI0Nzc0MDQyBhprNStYBFAxOWE5YWIzZTAyZmFkNTVjoRkBjKEggVkBpIMaAAFzvhoAAXO9jFggGmvhcDZ7qbNAJgLufsIdQqROmWkVCpyz1ZYYokjsmNNYIJ6HB+cuhpGT8Db3KiLZ3xpwHg6xSrJ+NA5JgmQvvNJUWCAFMTnc8UzeH8xQlcVgZviaE9RU3cEspo2xfiKoucDk/1ggFpsmEtfrT5fngh1f1spAP54y1BoVGfQ6rdVtUCAB295YIPxkJY2g2xWMW4C9wHAtiJkdlTaojq7RNCxYrtP20ibWWCATeIuwhJGJbUiJxKRdbh8JaIblNLwG/DGrCAFUbCFgtVggEsu0TY/zlLRWTja4Mrn/JjMs7Vcif4mePrKz/BAB2wdYICWSL/EMbmBP1De/HeoHyYUv2WYZRLtDXbsK8cTiMTb3WCBDQ0H9XZ9F2dRCPUNyQjLGJaLFtrr5v/JZ++PIddZTFVggUvOqRWDx30Dv7iyCLDKwk4GMqZTfj2cSfhGtDxvFzfRYIEXzd/yQpATX70emypzI1pwf2xiaFVrDmFKt87Gfvb46WCCAbWKGeoIfWw7HlZ7AhrFOP+IOeLX88WsyiOqsuA3oTvZYQP6gfJlWvROhfxeuJOOjRib0rWtxPkhuCo15pL5Ozm/DWIAKVuJ+bKkL1T/dRttSh2RtxE5+lHH//6Z/pH3TFgM=",
+  "entry_hash": "123003fd70e957ba13d33371848246b3a41fc9f6e043a33cb396f8a9991b0946",
+  "entry_hash_scheme": "sig_structure",
+  "leaf_index": 95165,
+  "tree_size": 95166,
+  "checkpoint_witness": null,
+  "subject": "gama-assurance-v11-lumi-job-24774042"
+}

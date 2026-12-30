@@ -1,0 +1,23 @@
+{
+  "signature_verified": true,
+  "receipt_present": true,
+  "receipt_verified": true,
+  "attestation_tier": "anchored",
+  "content_type": "application/agent-action-capsule-id",
+  "authenticated_capsule_id": "bc13cabed36ed85a066352328950602fb66431cd2db469834120a097d292bcfd",
+  "substrate_errors": [],
+  "receipt_findings": [],
+  "producer_signature": "unclaimed",
+  "tier_reasons": [],
+  "payload": {
+    "ok": true,
+    "derived": {
+      "effect_mode": "not_applicable",
+      "attestation_mode": "self_attested",
+      "ledger_mode": "standalone"
+    },
+    "capsule_id_recomputed": "bc13cabed36ed85a066352328950602fb66431cd2db469834120a097d292bcfd",
+    "findings": []
+  },
+  "ok": true
+}

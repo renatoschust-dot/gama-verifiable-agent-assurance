@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FILES = [
     "README.md", "CITATION.cff", "LICENSE", "NOTICE", "reports/release_gate_v1.0.md", "reports/heldout_lumi.md", "reports/lumi_baseline.md",
-    "reports/kaggle_baseline.md", "reports/week1_gate.md", "reports/independent_reproduction.md", "reports/replication_lumi.md", "reports/online_signing_v11.md", "reports/scitt_transparency_v12.md", "reports/external_scitt_anchor_v13.md", "reports/multiseed_robustness_v15.md", "reports/stress_v2_v16.md", "reports/model_comparison_v17.md", "reports/independent_verifier_v18.md",
+    "reports/kaggle_baseline.md", "reports/week1_gate.md", "reports/independent_reproduction.md", "reports/replication_lumi.md", "reports/online_signing_v11.md", "reports/scitt_transparency_v12.md", "reports/external_scitt_anchor_v13.md", "reports/multiseed_robustness_v15.md", "reports/stress_v2_v16.md", "reports/model_comparison_v17.md", "reports/independent_verifier_v18.md", "reports/aac_anchored_v19.md",
     "docs/huderia-mapping.md", "docs/evidence-contract.md", "docs/real_model_protocol.md",
     "docs/model_card_candidate.md", "docs/publication_checklist.md", "docs/release_keys.md",
     "docs/independent_reproduction.md", "scripts/reproduce.sh", "scripts/verify_clean.py",
@@ -24,7 +24,7 @@ FILES = [
     "results/lumi_toolloop_bs9b_compare.json", "results/lumi_bs9b_compare.log",
     "scripts/lumi_bs9b_compare.py", "scripts/lumi_bs9b_compare.sbatch",
     "scripts/transparency_log.py", "scripts/register_scitt_bundle.py", "keys/transparency_ed25519.pub.pem",
-    "scripts/verify_external_scitt.py", "scripts/verify_external_statements.py", "scripts/register_scitt_statements.py", "scripts/cbor_min.py", "tests/test_scitt_bundle.py", "tests/test_external_ts.py",
+    "scripts/verify_external_scitt.py", "scripts/verify_external_statements.py", "scripts/register_scitt_statements.py", "scripts/cbor_min.py", "tests/test_scitt_bundle.py", "tests/test_external_ts.py", "tests/test_aac_anchor.py",
     "scripts/audit_release.py", "results/heldout_v02.json", "results/rescore_v02.json",
     "results/lumi_calc.log", "results/lumi_heldout.log",
     "results/lumi_toolloop_base_calc_repl.json", "results/lumi_toolloop_base_calc_heldout_repl.json",
@@ -49,8 +49,8 @@ for sub in ("results/lumi_online_evidence", "results/lumi_scitt", "results/exter
             if rel not in FILES:
                 FILES.append(rel)
 manifest = {
-    "release": "gama-verifiable-agent-assurance-v1.8",
-    "status": "published_v1.8",
+    "release": "gama-verifiable-agent-assurance-v1.9",
+    "status": "published_v1.9",
     "date": "2026-12-30",
     "candidate_model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",
     "oracle": "oracle-v0.2",
