@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this bundle, please cite it as below."
-title: "GAMA Verifiable Agent Assurance v1.4 — online-signed LUMI GPU evidence + external SCITT registration"
+title: "GAMA Verifiable Agent Assurance v1.5 — online-signed LUMI GPU evidence, external SCITT registration, multi-seed robustness"
 type: dataset
-version: "1.4.1"
+version: "1.5"
 date-released: "2026-12-30"
 license: Apache-2.0
 doi: "10.5281/zenodo.25792299"

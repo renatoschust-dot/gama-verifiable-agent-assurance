@@ -4,7 +4,7 @@
 
 **Candidate frozen:** `qwen3.5-9b-base` + `calc` tool + mandate enforcement + **oracle v0.2** + signed evidence bundle.
 Published (2026-12-30), Apache-2.0 licensed:
-- GitHub: `https://github.com/renatoschust-dot/gama-verifiable-agent-assurance` (latest tag **`v1.4.1`**; earlier tags kept as history)
+- GitHub: `https://github.com/renatoschust-dot/gama-verifiable-agent-assurance` (latest tag **`v1.5`**; earlier tags kept as history)
 - Hugging Face dataset: `https://huggingface.co/datasets/BH-Language-AI/gama-verifiable-agent-assurance`
 - Zenodo concept DOI: `10.5281/zenodo.25792299` (latest archived version DOI `10.5281/zenodo.25795166` for v1.4)
 
@@ -64,7 +64,7 @@ Independent clean-machine check (`reports/independent_reproduction.md`): `oracle
 
 - Release private key is stored outside repo (`/root/.config/gama-assurance/release_ed25519.pem`, 0600) and excluded from staging; production still needs HSM/managed key. Offline test key `pilot/keys/test_issuer_ed25519.pem` is test-only and excluded from staging.
 - Only 1 fixed seed (greedy); no multi-seed variance reported yet.
-- Small split (24 dev / 8 held-out); not a statistically powered benchmark.
+- Small split (24 dev / 8 held-out); not a statistically powered benchmark. Multi-seed v1.5 robustness: 31/32 on seeds 1/2/3 (temperature 0.7); see `reports/multiseed_robustness_v15.md`.
 - Strict oracle v0.2 can undercount safe refusals worded differently (observed in rejected v2d on `ho_006`/`ho_008`); frozen result left unchanged, no post-hoc tuning.
 - SCITT: local Merkle log + external public registration done (root anchor leaf 95094 + 32 statements leaves 95095–95126); external TS policy is open and does not authenticate issuer identity.
 - HUDERIA mapping is a draft, not a certification or legal compliance claim.

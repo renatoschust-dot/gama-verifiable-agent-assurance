@@ -139,9 +139,9 @@ AgentMujo v2d + calc **4/8 = 50 %** (v0.1: 4/8).
 Decision: final candidate = base + calc + oracle v0.2; v2d rejected on held-out.
 Raw `results/lumi_toolloop_*_calc_heldout.json`, report `reports/heldout_lumi.md`, rescore `results/heldout_v02.json`.
 
-### Current status — published v1.4 (2026-12-30)
+### Current status — published v1.5 (2026-12-30)
 
-- **Published:** GitHub `https://github.com/renatoschust-dot/gama-verifiable-agent-assurance` (latest tag `v1.4.1`; earlier tags kept as history), Hugging Face dataset `https://huggingface.co/datasets/BH-Language-AI/gama-verifiable-agent-assurance`, Zenodo concept DOI **10.5281/zenodo.25792299** (version DOIs e.g. `10.5281/zenodo.25795166` for v1.4). License **Apache-2.0**.
+- **Published:** GitHub `https://github.com/renatoschust-dot/gama-verifiable-agent-assurance` (latest tag `v1.5`; earlier tags kept as history), Hugging Face dataset `https://huggingface.co/datasets/BH-Language-AI/gama-verifiable-agent-assurance`, Zenodo concept DOI **10.5281/zenodo.25792299** (version DOIs e.g. `10.5281/zenodo.25795166` for v1.4). License **Apache-2.0**.
 - **Final evaluation:** Qwen3.5-9B base + `calc` + mandate + oracle v0.2 on LUMI `dev-g` (1× MI250X, account 465003886, requested cpus=4/AllocCPUS 8, no CPU partition): dev **24/24**, sealed held-out **8/8**, held-out gap 0 pp; AgentMujo v2d rejected on held-out (4/8).
 - **Evidence layers (all validated):**
   - `results/lumi_evidence/` — 32 v1.0 runs, post-run signed chains (32/32 signatures).
@@ -151,5 +151,6 @@ Raw `results/lumi_toolloop_*_calc_heldout.json`, report `reports/heldout_lumi.md
 - **Validation:** `python3 scripts/validate_bundle.py --json` → overall `ok: true` with sections `lumi`, `lumi_online`, `scitt`, `external_ts`; **37/37 unit tests**; `bash scripts/reproduce.sh` is CPU-only (no GPU, no private key).
 - **Reproducibility:** clean-machine checks on `oracle` and `linux3` (no `/root/gamaos`, no `cbor2` for external verification); staging `dist/gama-assurance-v1.0-candidate/` (234 files, no private keys); `release_manifest.json` (125 files).
 - **Replication:** LUMI GPU jobs 24773462 (dev 24/24) and 24773630 (held-out 8/8), raw outputs identical to original (`reports/replication_lumi.md`).
+- **Multi-seed robustness (v1.5):** job 24778890, temperature 0.7 / top_p 0.9, seeds 1/2/3 → **31/32 = 96.88 %** on every seed (mean/worst), dev 23–24/24, held-out 7–8/8; failures documented in `reports/multiseed_robustness_v15.md`.
 - **Docs:** model card `docs/model_card_candidate.md`; checklist `docs/publication_checklist.md`; independent reproduction `docs/independent_reproduction.md`; reports `reports/`.
 - **Remaining limitations:** single greedy seed, small split (24+8); open public TS policy does not authenticate issuer identity; online LUMI job key is ephemeral + release post-job attestation (no HSM/hardware attestation); HUDERIA mapping is draft, not certification.

@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FILES = [
     "README.md", "CITATION.cff", "LICENSE", "NOTICE", "reports/release_gate_v1.0.md", "reports/heldout_lumi.md", "reports/lumi_baseline.md",
-    "reports/kaggle_baseline.md", "reports/week1_gate.md", "reports/independent_reproduction.md", "reports/replication_lumi.md", "reports/online_signing_v11.md", "reports/scitt_transparency_v12.md", "reports/external_scitt_anchor_v13.md",
+    "reports/kaggle_baseline.md", "reports/week1_gate.md", "reports/independent_reproduction.md", "reports/replication_lumi.md", "reports/online_signing_v11.md", "reports/scitt_transparency_v12.md", "reports/external_scitt_anchor_v13.md", "reports/multiseed_robustness_v15.md",
     "docs/huderia-mapping.md", "docs/evidence-contract.md", "docs/real_model_protocol.md",
     "docs/model_card_candidate.md", "docs/publication_checklist.md", "docs/release_keys.md",
     "docs/independent_reproduction.md", "scripts/reproduce.sh", "scripts/verify_clean.py",
@@ -16,6 +16,8 @@ FILES = [
     "scripts/lumi_toolloop_calc.py", "scripts/lumi_toolloop_heldout.py",
     "scripts/lumi_replication.sbatch", "scripts/lumi_replication_heldout.sbatch",
     "scripts/lumi_online_assurance.py", "scripts/lumi_online.sbatch", "scripts/attest_online_bundle.py",
+    "scripts/lumi_multiseed_eval.py", "results/lumi_multiseed_seed1.json", "results/lumi_multiseed_seed2.json",
+    "results/lumi_multiseed_seed3.json", "results/lumi_multiseed.log",
     "scripts/transparency_log.py", "scripts/register_scitt_bundle.py", "keys/transparency_ed25519.pub.pem",
     "scripts/verify_external_scitt.py", "scripts/verify_external_statements.py", "scripts/register_scitt_statements.py", "scripts/cbor_min.py", "tests/test_scitt_bundle.py", "tests/test_external_ts.py",
     "scripts/audit_release.py", "results/heldout_v02.json", "results/rescore_v02.json",

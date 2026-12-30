@@ -1,4 +1,4 @@
-# Publication checklist — v1.4.1 (updated 2026-12-30)
+# Publication checklist — v1.5 (updated 2026-12-30)
 
 ## Done (technical)
 
@@ -13,7 +13,7 @@
 - [x] Provenance: raw JSON sha256 + SLURM job ids + sacct resource evidence (dev-g, gpu:mi250:1, AllocCPUS 8, no CPU partition).
 - [x] HUDERIA draft mapping + explicit non-certification claim (`docs/huderia-mapping.md`).
 - [x] Release gate + manifest (`reports/release_gate_v1.0.md`, `release_manifest.json`).
-- [x] Sanitized staging tree rebuilt (`dist/gama-assurance-v1.0-candidate/`, 234 files, no private keys).
+- [x] Sanitized staging tree rebuilt (`dist/gama-assurance-v1.0-candidate/`, no private keys).
 - [x] Clean-copy check of staging: `validate_bundle.py` ok (all sections) + **37/37** unit tests pass.
 - [x] Pre-publication audit ok (`reports/prepublication_audit.json`): validator, raw hashes, heldout manifest, release manifest, release key, staging hygiene.
 - [x] CPU-only independent verification script `scripts/reproduce.sh` + `scripts/verify_clean.py` (no GPU/private key) and docs `docs/independent_reproduction.md`.
@@ -21,7 +21,7 @@
 ## Open before public release (owner decisions/actions)
 
 - [x] License chosen: **Apache-2.0** for our bundle code/docs (`LICENSE`, `NOTICE`; base model also Apache-2.0).
-- [x] Public target published: GitHub `renatoschust-dot/gama-verifiable-agent-assurance` (latest tag `v1.4.1`; earlier tags retained),
+- [x] Public target published: GitHub `renatoschust-dot/gama-verifiable-agent-assurance` (latest tag `v1.5`; earlier tags retained),
   HF dataset `BH-Language-AI/gama-verifiable-agent-assurance`,
   Zenodo concept DOI `10.5281/zenodo.25792299` (latest archived version DOI `10.5281/zenodo.25795166` for v1.4).
 - [x] Independent clean-machine checks: `oracle` (commit 354ac40) and `linux3` (no `/root/gamaos`) → initial failure found in adapters; fixed with self-contained fallback; linux3 now 37/37 OK (`reports/independent_reproduction.md`, current `v1.4`; earlier milestone 25/25 at `v1.0-candidate.1`). External human third party still optional.
@@ -32,7 +32,8 @@
 - [x] Per-statement external registration: 32 COSE_Sign1 statements at leaves 95095–95126 (tree size 95127), offline verified 32/32.
 - [ ] External TS issuer-binding / closed-policy registration (public TS policy is open; receipt does not attest issuer identity).
 - [x] LUMI GPU replication (post-publication): jobs 24773462/24773630, raw outputs identical to original; dev 24/24, held-out 8/8 under oracle v0.2 (`reports/replication_lumi.md`).
-- [ ] Optional: more tasks / multi-seed variance / broader model comparison (current split is small).
+- [x] Multi-seed robustness (seeds 1/2/3, temperature 0.7): **31/32 = 96.88 %** on every seed; dev 23–24/24, held-out 7–8/8 (`reports/multiseed_robustness_v15.md`, job 24778890).
+- [ ] Optional: more tasks / broader model comparison (current split is small).
 
 ## Reproduce checks locally
 
