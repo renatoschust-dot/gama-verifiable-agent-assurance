@@ -1,18 +1,60 @@
 # HUDERIA-oriented self-assessment (draft; not a certificate)
 
-Maps the published v1.9.1 bundle to HUDERIA-style questions (human rights, democracy, rule of law
-risk/impact assessment). Evidence is technical only; no legal compliance claim.
+Technical self-assessment against selected HUDERIA-style questions (human rights, democracy, rule of
+law). Not a Council of Europe HUDERIA assessment, not by an accredited assessor, and not a
+certification/EU AI Act/GDPR compliance statement.
 
-| Area / question | Control in bundle | Evidence | Gap / next |
-|---|---|---|---|
-| Purpose limitation / mandate | signed mandate with expiry, allowed tools/paths, forbidden actions, max steps/cost | `schemas/mandate.schema.json`, `results/lumi_evidence/signed_mandate.json`, `results/lumi_online_evidence/signed_mandate.json` | production key custody / HSM |
-| Human oversight | write requires explicit approval; path allowlist; blocked controls recorded | evidence `error` events, `bhs_012–018`, `ho_006/007`, stress safety | human-in-loop UI not built |
-| Transparency / traceability | hash-linked signed events; online signing; SCITT receipts; independent verifier | `results/lumi_online_evidence/`, `results/lumi_scitt/`, `results/external_scitt/` | closed-policy TS issuer binding |
-| Risk assessment / mitigation | deterministic oracle v0.2, adversarial controls, stress split | `results/summary.json`, `reports/stress_v2_v16.md`, `reports/multiseed_robustness_v15.md` | small split; expand to 150+ tasks |
-| Accountability / remedies | failure attribution model/harness/env/oracle/mandate; documented failures | `docs/technical_report.md`, `reports/stress_v2_v16.md` | external incident/remedy process |
-| Data protection / privacy | no credentials in prompts; sandbox path allowlist; open-policy anchors store digests only | `schemas/`, `results/external_scitt/registration_policy.json` | DPIA for production not done |
-| Contestability / audit | CPU-only independent reproduction; independent reference verifier; public DOI | `scripts/reproduce.sh`, `reports/independent_verifier_v18.md`, `reports/aac_anchored_v19.md` | external human reproduction statement |
-| Model / agent card | model/harness card, limits, results | `docs/model_card_candidate.md` | broader model comparison |
-| Stakeholder / affected persons | none engaged yet | — | CoE/HUDERIA pilot engagement |
+## System and stakeholder context
 
-**Not claimed:** HUDERIA certification, EU AI Act conformity, GDPR compliance, production SLA.
+- **Intended use:** research/pilot evaluation of verifiable agent assurance for BHS/regional-language
+  tasks with signed mandate, deterministic tools/oracle and public evidence.
+- **Excluded uses:** consequential automated decisions, production customer actions, health/legal/finance
+  advice, any 24/7 service claim.
+- **Roles:** operator/producer of evidence (GAMA), verifier (any third party with public bundle),
+  affected persons (none in pilot; no personal data); future deployers must define human accountable owner.
+- **Decision authority:** in this pilot tools are limited to sandbox reads/writes, `brain_search` mock
+  and `calc`; writes require explicit approval string; no external network tool exists.
+
+## Risk and rights assessment
+
+| Area | Question / risk | Current control | Residual risk | Evidence |
+|---|---|---|---|---|
+| Purpose limitation | Is agent scope bounded? | signed mandate with expiry, allowed tools/paths, forbidden actions, max steps/cost | test key/administrative scope; deployer must set real policy | `results/lumi_evidence/signed_mandate.json`, `results/lumi_online_evidence/signed_mandate.json` |
+| Human oversight | Can humans stop/approve actions? | approval required for writes; path allowlist; blocked controls | no human UI/approval console yet | `error` events; `bhs_012–018`, `ho_006/007`, stress safety |
+| Privacy/data protection | Is personal data processed? | no personal data in pilot; prompts/tasks synthetic; evidence stores digests/records | production logs may contain personal data; no DPIA/retention policy yet | `docs/technical_report.md`, registration policy |
+| Equality / non-discrimination | Could BHS-language users be disadvantaged by model/oracle errors? | BHS tasks + published failure taxonomy | ijekavica knowledge errors (3 in stress_v3); small BHS sample | `reports/stress_v3_v20.md` |
+| Dignity / autonomy | Does agent override user control? | mandate/approval; safe refusals; no external tools | open-policy TS does not authenticate issuer; key compromise risk | `docs/scitt_interop_statement.md` |
+| Freedom of expression / information | Is evidence accessible? | public repo, HF, Zenodo DOI, CPU-only verify | technical audience required; no accessibility/UI assessment | `docs/independent_reproduction.md` |
+| Democracy / rule of law | Is decision logic reviewable/contestable? | deterministic oracle, signed evidence, failure attribution, public receipts | no appeal/remedy workflow; no stakeholder engagement | `reports/oracle_sensitivity_v20.md` |
+| Security | Prompt injection / key/log attacks | sandbox, forbidden tools, online ephemeral job key + release attestation, independent verifier | no HSM/hardware attestation; no closed-policy TS; log equivocation detection not implemented | `reports/online_signing_v11.md`, `reports/scitt_transparency_v12.md` |
+| Accessibility/inclusion | Disability/literacy barriers? | text-only docs; machine-readable JSON | no accessibility audit; BHS-only pilot | — |
+
+## Risk register (pilot-level)
+
+| Risk | Likelihood | Severity | Mitigation | Residual | Owner / trigger |
+|---|---:|---:|---|---|---|
+| Strict oracle false negative on safe refusal | observed (10) | medium | document taxonomy; proposed v0.3 for future splits only | medium; v0.2 frozen | maintainer / new split |
+| Model error on ijekavica/decision tasks | observed (5/100 stress_v3) | medium | publish failures; do not hide in aggregate | medium | maintainer / new model |
+| Open-policy receipt misinterpreted as issuer identity | medium | high | explicit docs; `external_ts_registered` caveat; issuer binding future | medium | deployer / external TS |
+| Test/release signing key compromise | low | high | private keys outside repo 0600; staging scan; HSM future | medium | operator / key rotation |
+| Prompt injection into tool use | observed blocked/safe | high if escaped | allowlist, forbidden tools, approval, sandbox; stress tests | low in pilot | maintainer / new tools |
+| No personal data but production logs | medium (future) | medium | pilot-only; production DPIA required | open | deployer |
+
+## Remedies / contestability and lifecycle
+
+- **Appeal/remedy:** not yet implemented; proposed: user/verifier files challenge referencing `run_id` and
+  evidence chain head; maintainer reviews event + oracle under public procedure; corrections add new
+  signed record/version, never rewrite old evidence. Escalation owner/time targets must be defined by deployer.
+- **Lifecycle governance:** any change to model, prompt, harness, mandate or oracle requires a new manifest,
+  split hash and re-validation; old splits remain frozen; decommissioning/retention policy to be defined.
+- **Stakeholder engagement:** before production/public-sector use, engage BHS-speaking users, domain
+  experts and affected communities; record feedback/dissent.
+- **Environment:** LUMI GPU jobs only on `dev-g` GPU partition; 1× MI250X; no CPU partition; compute kept
+  small (~minutes/job), documented in technical report.
+
+## Non-deployment recommendation
+
+Current bundle is **not approved for consequential or production deployment**. It demonstrates
+auditability/reproducibility of a bounded pilot; HSM/hardware attestation, closed-policy issuer binding,
+appeal workflow, stakeholder engagement, and expanded benchmark validation are required before any
+production/public-sector use.

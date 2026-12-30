@@ -1,17 +1,17 @@
 {
-  "release": "gama-verifiable-agent-assurance-v2.0",
-  "status": "published_v2.0",
+  "release": "gama-verifiable-agent-assurance-v2.1",
+  "status": "published_v2.1",
   "date": "2026-12-30",
   "candidate_model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",
   "oracle": "oracle-v0.2",
   "harness": "gama-assurance-0.2-lumi-calc",
   "files": {
     "README.md": {
-      "sha256": "e782eaef0ac738adba2bd5f084007eaccb3031a181ed451dbc9721ee82bb1bb4",
-      "bytes": 12390
+      "sha256": "9f1823cd79f6020428347789dcb51c26eac0d9218941a55b1509323a49d1727d",
+      "bytes": 12623
     },
     "CITATION.cff": {
-      "sha256": "5b5b45a89c6bfd33cd2d627919350de03ad5c6ed345139c72d9691f915db1e61",
+      "sha256": "c4c2461049baf998eac4b50cebcf825b3552bdaf09db88eb4b4a5be3e30b9ff9",
       "bytes": 1098
     },
     "LICENSE": {
@@ -23,7 +23,7 @@
       "bytes": 509
     },
     "reports/release_gate_v1.0.md": {
-      "sha256": "c647c666a13fda10ac5aebd5a05c62cdca1245d74dd952e9243cab5b934cc315",
+      "sha256": "2b4d5c30f7de8b9c553bec7c3a4391e27a3f0d46fcbb66335ee0bedf97627c82",
       "bytes": 4985
     },
     "reports/heldout_lumi.md": {
@@ -90,6 +90,22 @@
       "sha256": "939731eadc2f20ec647486c3c468fc85668e2f580702205e25523f43446a40bc",
       "bytes": 2166
     },
+    "reports/scitt_interop_submission_draft.md": {
+      "sha256": "5c3d7adaaf1ae372a21bd23669d45d322daf972f2848749854b9345c873e2526",
+      "bytes": 2204
+    },
+    "reports/coe_huderia_pilot_note.md": {
+      "sha256": "f3f45304e670a8d6bb4a61bde47ad753a62795ba6b10cbecf7579a2de8406240",
+      "bytes": 1585
+    },
+    "reports/grant_pack_v21.md": {
+      "sha256": "08a8b33607b0a867a63f9465d05337c29a1a3b5bfe58f17e712707b9fb4d9ead",
+      "bytes": 2096
+    },
+    "reports/sister_codex_interop_review_v21.md": {
+      "sha256": "8e119d4483f756c57858faec221a1b4d5eb7475e1f69c930fe48f5a865337ae8",
+      "bytes": 10937
+    },
     "docs/huderia-mapping.md": {
       "sha256": "256382d898b3388092cd16618cb41245d955213a73de00da271b5218a4f8f19d",
       "bytes": 5248
@@ -107,7 +123,7 @@
       "bytes": 2780
     },
     "docs/publication_checklist.md": {
-      "sha256": "cf89d7fd28b812a91c75a0d1b3400b7f611348cafb6fff1abffe260bcff059d9",
+      "sha256": "a320ccc3d3a9fc7153ba011121b53e483edad2f5b58992675502026c2de1936e",
       "bytes": 4711
     },
     "docs/release_keys.md": {
@@ -115,7 +131,7 @@
       "bytes": 865
     },
     "docs/technical_report.md": {
-      "sha256": "c99b730d432431caacf2813b1d7f70c13600203cdb46008a35e86e5a2f276e51",
+      "sha256": "1bca8ba847741ee71a5bac02150b091986c4ed8316fcfac58b16215c91adf73c",
       "bytes": 7203
     },
     "docs/verifiable_agent_roadmap.md": {
@@ -127,8 +143,8 @@
       "bytes": 2207
     },
     "docs/huderia_self_assessment.md": {
-      "sha256": "ced2289d3657a0b8cf0456288d71eb32fb4d4b387d01b23164f3c667b2901cea",
-      "bytes": 2223
+      "sha256": "e0a74455a74be13dd5c61b898bcfdda060df4ad6a374cd018732b9aad2e3b764",
+      "bytes": 5707
     },
     "docs/oracle_v03_proposal.md": {
       "sha256": "5431501faea44c0bd76d490501c9da84c44bf434c944a9eebe1c0b4ee4e9cac4",
@@ -219,8 +235,8 @@
       "bytes": 1870
     },
     "scripts/make_release_manifest.py": {
-      "sha256": "7476c30181a526a05c324970e9319b0884c7afc16f19858799d222d8432d87f1",
-      "bytes": 5253
+      "sha256": "98504d6aabd223027df6fc7c1ef4ac80806c1a07d14b94f8840bdc4d387663a0",
+      "bytes": 5414
     },
     "scripts/lumi_toolloop_calc.py": {
       "sha256": "b90dd9a90972d6741f4135bf59671f935f49c941aa1b432c7028fbf211219704",
