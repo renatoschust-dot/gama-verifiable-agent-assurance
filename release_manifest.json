@@ -7,8 +7,8 @@
   "harness": "gama-assurance-0.2-lumi-calc",
   "files": {
     "README.md": {
-      "sha256": "beef9971f8d29a87443457a3714fb8d6f8a681f0fbb2e6f4a4e40946ec343a49",
-      "bytes": 9072
+      "sha256": "7b6c9cae0b565b49dc64d48b415ab36942c5df143fce80e018d3efa013416797",
+      "bytes": 9217
     },
     "CITATION.cff": {
       "sha256": "0e4e2efddd47ebfb4e1c866b69df24a5ba689c37acd75c93de3b0bf990a29e1c",
@@ -23,8 +23,8 @@
       "bytes": 509
     },
     "reports/release_gate_v1.0.md": {
-      "sha256": "406926216c885c42f6b361f9c88ee860a77901ae7aefe8af0b37d89dfc3e1ebb",
-      "bytes": 4352
+      "sha256": "66e8039e76bd29f5d38cb744864f73d8c34f6d702c7ff5114deefebffd93ca3f",
+      "bytes": 4610
     },
     "reports/heldout_lumi.md": {
       "sha256": "758c0e93374273062e2e6a11154275b0a9bfb0afdc5f6d0ba2753dd349e9e190",
@@ -41,6 +41,10 @@
     "reports/week1_gate.md": {
       "sha256": "c56e629d8d245e491c62099517002107f338a646c14751cb77d265b42344175f",
       "bytes": 3780
+    },
+    "reports/independent_reproduction.md": {
+      "sha256": "2baf0cc1aac448bd9b6c5fe18a9f565866a4abca402585c68cc4676213b5bfc3",
+      "bytes": 1231
     },
     "docs/huderia-mapping.md": {
       "sha256": "9a5bdd51501ab4186ca38465d669777fc21edb9aa1508847d9c2f808c528953f",
@@ -59,8 +63,8 @@
       "bytes": 2502
     },
     "docs/publication_checklist.md": {
-      "sha256": "d8a41e00b78262f548ca18736788954281a99236cd31b92a1527292ab6056d8a",
-      "bytes": 2815
+      "sha256": "229d4d356167b43775de4c890059f4d7361fe9d669b159aeed39eecf876a8e76",
+      "bytes": 3009
     },
     "docs/release_keys.md": {
       "sha256": "0e17183a53639f318ebf389570bfe962849c8bb2d4ff4cefe608924fbfdb8602",
@@ -135,8 +139,8 @@
       "bytes": 1870
     },
     "scripts/make_release_manifest.py": {
-      "sha256": "19b82be848d11a163bcdee296cdba3289e6d2705063087fde40254a20868dc16",
-      "bytes": 2669
+      "sha256": "6822405d551e7b971908e0ec99ee677b5facf286395191a95096631e19bb4ada",
+      "bytes": 2708
     },
     "scripts/audit_release.py": {
       "sha256": "94cc0b3e88d83ca78a61e6c10ba11fc5a21319c2edcbf59f9bbf891e1f5407ae",

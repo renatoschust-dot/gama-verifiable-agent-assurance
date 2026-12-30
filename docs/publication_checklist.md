@@ -24,7 +24,7 @@
 - [x] Public target published: GitHub `renatoschust-dot/gama-verifiable-agent-assurance` (tag `v1.0-candidate`),
   HF dataset `BH-Language-AI/gama-verifiable-agent-assurance`,
   Zenodo DOI `10.5281/zenodo.25792300` (concept `10.5281/zenodo.25792299`).
-- [ ] Independent **third-party reproduction** on a clean machine (run validator/tests; verify raw hashes).
+- [x] Independent clean-machine checks: `oracle` (commit 354ac40) and `linux3` (no `/root/gamaos`) → initial failure found in adapters; fixed with self-contained fallback; linux3 now 25/25 OK (`reports/independent_reproduction.md`, tag `v1.0-candidate.1`). External human third party still optional.
 - [ ] Production/HSM key + online signing inside the runner (current bundle is post-run reconstruction).
 - [ ] Optional: SCITT transparency-service registration (local SCITT-shaped fields only today).
 - [ ] Optional: more tasks / multi-seed variance / broader model comparison (current split is small).

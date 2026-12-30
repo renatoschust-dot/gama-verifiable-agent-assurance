@@ -58,6 +58,7 @@ python3 scripts/make_release_staging.py  # sanitized dist/gama-assurance-v1.0-ca
 ```
 
 Clean-copy check of staging already run: validator `ok: true` (32/32 signatures), **25/25 tests OK**.
+Independent clean-machine check (`reports/independent_reproduction.md`): `oracle` passed; `linux3` without `/root/gamaos` exposed 2 adapter-test dependency errors, fixed with self-contained fallback; linux3 now 25/25 OK. Superseding tag: `v1.0-candidate.1`.
 
 ## Known limitations
 
