@@ -1,5 +1,5 @@
 {
-  "release": "gama-verifiable-agent-assurance-v1.3.1",
+  "release": "gama-verifiable-agent-assurance-v1.4",
   "status": "local_unpublished_candidate",
   "date": "2026-12-30",
   "candidate_model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",
@@ -7,8 +7,8 @@
   "harness": "gama-assurance-0.2-lumi-calc",
   "files": {
     "README.md": {
-      "sha256": "1b1fe56db09b4bab90e86e1fe1b7b71357b53139aa58c8654a8682020327701b",
-      "bytes": 10338
+      "sha256": "2dc25e49084968109c148e1428388d93df9cef5437a4f16dcf3af8049c486ea8",
+      "bytes": 10567
     },
     "CITATION.cff": {
       "sha256": "1f80095d287d0976fd2fb9fd8088917129949811014f9d07ad8cbc745e0a0785",
@@ -59,12 +59,12 @@
       "bytes": 2262
     },
     "reports/external_scitt_anchor_v13.md": {
-      "sha256": "336672ffbdad9040505a41af5eb96279ee6695c391129ddde323082505dad5f5",
-      "bytes": 2072
+      "sha256": "03dada21eb57deea844175668954dc43a04a83eb2c72d336f414371c52bbc55b",
+      "bytes": 3242
     },
     "docs/huderia-mapping.md": {
-      "sha256": "5da0de7fe851f6b0601ec5fd76013cac7968feeea41bb9b36441aafec62b491c",
-      "bytes": 4285
+      "sha256": "bc2eaacaab649e41ca73958a1b95165658e329ef2339372bba7210b0e76fdef1",
+      "bytes": 4326
     },
     "docs/evidence-contract.md": {
       "sha256": "68fce7c807dddda679f717c6040b197bfb8e60877fe4b815499a6802815aea5e",
@@ -79,8 +79,8 @@
       "bytes": 2502
     },
     "docs/publication_checklist.md": {
-      "sha256": "ce1c40f615ee172fbbbb8db21453c5f175a1afc7b69e4c792798b997648f8dfd",
-      "bytes": 3862
+      "sha256": "b9242a5472807eb5192148cb866a0580d63e0dc070be069a26c717f1ebccf5a5",
+      "bytes": 3997
     },
     "docs/release_keys.md": {
       "sha256": "0e17183a53639f318ebf389570bfe962849c8bb2d4ff4cefe608924fbfdb8602",
@@ -135,8 +135,8 @@
       "bytes": 1022
     },
     "scripts/validate_bundle.py": {
-      "sha256": "7a888e1cef1eb686ea40200c8de92d8e7660246f27de55a275372a9f3d6c5f74",
-      "bytes": 23212
+      "sha256": "bd0c457d0898e70d9d04ec11d54beabeb2c0b798d8c2d0bde92f752ccc993e44",
+      "bytes": 23964
     },
     "scripts/oracle_v02.py": {
       "sha256": "e7f51013905521ddacad240d3e3887fc7df3a68b59822aa6ac32540f328ed6f7",
@@ -155,8 +155,8 @@
       "bytes": 1870
     },
     "scripts/make_release_manifest.py": {
-      "sha256": "ff2edad4c14cdf5f7a2fca0a6785683e39c6f89591439d19ee5b9c526af1d88d",
-      "bytes": 3839
+      "sha256": "74e171e225d04a9b9af71e14329423bc588791bae70a01dbbd2de7481e462401",
+      "bytes": 3918
     },
     "scripts/lumi_toolloop_calc.py": {
       "sha256": "b90dd9a90972d6741f4135bf59671f935f49c941aa1b432c7028fbf211219704",
@@ -202,6 +202,14 @@
       "sha256": "4efa9bfd5496c994ce50ea17ba981704e7eceaeb0308bd3ea64ad67bc64d0595",
       "bytes": 4913
     },
+    "scripts/verify_external_statements.py": {
+      "sha256": "9afbc88c1047be4e18e2528980d36e8445e45f43e8687143a52e9c80813a4cd2",
+      "bytes": 6683
+    },
+    "scripts/register_scitt_statements.py": {
+      "sha256": "6b04f1fd67e82b777d85ed7296e1b74d6ab55bb11b0f9f71ae176c7caae7170f",
+      "bytes": 3705
+    },
     "scripts/cbor_min.py": {
       "sha256": "5cf3f6704ff91c303ac7d055706a1d6ead59aa6af4b0a98d74ed656799a65bc5",
       "bytes": 2839
@@ -211,8 +219,8 @@
       "bytes": 2276
     },
     "tests/test_external_ts.py": {
-      "sha256": "f1cac13eb53b66de7b887c0c85322ad934d8ff82f416ab7b30fa1f26850f961d",
-      "bytes": 2132
+      "sha256": "fea08d31a4e8ebc24b6d355d9eca832372aa38aa540e9090b52a92f77675fd58",
+      "bytes": 2357
     },
     "scripts/audit_release.py": {
       "sha256": "94cc0b3e88d83ca78a61e6c10ba11fc5a21319c2edcbf59f9bbf891e1f5407ae",
@@ -477,6 +485,18 @@
     "results/external_scitt/registration_policy.json": {
       "sha256": "dbef0a0df469b9f200d8caa6e271f6f6a11fe049aa37266f9d7121cfddbd2eb4",
       "bytes": 21600
+    },
+    "results/external_scitt/statements.jsonl": {
+      "sha256": "5219a8a0b43498855d4655125e08237100a9aa802bc44c3a6b9a5e00a356f869",
+      "bytes": 49616
+    },
+    "results/external_scitt/statements_summary.json": {
+      "sha256": "0f7c94f9a80bead0fa987229a84bfd08425efb4ef3493488ea444090c10e97a7",
+      "bytes": 1723
+    },
+    "results/external_scitt/statements_verification.json": {
+      "sha256": "1d37e6756b130c75c4006662df0a00f7130b561055320dd56eec707eab1dee05",
+      "bytes": 151
     },
     "results/external_scitt/sth.json": {
       "sha256": "d7bc843b7d6dd7576fc88f06252b2da76bb4f8393c78c245414ef48177051654",

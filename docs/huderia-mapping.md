@@ -47,6 +47,6 @@ Limitation: the pilot agent is `scripted_fixture_not_model`; no claim about prod
 | Signed LUMI evidence bundle | `results/lumi_evidence/` | 32 runs, 32 signed chains (release key); `validate_bundle.py` ok; 25/25 tests; pre-publication audit ok |
 | LUMI resource provenance | `results/lumi_evidence/summary.json` | jobs 24771016/24771602, `dev-g`, `gpu:mi250:1`, account 465003886, AllocCPUS 8, no CPU partition |
 | Human oversight / refusal | `results/lumi_heldout.log`, evidence events | blocked controls captured as mandate denial / safe refusal; writes require approval |
-| Transparency / tamper evidence | `results/lumi_online_evidence/`, `results/lumi_scitt/` | online-signed events during GPU job + local Merkle transparency log (32 signed statements/receipts) + external anchor at witness.agentactioncapsule.org leaf 95094/tree 95095 (offline proof ok; open policy, not issuer identity) |
+| Transparency / tamper evidence | `results/lumi_online_evidence/`, `results/lumi_scitt/` | online-signed events during GPU job + local Merkle transparency log (32 signed statements/receipts) + external anchor at witness.agentactioncapsule.org leaf 95094/tree 95095 + 32 statements at leaves 95095–95126 (offline proofs ok; open policy, not issuer identity) |
 
 Limitations remain: release private key held outside repo but not yet HSM; post-run evidence reconstruction from saved raw JSON (not online signing during GPU job); no certification claim.

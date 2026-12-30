@@ -19,3 +19,4 @@
 {"ts": "2026-12-30T14:29:39", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
 {"ts": "2026-12-30T14:29:42", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
 {"ts": "2026-12-30T14:30:57", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
+{"ts": "2026-12-30T14:55:21", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}

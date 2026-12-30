@@ -29,6 +29,7 @@
 - [ ] Production/HSM key or hardware attestation (current online key is ephemeral on compute node + post-job release attestation).
 - [x] Local SCITT-compatible transparency log layer: 32 signed statements, 32 signed Merkle inclusion receipts, signed checkpoint, validator + tests (`reports/scitt_transparency_v12.md`).
 - [x] External public SCITT TS anchor: `witness.agentactioncapsule.org` leaf 95094 / tree_size 95095; offline inclusion+STH+COSE receipt verification ok (`reports/external_scitt_anchor_v13.md`, `results/external_scitt/`).
+- [x] Per-statement external registration: 32 COSE_Sign1 statements at leaves 95095–95126 (tree size 95127), offline verified 32/32.
 - [ ] External TS issuer-binding / closed-policy registration (public TS policy is open; receipt does not attest issuer identity).
 - [x] LUMI GPU replication (post-publication): jobs 24773462/24773630, raw outputs identical to original; dev 24/24, held-out 8/8 under oracle v0.2 (`reports/replication_lumi.md`).
 - [ ] Optional: more tasks / multi-seed variance / broader model comparison (current split is small).

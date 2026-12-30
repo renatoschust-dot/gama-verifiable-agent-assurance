@@ -17,6 +17,10 @@ class TestExternalTS(unittest.TestCase):
         self.assertTrue(rep["external_ts_registered"])
         self.assertEqual(rep["leaf_index"], 95094)
         self.assertEqual(rep["tree_size"], 95095)
+        self.assertTrue(rep["statements_ok"])
+        self.assertEqual(rep["n_statements_verified"], 32)
+        self.assertEqual(rep["statements_leaf_min"], 95095)
+        self.assertEqual(rep["statements_leaf_max"], 95126)
 
     def test_tampered_sth_fails(self):
         with tempfile.TemporaryDirectory() as td:

@@ -280,7 +280,8 @@ def validate_external_scitt(base: Path, scitt_base: Path | None = None) -> dict:
     """Offline verification of external public SCITT TS anchor (registration/inclusion/STH/COSE receipt)."""
     rep = {"ok": True, "ts_url": None, "capsule_id": None, "leaf_index": None, "tree_size": None,
            "root_hash": None, "inclusion_proof_ok": False, "sth_signature_ok": False,
-           "cose_receipt_ok": False, "external_ts_registered": False, "errors": []}
+           "cose_receipt_ok": False, "external_ts_registered": False,
+           "statements_ok": False, "n_statements_verified": 0, "errors": []}
     import base64, hashlib
     import verify_external_scitt as EXT
     try:
@@ -351,6 +352,17 @@ def validate_external_scitt(base: Path, scitt_base: Path | None = None) -> dict:
         v = json.loads(vp.read_text())
         if not v.get("ok"):
             rep["ok"] = False; rep["errors"].append("verification.json not ok")
+    if (base / "statements.jsonl").exists():
+        import verify_external_statements as EXTST
+        sbase = scitt_base if (scitt_base and (scitt_base / "statements.jsonl").exists()) else ROOT / "results/lumi_scitt"
+        srep = EXTST.verify_statements(base, sbase, logpub)
+        rep["statements_ok"] = bool(srep["ok"])
+        rep["n_statements_verified"] = srep["passed"]
+        rep["statements_leaf_min"] = srep["min_leaf_index"]
+        rep["statements_leaf_max"] = srep["max_leaf_index"]
+        rep["statements_max_tree_size"] = srep["max_tree_size"]
+        if not srep["ok"]:
+            rep["ok"] = False; rep["errors"].append({"statements_verification": srep["errors"]})
     return rep
 
 
