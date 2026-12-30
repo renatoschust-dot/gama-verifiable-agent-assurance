@@ -65,3 +65,16 @@ Negative vectors added (from issue #15 review):
   statement signature verifies, receipt fails.
 - `examples/scitt_interop_negative/expected.json` — separate checks from `scitt-cose==0.8.3`
   (`statement_signature_valid`, `receipt_valid_for_statement_entry`).
+
+
+## Limited independent check (issue #15, v2.5)
+
+Konrad (`b7n0de`) independently checked v2.1/v2.4 offline:
+33/33 statement signatures and 33/33 receipts verified; both negative vectors
+(`sig_bitflip`, `wrong_receipt`) reproduced from tag v2.4 and matched `expected.json`;
+entry hash matched `sig_structure` rule. Permission given to link as a limited independent check:
+- https://github.com/ietf-wg-scitt/examples/issues/15#issuecomment-8232056908
+- https://github.com/ietf-wg-scitt/examples/issues/15#issuecomment-8237145951
+
+Scope: STH was not checked and the full bundle/`reproduce.sh` was not reproduced by the reviewer.
+Not a conformance certificate or full audit; see `reports/independent_scitt_review_v25.md`.

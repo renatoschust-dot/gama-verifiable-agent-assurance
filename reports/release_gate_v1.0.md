@@ -4,7 +4,7 @@
 
 **Candidate frozen:** `qwen3.5-9b-base` + `calc` tool + mandate enforcement + **oracle v0.2** + signed evidence bundle.
 Published (2026-12-30), Apache-2.0 licensed:
-- GitHub: `https://github.com/renatoschust-dot/gama-verifiable-agent-assurance` (latest tag **`v2.4`**; earlier tags kept as history)
+- GitHub: `https://github.com/renatoschust-dot/gama-verifiable-agent-assurance` (latest tag **`v2.5`**; earlier tags kept as history)
 - Hugging Face dataset: `https://huggingface.co/datasets/BH-Language-AI/gama-verifiable-agent-assurance`
 - Zenodo concept DOI: `10.5281/zenodo.25792299` (latest archived version DOI `10.5281/zenodo.25795166` for v1.4)
 
