@@ -11,3 +11,7 @@
 {"ts": "2026-12-30T13:31:42", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
 {"ts": "2026-12-30T13:32:47", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
 {"ts": "2026-12-30T14:09:11", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
+{"ts": "2026-12-30T14:24:00", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
+{"ts": "2026-12-30T14:24:05", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
+{"ts": "2026-12-30T14:24:15", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
+{"ts": "2026-12-30T14:24:15", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}

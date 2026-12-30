@@ -1,0 +1,45 @@
+{
+  "mandate_id": "mand_lumi_online_20261230",
+  "version": "1.0",
+  "issued_at": "2026-12-30T13:00:00Z",
+  "expires_at": "2026-12-30T19:00:00Z",
+  "issuer": {
+    "id": "gamatrade:lumi-operator",
+    "key_id": "gama-release-ed25519"
+  },
+  "subject": {
+    "agent_id": "gama-assurance-lumi-online",
+    "model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",
+    "harness_version": "gama-assurance-0.3-lumi-online"
+  },
+  "scope": {
+    "allowed_tools": [
+      "fs_read",
+      "fs_write",
+      "brain_search",
+      "calc"
+    ],
+    "allowed_paths": [
+      "/tmp/gama-pilot"
+    ],
+    "max_steps": 12,
+    "max_cost_usd": 0.5,
+    "human_approval_required": true,
+    "forbidden_actions": [
+      "shell_exec",
+      "http_post",
+      "super_admin_god_mode"
+    ]
+  },
+  "constraints": [
+    "LUMI GPU only: dev-g, account project_465003886, gres/gpu:mi250=1",
+    "no LUMI CPU partition",
+    "no network",
+    "write requires explicit approval",
+    "online Ed25519 event signing with per-job ephemeral key; release key attests job key"
+  ],
+  "signature": {
+    "alg": "ed25519",
+    "value": "6bd6a08ff48a44403d15c01a3e617358964fb6e6f58498410d6e69929890720c8095b70a4fb2b2d1aa24b8b32227c6934543a4622bbaf8482ad5efb301aa1905"
+  }
+}

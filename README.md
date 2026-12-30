@@ -6,7 +6,7 @@ model weights are not included in this repository.
 Public mirrors:
 - GitHub: https://github.com/renatoschust-dot/gama-verifiable-agent-assurance (tag `v1.0-candidate`)
 - Hugging Face dataset: https://huggingface.co/datasets/BH-Language-AI/gama-verifiable-agent-assurance
-- Zenodo DOI (latest v1.0-candidate.1): **10.5281/zenodo.25792474** (concept: 10.5281/zenodo.25792299) — https://zenodo.org/records/25792474
+- Zenodo concept DOI: **10.5281/zenodo.25792299** (always latest version; v1.0-candidate.1 record: 10.5281/zenodo.25792474 — https://zenodo.org/records/25792474; v1.1 archived under same concept)
 - Citation metadata: `CITATION.cff`
 
 Goal: one reproducible evidence bundle for **one BHS agent use case**:
@@ -159,3 +159,4 @@ Raw `results/lumi_toolloop_*_calc_heldout.json`, report `reports/heldout_lumi.md
 - Independent reproduction: `docs/independent_reproduction.md`; CPU-only one-command check `bash scripts/reproduce.sh` (no GPU/private key).
 - Clean-machine checks: `reports/independent_reproduction.md` (oracle + linux3; fixed self-contained adapters fallback; tag `v1.0-candidate.1`).
 - LUMI GPU replication: `reports/replication_lumi.md` (jobs 24773462 dev 24/24 and 24773630 held-out 8/8; raw outputs identical to original; tag `v1.0-candidate.2`).
+- **v1.1 online signing:** `reports/online_signing_v11.md` — job 24774042, 142 events signed **during** the LUMI GPU job with ephemeral job key + release-key attestation; dev 24/24, held-out 8/8. Validator now checks `lumi_online`.

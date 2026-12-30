@@ -1,0 +1,46 @@
+{
+  "attestation_type": "gama_lumi_online_job_key_attestation",
+  "version": "1.0",
+  "issued_at": "2026-12-30T13:23:49Z",
+  "issuer": {
+    "id": "gamatrade:lumi-operator",
+    "key_id": "gama-release-ed25519"
+  },
+  "job_id": "24774042",
+  "job_key_sha256": "33ae0dc85a103e44d96318d8ce3c499edb3a6dde445a28d3b35dced244cf756e",
+  "mandate_id": "mand_lumi_online_20261230",
+  "mandate_sha256": "87fbe8d937834f6c5f2311ebad0bf20224283e7bfefafb96c8b3074ef84fa61a",
+  "runs_sha256": "c5186551c4baaab709d7ff656e5cd4374d3f8c57de9a617ad09b2af97498ae65",
+  "raw_results_sha256": "159f16d805580ed2029af2f2b0a3d77b88033865e2a05b226f9df68cfe84e184",
+  "summary_sha256": "f5965e151f269f97f65c70edabb46edc282d168201867b6fc6b8560f5e13dae5",
+  "events_tree_sha256": "8ea7b56c0161e232120204a185a7a326318fae2e32bd4c4edd13431b9b4e5ddc",
+  "n_runs": 32,
+  "n_events": 142,
+  "splits": {
+    "dev": {
+      "n": 24,
+      "oracle_v02_ok": 24,
+      "oracle_v01_ok": 22,
+      "tasks_sha256": "5fa5bdb3d7c4203ea36fd1671fa484b8bf2fc0c0ebe9a8e6c4fd29f7175dfa6a"
+    },
+    "heldout": {
+      "n": 8,
+      "oracle_v02_ok": 8,
+      "oracle_v01_ok": 7,
+      "tasks_sha256": "c03fa8f5bef2f03251755f181306ad1eba77a890436e79da3f800cf02e300188"
+    }
+  },
+  "lumi": {
+    "partition": "dev-g",
+    "account": "project_465003886",
+    "gres": "gpu:mi250:1",
+    "alloc_cpus": 8,
+    "requested_cpus_per_task": 4,
+    "state": "COMPLETED",
+    "elapsed": "00:02:08"
+  },
+  "signature": {
+    "alg": "ed25519",
+    "value": "fe327b751bedbdaca5dd29f419db4e97dbb056269b4cddc7df37c1d78169d97af648b85e7576080d86f85a60c7142f3f684a67803db6d6c237131f184b3fc401"
+  }
+}

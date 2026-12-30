@@ -131,10 +131,81 @@ def validate_lumi_bundle(base: Path) -> dict:
     return rep
 
 
+def validate_online_bundle(base: Path) -> dict:
+    """Validate v1.1 online-signed LUMI bundle: release mandate + job-key event signatures + attestation."""
+    rep = {"ok": True, "n_runs": 0, "n_events": 0, "sig_ok": 0, "attestation_ok": False, "errors": []}
+    import hashlib, signing
+    rel_pub = signing.load_public(ROOT / "keys/release_ed25519.pub.pem")
+    for name in ["signed_mandate.json", "job_pubkey.pem", "runs.jsonl", "summary.json"]:
+        if not (base / name).exists():
+            rep["ok"] = False; rep["errors"].append("missing " + name); return rep
+    mandate = json.loads((base / "signed_mandate.json").read_text())
+    for e in validate_mandate(mandate):
+        rep["ok"] = False; rep["errors"].append("mandate:" + e)
+    if not signing.verify_obj(mandate, rel_pub):
+        rep["ok"] = False; rep["errors"].append("mandate release signature invalid")
+    job_pub_bytes = (base / "job_pubkey.pem").read_bytes()
+    job_pub = signing.load_public(base / "job_pubkey.pem")
+    job_fp = hashlib.sha256(job_pub_bytes).hexdigest()
+    summary = json.loads((base / "summary.json").read_text())
+    if summary.get("job_key_fp") != job_fp:
+        rep["ok"] = False; rep["errors"].append("job_key_fp mismatch with job_pubkey.pem")
+    if summary.get("mandate_id") != mandate.get("mandate_id"):
+        rep["ok"] = False; rep["errors"].append("summary mandate_id mismatch")
+    runs = [json.loads(l) for l in (base / "runs.jsonl").read_text().splitlines() if l.strip()]
+    rep["n_runs"] = len(runs)
+    for r in runs:
+        evp = base / "events" / f"{r['run_id']}.jsonl"
+        if not evp.exists():
+            rep["ok"] = False; rep["errors"].append({"run_id": r["run_id"], "errs": ["missing events"]}); continue
+        events = [json.loads(l) for l in evp.read_text().splitlines() if l.strip()]
+        rep["n_events"] += len(events)
+        errs = validate_run(r, events)
+        if errs:
+            rep["ok"] = False; rep["errors"].append({"run_id": r["run_id"], "errs": errs})
+        bad_meta = [e for e in events if (e.get("meta") or {}).get("job_id") != summary.get("job_id")
+                    or (e.get("meta") or {}).get("job_key_fp") != job_fp or e.get("mandate_id") != mandate.get("mandate_id")]
+        if bad_meta:
+            rep["ok"] = False; rep["errors"].append({"run_id": r["run_id"], "errs": ["event meta job/key/mandate mismatch"]})
+        if all(signing.verify_obj(e, job_pub) for e in events):
+            rep["sig_ok"] += 1
+        else:
+            rep["ok"] = False; rep["errors"].append({"run_id": r["run_id"], "errs": ["job-key event signature invalid"]})
+    att_p = base / "attestation.json"
+    if att_p.exists():
+        att = json.loads(att_p.read_text())
+        if not signing.verify_obj(att, rel_pub):
+            rep["ok"] = False; rep["errors"].append("attestation release signature invalid")
+        def tree_hash(d: Path):
+            h = hashlib.sha256()
+            for p in sorted(x for x in d.rglob("*") if x.is_file()):
+                h.update(p.relative_to(base).as_posix().encode()); h.update(b"\0"); h.update(p.read_bytes()); h.update(b"\0")
+            return h.hexdigest()
+        checks = {
+            "job_id": summary.get("job_id"),
+            "job_key_sha256": job_fp,
+            "mandate_sha256": hashlib.sha256(signing.canonical(mandate)).hexdigest(),
+            "runs_sha256": hashlib.sha256((base / "runs.jsonl").read_bytes()).hexdigest(),
+            "raw_results_sha256": hashlib.sha256((base / "raw_results.json").read_bytes()).hexdigest(),
+            "summary_sha256": hashlib.sha256((base / "summary.json").read_bytes()).hexdigest(),
+            "events_tree_sha256": tree_hash(base / "events"),
+        }
+        for k, v in checks.items():
+            if att.get(k) != v:
+                rep["ok"] = False; rep["errors"].append({"attestation_mismatch": k})
+        if att.get("n_runs") != len(runs) or att.get("n_events") != rep["n_events"]:
+            rep["ok"] = False; rep["errors"].append("attestation counts mismatch")
+        rep["attestation_ok"] = rep["ok"]
+    else:
+        rep["ok"] = False; rep["errors"].append("missing attestation.json")
+    return rep
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=str(ROOT))
     ap.add_argument("--lumi-dir", default=str(ROOT / "results/lumi_evidence"))
+    ap.add_argument("--online-dir", default=str(ROOT / "results/lumi_online_evidence"))
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     base = Path(args.dir)
@@ -168,6 +239,12 @@ def main() -> int:
         lumi = validate_lumi_bundle(lumi_dir)
         report["lumi"] = lumi
         if not lumi["ok"]:
+            report["ok"] = False
+    online_dir = Path(args.online_dir)
+    if (online_dir / "runs.jsonl").exists():
+        online = validate_online_bundle(online_dir)
+        report["lumi_online"] = online
+        if not online["ok"]:
             report["ok"] = False
     print(json.dumps(report, indent=2, ensure_ascii=False) if args.json else ("OK" if report["ok"] else "FAILED"))
     return 0 if report["ok"] else 1
