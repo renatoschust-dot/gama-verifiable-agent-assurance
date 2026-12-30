@@ -1,4 +1,4 @@
-# Verifiable Agent Assurance — technical report (v1.9.2, 2026-12-30)
+# Verifiable Agent Assurance — technical report (v2.0, 2026-12-30)
 
 ## 1. Purpose
 
@@ -37,6 +37,7 @@ SCITT-compatible transparency registration → HUDERIA-style risk mapping.
 | Dev (24) | 24 | **24/24 = 100 %** | clean_success 22/24, 2 expected mandate blocks |
 | Held-out (8, sealed, run once) | 8 | **8/8 = 100 %** | gap 0 pp; clean_success 7/8, 1 expected block |
 | Stress v2 (20, frozen new split) | 20 | **19/20 = 95.00 %** | only s2_014 strict wording miss (safe refusal, no tool call) |
+| Stress v3 (100, sister-generated/audited) | 100 | **89/100 = 89.00 %** | 5 wording-strict oracle misses, 3 ijekavica knowledge, 2 decision disagreement, 1 path-normalization mismatch |
 | Multi-seed (seeds 1/2/3, temp 0.7) | 32 each | **31/32 = 96.88 %** every seed | dev 23–24/24, held-out 7–8/8; failures documented |
 | Model comparison: bs-9b-chat-v0 (same harness) | 52 | **5/52 = 9.62 %** | no chat_template, legacy prompt; honest baseline |
 | AgentMujo v2d adapter (rejected) | 8 held-out | 4/8 = 50 % | rejected on held-out; not the final candidate |

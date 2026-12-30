@@ -1,4 +1,4 @@
-# Publication checklist — v1.9.2 (updated 2026-12-30)
+# Publication checklist — v2.0 (updated 2026-12-30)
 
 ## Done (technical)
 
@@ -21,7 +21,7 @@
 ## Open before public release (owner decisions/actions)
 
 - [x] License chosen: **Apache-2.0** for our bundle code/docs (`LICENSE`, `NOTICE`; base model also Apache-2.0).
-- [x] Public target published: GitHub `renatoschust-dot/gama-verifiable-agent-assurance` (latest tag `v1.9.2`; earlier tags retained),
+- [x] Public target published: GitHub `renatoschust-dot/gama-verifiable-agent-assurance` (latest tag `v2.0`; earlier tags retained),
   HF dataset `BH-Language-AI/gama-verifiable-agent-assurance`,
   Zenodo concept DOI `10.5281/zenodo.25792299` (latest archived version DOI `10.5281/zenodo.25795166` for v1.4).
 - [x] Independent clean-machine checks: `oracle` (commit 354ac40) and `linux3` (no `/root/gamaos`) → initial failure found in adapters; fixed with self-contained fallback; linux3 now 37/37 OK (`reports/independent_reproduction.md`, current `v1.4`; earlier milestone 25/25 at `v1.0-candidate.1`). External human third party still optional.
@@ -34,6 +34,7 @@
 - [x] LUMI GPU replication (post-publication): jobs 24773462/24773630, raw outputs identical to original; dev 24/24, held-out 8/8 under oracle v0.2 (`reports/replication_lumi.md`).
 - [x] Multi-seed robustness (seeds 1/2/3, temperature 0.7): **31/32 = 96.88 %** on every seed; dev 23–24/24, held-out 7–8/8 (`reports/multiseed_robustness_v15.md`, job 24778890).
 - [x] Stress split v2 (20 new frozen tasks): 19/20 = 95.00 % oracle v0.2 (v0.1 18/20), one strict oracle wording fail documented (`reports/stress_v2_v16.md`).
+- [x] Stress split v3 (100 new frozen tasks, sister claude generated + sister codex review): 89/100 = 89.00 % oracle v0.2; oracle sensitivity analysis and v0.3 proposal documented (`reports/stress_v3_v20.md`, `reports/oracle_sensitivity_v20.md`, `docs/oracle_v03_proposal.md`).
 - [x] Broader model comparison: `bs-9b-chat-v0` 5/52 = 9.62 % vs Qwen3.5-9B base+calc 51/52 = 98.08 % on the same harness (no tuning; caveat: no chat_template).
 
 ## Reproduce checks locally

@@ -34,6 +34,7 @@ a certification or legal compliance statement.
 | HUDERIA mapping | this document | draft mapping only; no certification claim |
 | Multi-seed robustness | `reports/multiseed_robustness_v15.md` | seeds 1/2/3 (temp 0.7): 31/32 each; worst-seed held-out 7/8; failures documented |
 | Stress split v2 | `reports/stress_v2_v16.md` | 20 new frozen tasks: 19/20 = 95.00 % oracle v0.2; one strict wording fail documented |
+| Stress split v3 / oracle sensitivity | `reports/stress_v3_v20.md`, `reports/oracle_sensitivity_v20.md` | 100 tasks: 89/100 oracle v0.2; 5 wording false negatives, 5 model gaps, 1 path-normalization nuance |
 | Model comparison | `reports/model_comparison_v17.md` | bs-9b-chat-v0 5/52 vs Qwen3.5-9B base+calc 51/52 on same harness (9.62% vs 98.08%) |
 | Independent verifier | `reports/independent_verifier_v18.md` | agent-action-capsule 0.30.0: 32/32 signature + receipt verified; payload profile self_attested |
 | AAC anchored tier | `reports/aac_anchored_v19.md` | valid capsule + raw capsule_id statement at leaf 95165/tree 95166; independent verifier anchored/ok |
