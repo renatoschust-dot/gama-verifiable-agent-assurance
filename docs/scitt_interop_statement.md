@@ -40,3 +40,28 @@ sections `lumi`, `lumi_online`, `scitt`, `external_ts`, `aac_anchor`; **40/40 te
 - No SCITT conformance certificate; no external audit yet.
 - HSM/hardware attestation not included.
 - Independent human reproduction statement still to be collected.
+
+
+## Entry-hash rule (`sig_structure`) and negative vectors (v2.4)
+
+The public TS registration policy (`results/external_scitt/registration_policy.json`,
+`receipts.entry.sig_structure`) defines the entry hash as:
+
+```
+entry = SHA-256( CBOR(["Signature1", protected_header_bytes, b"", payload]) )
+```
+
+using RFC 9052 §4.4 `Sig_structure` built from the Signed Statement's protected header and embedded
+payload. The issuer signature is **not** included, and unprotected headers (including attached receipts
+in header 394) are not part of `Sig_structure`. That is why hashing the raw statement bytes or a form
+with an empty unprotected header does not produce the registered `entry_hash` for our `sig_structure`
+statements.
+
+Negative vectors added (from issue #15 review):
+
+- `examples/scitt_interop_negative/sig_bitflip.*` — one bit changed in the issuer signature:
+  statement signature fails, receipt still verifies for the same entry (receipt does not bind issuer signature).
+- `examples/scitt_interop_negative/wrong_receipt.*` — statement 1 with statement 2's receipt:
+  statement signature verifies, receipt fails.
+- `examples/scitt_interop_negative/expected.json` — separate checks from `scitt-cose==0.8.3`
+  (`statement_signature_valid`, `receipt_valid_for_statement_entry`).

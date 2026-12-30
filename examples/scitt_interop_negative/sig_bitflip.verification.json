@@ -1,0 +1,16 @@
+{
+  "signature_verified": false,
+  "receipt_present": false,
+  "receipt_verified": null,
+  "attestation_tier": "signature-invalid",
+  "content_type": null,
+  "authenticated_capsule_id": null,
+  "substrate_errors": [
+    "COSE_Sign1 signature did not verify under the issuer key"
+  ],
+  "receipt_findings": [],
+  "producer_signature": null,
+  "tier_reasons": [],
+  "payload": null,
+  "ok": false
+}

@@ -1,0 +1,20 @@
+{
+  "note": "Two negative SCITT interop vectors: receipt does not bind issuer signature; wrong statement receipt does not verify.",
+  "verifier": "scitt-cose==0.8.3 + agent-action-capsule==0.30.0 (independent implementation)",
+  "vectors": {
+    "sig_bitflip": {
+      "entry_hash": "29f449791647e3bbef4d8c9ebf50919174b041ad81caf6e23934b88ccdc41e36",
+      "statement_signature_valid": false,
+      "statement_err": "signature verification FAILED (InvalidSignature)",
+      "receipt_valid_for_statement_entry": true,
+      "receipt_err": null
+    },
+    "wrong_receipt": {
+      "entry_hash": "29f449791647e3bbef4d8c9ebf50919174b041ad81caf6e23934b88ccdc41e36",
+      "statement_signature_valid": true,
+      "statement_err": null,
+      "receipt_valid_for_statement_entry": false,
+      "receipt_err": "['receipt signature did not verify: signature verification FAILED (InvalidSignature)', 'protected header claims withheld"
+    }
+  }
+}

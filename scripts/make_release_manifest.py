@@ -48,15 +48,15 @@ FILES = list(dict.fromkeys(FILES))
 missing = [f for f in FILES if not (ROOT / f).exists()]
 if missing:
     raise SystemExit("release_manifest missing files: " + ", ".join(missing))
-for sub in ("results/lumi_online_evidence", "results/lumi_scitt", "results/external_scitt"):
+for sub in ("results/lumi_online_evidence", "results/lumi_scitt", "results/external_scitt", "examples/scitt_interop_negative"):
     for p in sorted((ROOT / sub).rglob("*")):
         if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
             rel = p.relative_to(ROOT).as_posix()
             if rel not in FILES:
                 FILES.append(rel)
 manifest = {
-    "release": "gama-verifiable-agent-assurance-v2.3",
-    "status": "published_v2.3",
+    "release": "gama-verifiable-agent-assurance-v2.4",
+    "status": "published_v2.4",
     "date": "2026-12-30",
     "candidate_model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",
     "oracle": "oracle-v0.2",
