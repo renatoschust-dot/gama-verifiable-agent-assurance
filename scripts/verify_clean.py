@@ -21,6 +21,9 @@ def main() -> int:
     if (ROOT / "results/lumi_online_evidence/runs.jsonl").exists():
         orep = V.validate_online_bundle(ROOT / "results/lumi_online_evidence")
         if not orep["ok"]: errors.append({"validator_online": orep["errors"]})
+    if (ROOT / "results/lumi_scitt/statements.jsonl").exists():
+        srep = V.validate_scitt_bundle(ROOT / "results/lumi_scitt", ROOT / "results/lumi_online_evidence")
+        if not srep["ok"]: errors.append({"validator_scitt": srep["errors"]})
     if not (ROOT / "examples/sample_run/run_record.json").exists():
         errors.append("missing sample_run")
     s = json.loads((ROOT / "results/lumi_evidence/summary.json").read_text())
@@ -56,7 +59,7 @@ def main() -> int:
              and re.search(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----", p.read_bytes())]
     if leaks: errors.append({"private_key_files": leaks})
     out = {"ok": not errors, "validator_lumi": rep, "heldout_sha256": ho_manifest["sha256"],
-           "checks": ["signatures(32)", "online_jobkey_signatures", "online_attestation", "schema+chain", "raw_hashes", "rescore_from_raw", "heldout_manifest", "release_manifest", "no_private_keys"],
+           "checks": ["signatures(32)", "online_jobkey_signatures", "online_attestation", "scitt_statements(32)", "scitt_receipts(32)", "scitt_merkle_root", "schema+chain", "raw_hashes", "rescore_from_raw", "heldout_manifest", "release_manifest", "no_private_keys"],
            "errors": errors}
     print(json.dumps(out, indent=2, ensure_ascii=False))
     return 0 if not errors else 1

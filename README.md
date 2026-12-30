@@ -160,3 +160,4 @@ Raw `results/lumi_toolloop_*_calc_heldout.json`, report `reports/heldout_lumi.md
 - Clean-machine checks: `reports/independent_reproduction.md` (oracle + linux3; fixed self-contained adapters fallback; tag `v1.0-candidate.1`).
 - LUMI GPU replication: `reports/replication_lumi.md` (jobs 24773462 dev 24/24 and 24773630 held-out 8/8; raw outputs identical to original; tag `v1.0-candidate.2`).
 - **v1.1 online signing:** `reports/online_signing_v11.md` — job 24774042, 142 events signed **during** the LUMI GPU job with ephemeral job key + release-key attestation; dev 24/24, held-out 8/8. Validator now checks `lumi_online`.
+- **v1.2 SCITT-compatible local transparency log:** `reports/scitt_transparency_v12.md` — 32 signed statements, 32 signed Merkle inclusion receipts, signed checkpoint, tree size 32, root `8dfaa318…5f3603`; validator checks `scitt`. **External TS registration not done** (`external_ts_registered: false`).

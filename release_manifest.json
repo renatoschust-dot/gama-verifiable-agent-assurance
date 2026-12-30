@@ -1,5 +1,5 @@
 {
-  "release": "gama-verifiable-agent-assurance-v1.1",
+  "release": "gama-verifiable-agent-assurance-v1.2",
   "status": "local_unpublished_candidate",
   "date": "2026-12-30",
   "candidate_model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",
@@ -7,8 +7,8 @@
   "harness": "gama-assurance-0.2-lumi-calc",
   "files": {
     "README.md": {
-      "sha256": "c06fd28de8fc64ead4b25a6bfacae1fd01a8639199b7810fd931703a806b9f97",
-      "bytes": 9698
+      "sha256": "91a3c4cf75d4228b0676f243aebd987d443652d2d623b2969f0f195690c953a6",
+      "bytes": 10007
     },
     "CITATION.cff": {
       "sha256": "1f80095d287d0976fd2fb9fd8088917129949811014f9d07ad8cbc745e0a0785",
@@ -54,9 +54,13 @@
       "sha256": "6919c9d7c58f191e48e1a14a1493f2d516df81c0cc5cde885b5659fd5add31e4",
       "bytes": 2454
     },
+    "reports/scitt_transparency_v12.md": {
+      "sha256": "e6e276815a42077a1f6eed7c53636d75d9058d0ea30e493037ee49a007bcafb0",
+      "bytes": 2155
+    },
     "docs/huderia-mapping.md": {
-      "sha256": "9a5bdd51501ab4186ca38465d669777fc21edb9aa1508847d9c2f808c528953f",
-      "bytes": 3964
+      "sha256": "b8129d8c042afb7f02d34967d817a1ad348f7df60084540e2e2f6c68e2954824",
+      "bytes": 4186
     },
     "docs/evidence-contract.md": {
       "sha256": "68fce7c807dddda679f717c6040b197bfb8e60877fe4b815499a6802815aea5e",
@@ -71,8 +75,8 @@
       "bytes": 2502
     },
     "docs/publication_checklist.md": {
-      "sha256": "2beb6d5a50cf4b1e9402fa60b07a86f8ab1b10e8d108c57c6a8779c6cce26883",
-      "bytes": 3417
+      "sha256": "0c9ba316cd298a53c8f3b3bface11166da5f0702877b8c6d2fad01c9680a1685",
+      "bytes": 3635
     },
     "docs/release_keys.md": {
       "sha256": "0e17183a53639f318ebf389570bfe962849c8bb2d4ff4cefe608924fbfdb8602",
@@ -87,8 +91,8 @@
       "bytes": 246
     },
     "scripts/verify_clean.py": {
-      "sha256": "9939f1c586b885b0e8844d210dc390dea8c5bfd39b097e0fd688a887d10b59f8",
-      "bytes": 3406
+      "sha256": "6f06d0150018c45b6bbb5046ce7c1710e8f9a1d53840b5ce1c6a7c20deeb3285",
+      "bytes": 3722
     },
     "keys/release_ed25519.pub.pem": {
       "sha256": "316a3b4f0939d10c44a51a897a6a6f161a5667e060a0e490cb9c7e2c8c700642",
@@ -127,8 +131,8 @@
       "bytes": 1022
     },
     "scripts/validate_bundle.py": {
-      "sha256": "3196c98551e56fce36bc20b260767b766bc89c3f754c48f304e876846278ea34",
-      "bytes": 12660
+      "sha256": "9684505eaaf491a4edad1603bbb7c7afab3ec7f85f75babd7cf8be6d4f9cb87d",
+      "bytes": 18129
     },
     "scripts/oracle_v02.py": {
       "sha256": "e7f51013905521ddacad240d3e3887fc7df3a68b59822aa6ac32540f328ed6f7",
@@ -147,8 +151,8 @@
       "bytes": 1870
     },
     "scripts/make_release_manifest.py": {
-      "sha256": "e12d0582f35b7dbbfe48538bdc7d0168a84d082e64d0896df0e2ad58177ebca6",
-      "bytes": 3444
+      "sha256": "9a80688df720a8ef53ddc937e74c32badf93e209e98c21f9d8da436c74896ebb",
+      "bytes": 3683
     },
     "scripts/lumi_toolloop_calc.py": {
       "sha256": "b90dd9a90972d6741f4135bf59671f935f49c941aa1b432c7028fbf211219704",
@@ -177,6 +181,22 @@
     "scripts/attest_online_bundle.py": {
       "sha256": "c4dba2153b29ff85a6d121af71fd5e849ac5fefa377fb9ca5b36e78b423b518e",
       "bytes": 2691
+    },
+    "scripts/transparency_log.py": {
+      "sha256": "1df0693339b61e1e13a1d8f4ea5ccc1111f5fbb316ab0bd755e03cdd8c27bbb8",
+      "bytes": 1877
+    },
+    "scripts/register_scitt_bundle.py": {
+      "sha256": "981523a73a23460eeebf2c6ca5b15c9243c53dca9e47927648bea47de544e628",
+      "bytes": 5592
+    },
+    "keys/transparency_ed25519.pub.pem": {
+      "sha256": "96de9409f898117715573f13df4429d92fb661c22594fe5c37eb881923489736",
+      "bytes": 113
+    },
+    "tests/test_scitt_bundle.py": {
+      "sha256": "b5e9329e93e40eccb99aaa5836ee3b4875bc0b70a4e693a5cf91dc5843ae821c",
+      "bytes": 2277
     },
     "scripts/audit_release.py": {
       "sha256": "94cc0b3e88d83ca78a61e6c10ba11fc5a21319c2edcbf59f9bbf891e1f5407ae",
@@ -401,6 +421,30 @@
     "results/lumi_online_evidence/tasks_heldout.jsonl": {
       "sha256": "c03fa8f5bef2f03251755f181306ad1eba77a890436e79da3f800cf02e300188",
       "bytes": 1211
+    },
+    "results/lumi_scitt/checkpoint.json": {
+      "sha256": "6e16c78736c20e6166601a7be825225c4809249ada215bca71c8f39555436ca6",
+      "bytes": 503
+    },
+    "results/lumi_scitt/issuer_pubkey.pem": {
+      "sha256": "316a3b4f0939d10c44a51a897a6a6f161a5667e060a0e490cb9c7e2c8c700642",
+      "bytes": 113
+    },
+    "results/lumi_scitt/log_pubkey.pem": {
+      "sha256": "96de9409f898117715573f13df4429d92fb661c22594fe5c37eb881923489736",
+      "bytes": 113
+    },
+    "results/lumi_scitt/receipts.jsonl": {
+      "sha256": "816c625f72024ffde20917012c732882eec4872c82bcfbb7d297e0af8019c267",
+      "bytes": 37318
+    },
+    "results/lumi_scitt/statements.jsonl": {
+      "sha256": "34ff0414cd71e5fb9a76ba96f9ef16ef58cf082c54cbaff271a05d2dc4f6462d",
+      "bytes": 27796
+    },
+    "results/lumi_scitt/summary.json": {
+      "sha256": "8de4cb4d2309a807f8d159c7e178200713010e2fed96cb0e9a4fab10e258b2f5",
+      "bytes": 648
     }
   },
   "artifact_hashes": {

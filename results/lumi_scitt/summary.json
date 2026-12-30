@@ -1,0 +1,13 @@
+{
+  "scitt_layer": "local_transparency_log_v1",
+  "external_ts_registered": false,
+  "log_id": "gama-ts-local-20261230",
+  "tree_size": 32,
+  "root_hash": "8dfaa3183b72d1550572b2fde7bd70fddc577c12e89540a9cd2eff48805f3603",
+  "checkpoint_sha256": "0c7f2c2bd88bb55e6879ab7481b556e4c772ee3c1d695dbdeadda72fde6b0f5d",
+  "log_pubkey_sha256": "96de9409f898117715573f13df4429d92fb661c22594fe5c37eb881923489736",
+  "issuer_pubkey_sha256": "316a3b4f0939d10c44a51a897a6a6f161a5667e060a0e490cb9c7e2c8c700642",
+  "n_statements": 32,
+  "n_receipts": 32,
+  "note": "Merkle inclusion receipts signed by local log key; external SCITT TS registration still open"
+}

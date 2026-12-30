@@ -1,0 +1,12 @@
+{
+  "checkpoint_type": "gama_ts_checkpoint_v1",
+  "log_id": "gama-ts-local-20261230",
+  "tree_size": 32,
+  "root_hash": "8dfaa3183b72d1550572b2fde7bd70fddc577c12e89540a9cd2eff48805f3603",
+  "issued_at": "2026-12-30T13:30:00Z",
+  "note": "self-hosted local transparency log; not an external SCITT TS registration",
+  "signature": {
+    "alg": "ed25519",
+    "value": "e8301d386b5e0d861edf5797dc28da0da39805623d081b5913f919b20a51ec6015479337c57ab727153132d1e63f9bdd8d74dd9195fc87e2175cf9f111ee2402"
+  }
+}

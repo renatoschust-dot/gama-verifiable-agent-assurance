@@ -27,7 +27,8 @@
 - [x] Independent clean-machine checks: `oracle` (commit 354ac40) and `linux3` (no `/root/gamaos`) → initial failure found in adapters; fixed with self-contained fallback; linux3 now 25/25 OK (`reports/independent_reproduction.md`, tag `v1.0-candidate.1`). External human third party still optional.
 - [x] v1.1 online event signing inside the LUMI GPU job (ephemeral job key) + release-key attestation (`reports/online_signing_v11.md`, job 24774042).
 - [ ] Production/HSM key or hardware attestation (current online key is ephemeral on compute node + post-job release attestation).
-- [ ] Optional: SCITT transparency-service registration (local SCITT-shaped fields only today).
+- [x] Local SCITT-compatible transparency log layer: 32 signed statements, 32 signed Merkle inclusion receipts, signed checkpoint, validator + tests (`reports/scitt_transparency_v12.md`).
+- [ ] External SCITT transparency-service / witness registration (not done; local log only, `external_ts_registered: false`).
 - [x] LUMI GPU replication (post-publication): jobs 24773462/24773630, raw outputs identical to original; dev 24/24, held-out 8/8 under oracle v0.2 (`reports/replication_lumi.md`).
 - [ ] Optional: more tasks / multi-seed variance / broader model comparison (current split is small).
 

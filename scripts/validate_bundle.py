@@ -201,11 +201,87 @@ def validate_online_bundle(base: Path) -> dict:
     return rep
 
 
+def validate_scitt_bundle(base: Path, online_base: Path | None = None) -> dict:
+    """Validate local SCITT-compatible transparency log layer over online evidence bundle."""
+    rep = {"ok": True, "n_statements": 0, "n_receipts": 0, "tree_size": 0,
+           "root_hash": None, "checkpoint_sig_ok": False, "external_ts_registered": False, "errors": []}
+    import hashlib, signing, transparency_log as TL
+    if online_base is None:
+        online_base = ROOT / "results/lumi_online_evidence"
+    for name in ["statements.jsonl", "receipts.jsonl", "checkpoint.json", "summary.json", "log_pubkey.pem"]:
+        if not (base / name).exists():
+            rep["ok"] = False; rep["errors"].append("missing " + name); return rep
+    rel_pub = signing.load_public(ROOT / "keys/release_ed25519.pub.pem")
+    ts_pub = signing.load_public(ROOT / "keys/transparency_ed25519.pub.pem")
+    if (base / "log_pubkey.pem").read_bytes() != (ROOT / "keys/transparency_ed25519.pub.pem").read_bytes():
+        rep["ok"] = False; rep["errors"].append("log_pubkey.pem does not match trusted keys/transparency_ed25519.pub.pem")
+    statements = [json.loads(l) for l in (base / "statements.jsonl").read_text().splitlines() if l.strip()]
+    receipts = [json.loads(l) for l in (base / "receipts.jsonl").read_text().splitlines() if l.strip()]
+    checkpoint = json.loads((base / "checkpoint.json").read_text())
+    summary = json.loads((base / "summary.json").read_text())
+    rep["n_statements"] = len(statements); rep["n_receipts"] = len(receipts)
+    if checkpoint.get("tree_size") != len(statements) or len(receipts) != len(statements):
+        rep["ok"] = False; rep["errors"].append("tree size / receipt count mismatch")
+    if not signing.verify_obj(checkpoint, ts_pub):
+        rep["ok"] = False; rep["errors"].append("checkpoint signature invalid")
+    else:
+        rep["checkpoint_sig_ok"] = True
+    leaves = [TL.leaf_hash(TL.canonical(st)) for st in statements]
+    try:
+        root = TL.merkle_root(leaves).hex()
+    except Exception as exc:
+        rep["ok"] = False; rep["errors"].append("merkle build: " + str(exc)); return rep
+    rep["root_hash"] = root
+    rep["tree_size"] = len(statements)
+    if checkpoint.get("root_hash") != root:
+        rep["ok"] = False; rep["errors"].append("checkpoint root_hash mismatch")
+    ck_sha = hashlib.sha256(TL.canonical(checkpoint)).hexdigest()
+    online_runs = {}
+    if (online_base / "runs.jsonl").exists():
+        online_runs = {r["run_id"]: r for r in (json.loads(l) for l in (online_base / "runs.jsonl").read_text().splitlines() if l.strip())}
+    if len(online_runs) != len(statements):
+        rep["ok"] = False; rep["errors"].append("statement count != online runs count")
+    for i, st in enumerate(statements):
+        if not signing.verify_obj(st, rel_pub):
+            rep["ok"] = False; rep["errors"].append({"statement": i, "errs": ["release signature invalid"]})
+        rid = st.get("run_id")
+        if rid not in online_runs:
+            rep["ok"] = False; rep["errors"].append({"statement": i, "errs": ["run_id not in online bundle"]})
+        else:
+            run = online_runs[rid]
+            if st.get("evidence_chain_head") != run.get("evidence_chain_head"):
+                rep["ok"] = False; rep["errors"].append({"statement": i, "errs": ["evidence_chain_head mismatch"]})
+            evp = online_base / "events" / f"{rid}.jsonl"
+            if not evp.exists() or st.get("events_sha256") != hashlib.sha256(evp.read_bytes()).hexdigest():
+                rep["ok"] = False; rep["errors"].append({"statement": i, "errs": ["events_sha256 mismatch"]})
+        rec = receipts[i] if i < len(receipts) else None
+        if not rec:
+            rep["ok"] = False; rep["errors"].append({"receipt": i, "errs": ["missing"]}); continue
+        if not signing.verify_obj(rec, ts_pub):
+            rep["ok"] = False; rep["errors"].append({"receipt": i, "errs": ["log signature invalid"]})
+        if rec.get("statement_sha256") != hashlib.sha256(TL.canonical(st)).hexdigest():
+            rep["ok"] = False; rep["errors"].append({"receipt": i, "errs": ["statement_sha256 mismatch"]})
+        if rec.get("leaf_index") != i or rec.get("leaf_hash") != leaves[i].hex():
+            rep["ok"] = False; rep["errors"].append({"receipt": i, "errs": ["leaf index/hash mismatch"]})
+        if rec.get("checkpoint_sha256") != ck_sha or rec.get("root_hash") != root:
+            rep["ok"] = False; rep["errors"].append({"receipt": i, "errs": ["checkpoint/root binding mismatch"]})
+        try:
+            if TL.root_from_proof(leaves[i].hex(), i, rec.get("inclusion_proof") or []) != root:
+                rep["ok"] = False; rep["errors"].append({"receipt": i, "errs": ["inclusion proof invalid"]})
+        except Exception as exc:
+            rep["ok"] = False; rep["errors"].append({"receipt": i, "errs": ["proof error: " + str(exc)]})
+    if summary.get("root_hash") != root:
+        rep["ok"] = False; rep["errors"].append("summary root_hash mismatch")
+    rep["external_ts_registered"] = bool(summary.get("external_ts_registered", False))
+    return rep
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=str(ROOT))
     ap.add_argument("--lumi-dir", default=str(ROOT / "results/lumi_evidence"))
     ap.add_argument("--online-dir", default=str(ROOT / "results/lumi_online_evidence"))
+    ap.add_argument("--scitt-dir", default=str(ROOT / "results/lumi_scitt"))
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     base = Path(args.dir)
@@ -245,6 +321,12 @@ def main() -> int:
         online = validate_online_bundle(online_dir)
         report["lumi_online"] = online
         if not online["ok"]:
+            report["ok"] = False
+    scitt_dir = Path(args.scitt_dir)
+    if (scitt_dir / "statements.jsonl").exists():
+        scitt = validate_scitt_bundle(scitt_dir, online_dir if (online_dir / "runs.jsonl").exists() else None)
+        report["scitt"] = scitt
+        if not scitt["ok"]:
             report["ok"] = False
     print(json.dumps(report, indent=2, ensure_ascii=False) if args.json else ("OK" if report["ok"] else "FAILED"))
     return 0 if report["ok"] else 1
