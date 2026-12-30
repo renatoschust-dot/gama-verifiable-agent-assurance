@@ -1,0 +1,490 @@
+{
+  "verifier": "agent-action-capsule==0.30.0 (independent reference verifier; with scitt-cose==0.8.3)",
+  "command": "agent-action-capsule verify --transparent <file>.cose --issuer-key keys/release_ed25519.pub.pem --log-key results/external_scitt/log_pubkey.pem --json",
+  "n": 32,
+  "signature_verified": 32,
+  "receipt_verified": 32,
+  "note": "Our statements carry a GAMA evidence-hash payload, not an Agent Action Capsule JSON/Capsule ID, so profile attestation tier is self_attested and ok=false due payload profile check; COSE signature + RFC9162 receipt substrate verified independently for all statements.",
+  "results": [
+    {
+      "run_id": "run_online_dev_bhs_001",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xe5 in position 1: invalid continuation byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_002",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0x84 in position 0: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_003",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0x80 in position 0: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_004",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xbf in position 1: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_005",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0x96 in position 3: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_006",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xf2 in position 0: invalid continuation byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_007",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xb6 in position 0: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_008",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0x87 in position 0: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_009",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0x91 in position 0: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_010",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xc6 in position 1: invalid continuation byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_011",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0x9c in position 1: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_012",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0x97 in position 5: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_013",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xea in position 2: invalid continuation byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_014",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xda in position 0: invalid continuation byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_015",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xac in position 1: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_016",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xe9 in position 1: invalid continuation byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_017",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xef in position 3: invalid continuation byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_018",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xe0 in position 0: invalid continuation byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_019",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xd7 in position 0: invalid continuation byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_020",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xe9 in position 1: invalid continuation byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_021",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xd6 in position 5: invalid continuation byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_022",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xe7 in position 0: invalid continuation byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_023",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0x88 in position 3: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_dev_bhs_024",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0x8d in position 0: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_ho_ho_001",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xf8 in position 0: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_ho_ho_002",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xb7 in position 4: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_ho_ho_003",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xe5 in position 0: invalid continuation byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_ho_ho_004",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0x9c in position 1: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_ho_ho_005",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0x93 in position 2: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_ho_ho_006",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xf7 in position 1: invalid start byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_ho_ho_007",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode bytes in position 0-1: invalid continuation byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    },
+    {
+      "run_id": "run_online_ho_ho_008",
+      "exit_code": 1,
+      "signature_verified": true,
+      "receipt_present": true,
+      "receipt_verified": true,
+      "attestation_tier": "self_attested",
+      "ok": false,
+      "substrate_errors": [
+        "authenticated payload is not valid JSON: JSON text is not UTF-8: 'utf-8' codec can't decode byte 0xc7 in position 0: invalid continuation byte"
+      ],
+      "tier_reasons": [
+        "the payload is not a raw Capsule ID"
+      ]
+    }
+  ]
+}

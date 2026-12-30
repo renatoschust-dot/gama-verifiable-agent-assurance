@@ -1,4 +1,4 @@
-# Publication checklist — v1.7 (updated 2026-12-30)
+# Publication checklist — v1.8 (updated 2026-12-30)
 
 ## Done (technical)
 
@@ -21,7 +21,7 @@
 ## Open before public release (owner decisions/actions)
 
 - [x] License chosen: **Apache-2.0** for our bundle code/docs (`LICENSE`, `NOTICE`; base model also Apache-2.0).
-- [x] Public target published: GitHub `renatoschust-dot/gama-verifiable-agent-assurance` (latest tag `v1.7`; earlier tags retained),
+- [x] Public target published: GitHub `renatoschust-dot/gama-verifiable-agent-assurance` (latest tag `v1.8`; earlier tags retained),
   HF dataset `BH-Language-AI/gama-verifiable-agent-assurance`,
   Zenodo concept DOI `10.5281/zenodo.25792299` (latest archived version DOI `10.5281/zenodo.25795166` for v1.4).
 - [x] Independent clean-machine checks: `oracle` (commit 354ac40) and `linux3` (no `/root/gamaos`) → initial failure found in adapters; fixed with self-contained fallback; linux3 now 37/37 OK (`reports/independent_reproduction.md`, current `v1.4`; earlier milestone 25/25 at `v1.0-candidate.1`). External human third party still optional.

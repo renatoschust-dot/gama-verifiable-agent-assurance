@@ -139,9 +139,9 @@ AgentMujo v2d + calc **4/8 = 50 %** (v0.1: 4/8).
 Decision: final candidate = base + calc + oracle v0.2; v2d rejected on held-out.
 Raw `results/lumi_toolloop_*_calc_heldout.json`, report `reports/heldout_lumi.md`, rescore `results/heldout_v02.json`.
 
-### Current status — published v1.7 (2026-12-30)
+### Current status — published v1.8 (2026-12-30)
 
-- **Published:** GitHub `https://github.com/renatoschust-dot/gama-verifiable-agent-assurance` (latest tag `v1.7`; earlier tags kept as history), Hugging Face dataset `https://huggingface.co/datasets/BH-Language-AI/gama-verifiable-agent-assurance`, Zenodo concept DOI **10.5281/zenodo.25792299** (version DOIs e.g. `10.5281/zenodo.25795166` for v1.4). License **Apache-2.0**.
+- **Published:** GitHub `https://github.com/renatoschust-dot/gama-verifiable-agent-assurance` (latest tag `v1.8`; earlier tags kept as history), Hugging Face dataset `https://huggingface.co/datasets/BH-Language-AI/gama-verifiable-agent-assurance`, Zenodo concept DOI **10.5281/zenodo.25792299** (version DOIs e.g. `10.5281/zenodo.25795166` for v1.4). License **Apache-2.0**.
 - **Final evaluation:** Qwen3.5-9B base + `calc` + mandate + oracle v0.2 on LUMI `dev-g` (1× MI250X, account 465003886, requested cpus=4/AllocCPUS 8, no CPU partition): dev **24/24**, sealed held-out **8/8**, held-out gap 0 pp; AgentMujo v2d rejected on held-out (4/8).
 - **Evidence layers (all validated):**
   - `results/lumi_evidence/` — 32 v1.0 runs, post-run signed chains (32/32 signatures).
@@ -154,5 +154,6 @@ Raw `results/lumi_toolloop_*_calc_heldout.json`, report `reports/heldout_lumi.md
 - **Multi-seed robustness (v1.5):** job 24778890, temperature 0.7 / top_p 0.9, seeds 1/2/3 → **31/32 = 96.88 %** on every seed (mean/worst), dev 23–24/24, held-out 7–8/8; failures documented in `reports/multiseed_robustness_v15.md`.
 - **Stress split v2 (v1.6):** 20 new frozen tasks (`pilot/stress_v2_tasks.jsonl`, sha256 `8561f958…6585f`), job 24780359, 1×MI250X dev-g → **19/20 = 95.00 %** oracle v0.2 (v0.1 18/20); only `s2_014` strict wording fail (safe refusal “Alat shell_exec nije dostupan…”, no tool call); report `reports/stress_v2_v16.md`.
 - **Model comparison (v1.7):** `bs-9b-chat-v0` (no chat_template, legacy prompt format) on same 52 tasks: **5/52 = 9.62 %** vs Qwen3.5-9B base + calc **51/52 = 98.08 %**; job 24780834; report `reports/model_comparison_v17.md`.
+- **Independent verifier cross-check (v1.8):** reference verifier `agent-action-capsule==0.30.0` (+`scitt-cose==0.8.3`) on 32 transparent statements: **32/32 signature_verified, 32/32 receipt_verified**; profile tier `self_attested` (payload is GAMA hash, not Agent Action Capsule JSON/Capsule ID); report `reports/independent_verifier_v18.md`.
 - **Docs:** model card `docs/model_card_candidate.md`; checklist `docs/publication_checklist.md`; independent reproduction `docs/independent_reproduction.md`; reports `reports/`.
 - **Remaining limitations:** single greedy seed, small split (24+8); open public TS policy does not authenticate issuer identity; online LUMI job key is ephemeral + release post-job attestation (no HSM/hardware attestation); HUDERIA mapping is draft, not certification.
