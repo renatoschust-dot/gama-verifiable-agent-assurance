@@ -1,18 +1,18 @@
 {
-  "release": "gama-verifiable-agent-assurance-v2.1.1",
-  "status": "published_v2.1.1",
+  "release": "gama-verifiable-agent-assurance-v2.2",
+  "status": "published_v2.2",
   "date": "2026-12-30",
   "candidate_model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",
   "oracle": "oracle-v0.2",
   "harness": "gama-assurance-0.2-lumi-calc",
   "files": {
     "README.md": {
-      "sha256": "f7014d6a92274ee26a81a092a21c275f2b41da7def30da2d15eee501103dbf4c",
-      "bytes": 12743
+      "sha256": "b3b0bb39d9c17f7ce566895736695131fe96628575305243725ffc1c1772ab05",
+      "bytes": 13017
     },
     "CITATION.cff": {
-      "sha256": "3f661d2526904f74c356b66c6cf4825e82c07e867dadddd3d82a7ed72ea6757e",
-      "bytes": 1100
+      "sha256": "0349f3364d394c58c811f3041fd9b3c10ca5676b51ee2861a9af6768bfc88ff5",
+      "bytes": 1098
     },
     "LICENSE": {
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
@@ -23,8 +23,8 @@
       "bytes": 509
     },
     "reports/release_gate_v1.0.md": {
-      "sha256": "ad03f87bf23b2d45ed10ba9f5f60b2e6bf848113a10a56ed24c51dba4b108530",
-      "bytes": 4987
+      "sha256": "106587d4ea4a2f3426adb030babe0bb9b5916edeba2e026528071562d32b0eae",
+      "bytes": 4985
     },
     "reports/heldout_lumi.md": {
       "sha256": "758c0e93374273062e2e6a11154275b0a9bfb0afdc5f6d0ba2753dd349e9e190",
@@ -98,9 +98,29 @@
       "sha256": "51947ba83357bb8dd1fe4a6bcabee43c9435470c7b075af2b78da8e81deb8b3c",
       "bytes": 2688
     },
+    "reports/strategic_decision_v22.md": {
+      "sha256": "9a616802150ab84351c88945423a43c9c302f3ab7ca2c420722430dd53635c4e",
+      "bytes": 2928
+    },
+    "reports/nlnet_application_brief_human.md": {
+      "sha256": "5710ef703eda47ac370493a54f9847340be714c8944d419f6fcac66dd2f5c1c0",
+      "bytes": 2566
+    },
+    "reports/lf_scitt_verification_brief.md": {
+      "sha256": "18fdbba39f1b97a3cabf42fa19a1fba0fd4eb5d50a243fbdc6ddb9ee5cd37600",
+      "bytes": 845
+    },
+    "reports/sister_claude_strategy_v22.md": {
+      "sha256": "d38040f1496ed8d92cddc85d5eeb884babe4dbe1b9515aed65a0afe7e3c753aa",
+      "bytes": 6910
+    },
+    "reports/sister_codex_strategy_v22.md": {
+      "sha256": "d9ccf42c70c708cd0e12c3a71eda19d5e17d4568581f67cda553336f17565f21",
+      "bytes": 7728
+    },
     "reports/coe_huderia_pilot_note.md": {
-      "sha256": "f3f45304e670a8d6bb4a61bde47ad753a62795ba6b10cbecf7579a2de8406240",
-      "bytes": 1585
+      "sha256": "5a9d1e631699bf163a711f6af9c493acd5ebf072d843daaf6674e255a39eb117",
+      "bytes": 3199
     },
     "reports/grant_pack_v21.md": {
       "sha256": "08a8b33607b0a867a63f9465d05337c29a1a3b5bfe58f17e712707b9fb4d9ead",
@@ -127,24 +147,24 @@
       "bytes": 2780
     },
     "docs/publication_checklist.md": {
-      "sha256": "90b7c62fceab4bde880444be3e6d621d1c98e923326b083ab904bdb4a917b87b",
-      "bytes": 4715
+      "sha256": "769189ebece71d90ed0f9a7e8f331f0f65d0f17b6a8e81a699872a7c29b6d911",
+      "bytes": 4711
     },
     "docs/release_keys.md": {
       "sha256": "0e17183a53639f318ebf389570bfe962849c8bb2d4ff4cefe608924fbfdb8602",
       "bytes": 865
     },
     "docs/technical_report.md": {
-      "sha256": "551e3d622e118d1c5b6096d252079e24d417dc3478d73703699bce0f39defc4a",
-      "bytes": 7205
+      "sha256": "010e2d4adb32c7f777151e3c2f33fb6df85f78bbc6f0c24fe629114b1e7edd9e",
+      "bytes": 7201
     },
     "docs/verifiable_agent_roadmap.md": {
-      "sha256": "f2008b0151ba0171a061aa46183f71b03f5933a938afd1d9f599895a57a94d05",
-      "bytes": 3791
+      "sha256": "e1ace3a905047a5756263d81e397e14e1a8fb22e0870f1e62091a6e308e85679",
+      "bytes": 3855
     },
     "docs/scitt_interop_statement.md": {
-      "sha256": "6f1d1ed10edcbaf1818da582cce648f776d811c7f81e8bf51620982dbd8a89e8",
-      "bytes": 2207
+      "sha256": "91cd7af2ca011046abede85e3eaa4533422c01dd6f3d0d7a9c96f68c455b4aaf",
+      "bytes": 2205
     },
     "docs/huderia_self_assessment.md": {
       "sha256": "e0a74455a74be13dd5c61b898bcfdda060df4ad6a374cd018732b9aad2e3b764",
@@ -153,6 +173,14 @@
     "docs/oracle_v03_proposal.md": {
       "sha256": "5431501faea44c0bd76d490501c9da84c44bf434c944a9eebe1c0b4ee4e9cac4",
       "bytes": 2251
+    },
+    "docs/threat_model_and_key_governance.md": {
+      "sha256": "6c5d6a8d3a9edd5b026c3fadbc00716f84cb1112d2c4f7bce5c659f58f65722e",
+      "bytes": 2194
+    },
+    "docs/external_reproduction_request.md": {
+      "sha256": "d3a18f8ed3563dfbd89be43c99792b1f569aef8ca3060ac493529a163267540e",
+      "bytes": 1083
     },
     "docs/independent_reproduction.md": {
       "sha256": "164ea7879410986b584c731077d4468d33d16a5318119fb21fcfc723aeccb6a9",
@@ -239,8 +267,8 @@
       "bytes": 1870
     },
     "scripts/make_release_manifest.py": {
-      "sha256": "4240b9f058af833e5d97fe0bc0ca17a96ae2dc2095ebeebe27fb2ba8b67aedbf",
-      "bytes": 5466
+      "sha256": "2372b121001aa1e201c923de9802f7c6108f2a66c4e40dfa9e03281accf5646b",
+      "bytes": 5750
     },
     "scripts/lumi_toolloop_calc.py": {
       "sha256": "b90dd9a90972d6741f4135bf59671f935f49c941aa1b432c7028fbf211219704",

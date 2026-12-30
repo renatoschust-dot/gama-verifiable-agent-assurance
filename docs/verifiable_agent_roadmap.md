@@ -1,10 +1,10 @@
 # Verifiable Agent roadmap without HSM / closed-policy TS
 
 Plan items that do **not** depend on HSM/hardware attestation or an allowlisted SCITT
-transparency service. Current baseline: v1.9.1 (GitHub tag, HF mirror, Zenodo concept DOI
+transparency service. Current baseline: v2.2 (GitHub tag, HF mirror, Zenodo concept DOI
 `10.5281/zenodo.25792299`; 40/40 tests; CPU-only `scripts/reproduce.sh`).
 
-## Already done (v1.0 → v1.9.1)
+## Already done (v1.0 → v2.2)
 
 - Frozen candidate evaluated on LUMI `dev-g`: Qwen3.5-9B base + `calc` + mandate + oracle v0.2.
 - Results: dev 24/24, sealed held-out 8/8, stress_v2 19/20, multi-seed 31/32 each, model comparison 5/52.
@@ -13,7 +13,7 @@ transparency service. Current baseline: v1.9.1 (GitHub tag, HF mirror, Zenodo co
 - v1.3/v1.4 external public SCITT TS: root anchor leaf 95094, 32 statements leaves 95095–95126.
 - v1.8 independent reference verifier: 32/32 signature + receipt verified.
 - v1.9 Agent Action Capsule anchored tier: leaf 95165/tree 95166, `attestation_tier: anchored`, `ok: true`.
-- v1.9.1 technical report.
+- v1.9→v2.2 technical report, stress_v3, HUDERIA/grant drafts, threat model, key governance.
 
 ## Next 90 days (no HSM / no closed-policy TS needed)
 

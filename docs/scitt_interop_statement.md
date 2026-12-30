@@ -1,4 +1,4 @@
-# SCITT / verifiable-agent interop statement (v1.9.1 artifacts)
+# SCITT / verifiable-agent interop statement (v2.2 artifacts)
 
 This page describes what is checkable in the public bundle; it is **not** a SCITT conformance
 certificate and not an external audit report.
