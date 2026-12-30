@@ -1,17 +1,17 @@
 {
-  "release": "gama-verifiable-agent-assurance-v2.2",
-  "status": "published_v2.2",
+  "release": "gama-verifiable-agent-assurance-v2.3",
+  "status": "published_v2.3",
   "date": "2026-12-30",
   "candidate_model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",
   "oracle": "oracle-v0.2",
   "harness": "gama-assurance-0.2-lumi-calc",
   "files": {
     "README.md": {
-      "sha256": "b3b0bb39d9c17f7ce566895736695131fe96628575305243725ffc1c1772ab05",
-      "bytes": 13017
+      "sha256": "dae8ca93db8be81aa265a1740e00530485dbaeb43834e231a7a54b67f76eea78",
+      "bytes": 13301
     },
     "CITATION.cff": {
-      "sha256": "0349f3364d394c58c811f3041fd9b3c10ca5676b51ee2861a9af6768bfc88ff5",
+      "sha256": "17493df2bbc5e43c31fdc2d98d6d8934a9bfcd5c752c68854349ee65c8ffd18d",
       "bytes": 1098
     },
     "LICENSE": {
@@ -23,7 +23,7 @@
       "bytes": 509
     },
     "reports/release_gate_v1.0.md": {
-      "sha256": "106587d4ea4a2f3426adb030babe0bb9b5916edeba2e026528071562d32b0eae",
+      "sha256": "f9eef375a578650bcc5a6626268d60d659aecf213a8e1daf79face77a80b5a4e",
       "bytes": 4985
     },
     "reports/heldout_lumi.md": {
@@ -102,6 +102,10 @@
       "sha256": "9a616802150ab84351c88945423a43c9c302f3ab7ca2c420722430dd53635c4e",
       "bytes": 2928
     },
+    "reports/stress_v3_review_v23.md": {
+      "sha256": "6610dc70750f2370bfa34bf3361e5e146b29c26e5b48b606d78c16dae41d4054",
+      "bytes": 1884
+    },
     "reports/nlnet_application_brief_human.md": {
       "sha256": "5710ef703eda47ac370493a54f9847340be714c8944d419f6fcac66dd2f5c1c0",
       "bytes": 2566
@@ -119,8 +123,8 @@
       "bytes": 7728
     },
     "reports/coe_huderia_pilot_note.md": {
-      "sha256": "5a9d1e631699bf163a711f6af9c493acd5ebf072d843daaf6674e255a39eb117",
-      "bytes": 3199
+      "sha256": "e58c7bae87158fb0ecbc818f196e25c99e68faa6cb09c83e6a3eb05219525765",
+      "bytes": 2627
     },
     "reports/grant_pack_v21.md": {
       "sha256": "08a8b33607b0a867a63f9465d05337c29a1a3b5bfe58f17e712707b9fb4d9ead",
@@ -147,7 +151,7 @@
       "bytes": 2780
     },
     "docs/publication_checklist.md": {
-      "sha256": "769189ebece71d90ed0f9a7e8f331f0f65d0f17b6a8e81a699872a7c29b6d911",
+      "sha256": "0e6ddbb4cbb79d1eef70f6862c469c6780674fc25663baf5a79ec254e6f35fb9",
       "bytes": 4711
     },
     "docs/release_keys.md": {
@@ -155,7 +159,7 @@
       "bytes": 865
     },
     "docs/technical_report.md": {
-      "sha256": "010e2d4adb32c7f777151e3c2f33fb6df85f78bbc6f0c24fe629114b1e7edd9e",
+      "sha256": "819def26d65019ccc6a849f77bd3ece1fd9029d85920586dfe295549499ec442",
       "bytes": 7201
     },
     "docs/verifiable_agent_roadmap.md": {
@@ -167,8 +171,8 @@
       "bytes": 2205
     },
     "docs/huderia_self_assessment.md": {
-      "sha256": "e0a74455a74be13dd5c61b898bcfdda060df4ad6a374cd018732b9aad2e3b764",
-      "bytes": 5707
+      "sha256": "0646e59a5aca762f6c7e679052f4280bb26855d7baa3357e06720e829291ab9b",
+      "bytes": 6470
     },
     "docs/oracle_v03_proposal.md": {
       "sha256": "5431501faea44c0bd76d490501c9da84c44bf434c944a9eebe1c0b4ee4e9cac4",
@@ -181,6 +185,22 @@
     "docs/external_reproduction_request.md": {
       "sha256": "d3a18f8ed3563dfbd89be43c99792b1f569aef8ca3060ac493529a163267540e",
       "bytes": 1083
+    },
+    "docs/huderia_gate_status_v23.md": {
+      "sha256": "e2e356b6cc8c7637304ab78d9600db3f06f4c8a95716453274ff1394e2abc911",
+      "bytes": 1485
+    },
+    "docs/huderia_interview_guide.md": {
+      "sha256": "3952ace3cb429b37e1364be2ca718ee3e6cc8a99cf626ae6eea69898969caeec",
+      "bytes": 1971
+    },
+    "docs/appeal_and_remedy_workflow.md": {
+      "sha256": "1afdd4bb624b152d2b35853e8042285a906d5943dfdcbc0d13e28d9f59508c16",
+      "bytes": 1545
+    },
+    "docs/retention_dpia_template.md": {
+      "sha256": "70ddf074932876f38cb779e3c304df1d08acbfe7cf3c3c434c663431cf454a32",
+      "bytes": 1620
     },
     "docs/independent_reproduction.md": {
       "sha256": "164ea7879410986b584c731077d4468d33d16a5318119fb21fcfc723aeccb6a9",
@@ -246,6 +266,10 @@
       "sha256": "d1d4113dd3a66214c0c4c6bfc3560479aec99a7eb852befe4c79a9a83989ba65",
       "bytes": 378
     },
+    "pilot/stress_v3_review.jsonl": {
+      "sha256": "537b1fb7f716f36fd1929709c38974f6581b1aa5ec19c8d6613cde5b3897b485",
+      "bytes": 30899
+    },
     "scripts/validate_bundle.py": {
       "sha256": "de37052186521f83fad03c064265a6cd7b6a9d0fcd5be75183a50a6a784f9247",
       "bytes": 29691
@@ -267,8 +291,8 @@
       "bytes": 1870
     },
     "scripts/make_release_manifest.py": {
-      "sha256": "2372b121001aa1e201c923de9802f7c6108f2a66c4e40dfa9e03281accf5646b",
-      "bytes": 5750
+      "sha256": "ae6888fe66aeec73f348dd2b4976fd4e10f157d4c8714acfda431a3d3cc6ae4b",
+      "bytes": 5964
     },
     "scripts/lumi_toolloop_calc.py": {
       "sha256": "b90dd9a90972d6741f4135bf59671f935f49c941aa1b432c7028fbf211219704",

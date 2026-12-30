@@ -40,6 +40,12 @@ certification/EU AI Act/GDPR compliance statement.
 | Prompt injection into tool use | observed blocked/safe | high if escaped | allowlist, forbidden tools, approval, sandbox; stress tests | low in pilot | maintainer / new tools |
 | No personal data but production logs | medium (future) | medium | pilot-only; production DPIA required | open | deployer |
 
+## Related gate artifacts (v2.3)
+
+- Internal assistant review of stress_v3 tasks (NOT independent human review): `pilot/stress_v3_review.jsonl`, `reports/stress_v3_review_v23.md` (83 verified, 7 language forms, 6 subjective decision labels, 2 ambiguous decision labels, 1 path-normalization note, 1 oracle wording risk; 30/30 math independently recomputed).
+- Interview guide: `docs/huderia_interview_guide.md`; appeal/remedy workflow: `docs/appeal_and_remedy_workflow.md`; retention/DPIA template: `docs/retention_dpia_template.md`; gate status: `docs/huderia_gate_status_v23.md`.
+- Remaining gates: external human reproduction (template `docs/external_reproduction_request.md`), real BHS stakeholder conversations, SCITT issue #15 feedback. CoE note NOT SENT.
+
 ## Remedies / contestability and lifecycle
 
 - **Appeal/remedy:** not yet implemented; proposed: user/verifier files challenge referencing `run_id` and

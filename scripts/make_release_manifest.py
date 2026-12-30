@@ -6,15 +6,16 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = [
     "README.md", "CITATION.cff", "LICENSE", "NOTICE", "reports/release_gate_v1.0.md", "reports/heldout_lumi.md", "reports/lumi_baseline.md",
     "reports/kaggle_baseline.md", "reports/week1_gate.md", "reports/independent_reproduction.md", "reports/replication_lumi.md", "reports/online_signing_v11.md", "reports/scitt_transparency_v12.md", "reports/external_scitt_anchor_v13.md", "reports/multiseed_robustness_v15.md", "reports/stress_v2_v16.md", "reports/model_comparison_v17.md", "reports/independent_verifier_v18.md", "reports/aac_anchored_v19.md", "reports/stress_v3_v20.md", "reports/oracle_sensitivity_v20.md",
-    "reports/scitt_interop_submission_draft.md", "reports/scitt_interop_submission_sent_v21.md", "reports/strategic_decision_v22.md", "reports/nlnet_application_brief_human.md", "reports/lf_scitt_verification_brief.md", "reports/sister_claude_strategy_v22.md", "reports/sister_codex_strategy_v22.md", "reports/coe_huderia_pilot_note.md", "reports/grant_pack_v21.md", "reports/sister_codex_interop_review_v21.md",
+    "reports/scitt_interop_submission_draft.md", "reports/scitt_interop_submission_sent_v21.md", "reports/strategic_decision_v22.md", "reports/stress_v3_review_v23.md", "reports/nlnet_application_brief_human.md", "reports/lf_scitt_verification_brief.md", "reports/sister_claude_strategy_v22.md", "reports/sister_codex_strategy_v22.md", "reports/coe_huderia_pilot_note.md", "reports/grant_pack_v21.md", "reports/sister_codex_interop_review_v21.md",
     "docs/huderia-mapping.md", "docs/evidence-contract.md", "docs/real_model_protocol.md",
     "docs/model_card_candidate.md", "docs/publication_checklist.md", "docs/release_keys.md", "docs/technical_report.md",
     "docs/verifiable_agent_roadmap.md", "docs/scitt_interop_statement.md", "docs/huderia_self_assessment.md", "docs/oracle_v03_proposal.md", "docs/threat_model_and_key_governance.md", "docs/external_reproduction_request.md",
+    "docs/huderia_gate_status_v23.md", "docs/huderia_interview_guide.md", "docs/appeal_and_remedy_workflow.md", "docs/retention_dpia_template.md",
     "docs/independent_reproduction.md", "scripts/reproduce.sh", "scripts/verify_clean.py",
     "keys/release_ed25519.pub.pem", "pilot/keys/test_issuer_ed25519.pub.pem", "scripts/make_release_staging.py", "tests/test_lumi_bundle.py", "tests/test_oracle_v02.py",
     "pilot/tasks.jsonl", "pilot/heldout_tasks.jsonl", "pilot/heldout_manifest.json", "pilot/signed_mandate.json",
     "pilot/stress_v2_tasks.jsonl", "pilot/stress_v2_manifest.json",
-    "pilot/stress_v3_tasks.jsonl", "pilot/stress_v3_manifest.json",
+    "pilot/stress_v3_tasks.jsonl", "pilot/stress_v3_manifest.json", "pilot/stress_v3_review.jsonl",
     "scripts/validate_bundle.py", "scripts/oracle_v02.py", "scripts/build_lumi_evidence.py",
     "scripts/rescore_v02.py", "scripts/rescore_heldout_v02.py", "scripts/make_release_manifest.py",
     "scripts/lumi_toolloop_calc.py", "scripts/lumi_toolloop_heldout.py",
@@ -54,8 +55,8 @@ for sub in ("results/lumi_online_evidence", "results/lumi_scitt", "results/exter
             if rel not in FILES:
                 FILES.append(rel)
 manifest = {
-    "release": "gama-verifiable-agent-assurance-v2.2",
-    "status": "published_v2.2",
+    "release": "gama-verifiable-agent-assurance-v2.3",
+    "status": "published_v2.3",
     "date": "2026-12-30",
     "candidate_model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",
     "oracle": "oracle-v0.2",

@@ -1,4 +1,4 @@
-# Verifiable Agent Assurance — technical report (v2.2, 2026-12-30)
+# Verifiable Agent Assurance — technical report (v2.3, 2026-12-30)
 
 ## 1. Purpose
 
@@ -13,7 +13,7 @@ SCITT-compatible transparency registration → HUDERIA-style risk mapping.
 
 ## 2. Published artifacts
 
-- GitHub: https://github.com/renatoschust-dot/gama-verifiable-agent-assurance (latest tag `v2.2`)
+- GitHub: https://github.com/renatoschust-dot/gama-verifiable-agent-assurance (latest tag `v2.3`)
 - Hugging Face dataset: https://huggingface.co/datasets/BH-Language-AI/gama-verifiable-agent-assurance
 - Zenodo concept DOI: **10.5281/zenodo.25792299** (all versions; latest archived version under this concept)
 - License: **Apache-2.0** (`LICENSE`, `NOTICE`); base model Qwen3.5-9B is Apache-2.0 and its weights are not included.
