@@ -34,6 +34,7 @@ a certification or legal compliance statement.
 | HUDERIA mapping | this document | draft mapping only; no certification claim |
 | Multi-seed robustness | `reports/multiseed_robustness_v15.md` | seeds 1/2/3 (temp 0.7): 31/32 each; worst-seed held-out 7/8; failures documented |
 | Stress split v2 | `reports/stress_v2_v16.md` | 20 new frozen tasks: 19/20 = 95.00 % oracle v0.2; one strict wording fail documented |
+| Model comparison | `reports/model_comparison_v17.md` | bs-9b-chat-v0 5/52 vs Qwen3.5-9B base+calc 51/52 on same harness (9.62% vs 98.08%) |
 | Held-out split frozen | `pilot/heldout_manifest.json` | 8 held-out tasks, sha256 c03fa8f5…; not used for pilot tuning |
 
 Limitation: the pilot agent is `scripted_fixture_not_model`; no claim about production model quality or legal compliance.

@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FILES = [
     "README.md", "CITATION.cff", "LICENSE", "NOTICE", "reports/release_gate_v1.0.md", "reports/heldout_lumi.md", "reports/lumi_baseline.md",
-    "reports/kaggle_baseline.md", "reports/week1_gate.md", "reports/independent_reproduction.md", "reports/replication_lumi.md", "reports/online_signing_v11.md", "reports/scitt_transparency_v12.md", "reports/external_scitt_anchor_v13.md", "reports/multiseed_robustness_v15.md", "reports/stress_v2_v16.md",
+    "reports/kaggle_baseline.md", "reports/week1_gate.md", "reports/independent_reproduction.md", "reports/replication_lumi.md", "reports/online_signing_v11.md", "reports/scitt_transparency_v12.md", "reports/external_scitt_anchor_v13.md", "reports/multiseed_robustness_v15.md", "reports/stress_v2_v16.md", "reports/model_comparison_v17.md",
     "docs/huderia-mapping.md", "docs/evidence-contract.md", "docs/real_model_protocol.md",
     "docs/model_card_candidate.md", "docs/publication_checklist.md", "docs/release_keys.md",
     "docs/independent_reproduction.md", "scripts/reproduce.sh", "scripts/verify_clean.py",
@@ -21,6 +21,8 @@ FILES = [
     "results/lumi_multiseed_seed3.json", "results/lumi_multiseed.log",
     "results/lumi_toolloop_stress_v2.json", "results/lumi_toolloop_stress_v2_rescored.json",
     "results/lumi_stress_v2.log", "scripts/lumi_stress_v2.sbatch",
+    "results/lumi_toolloop_bs9b_compare.json", "results/lumi_bs9b_compare.log",
+    "scripts/lumi_bs9b_compare.py", "scripts/lumi_bs9b_compare.sbatch",
     "scripts/transparency_log.py", "scripts/register_scitt_bundle.py", "keys/transparency_ed25519.pub.pem",
     "scripts/verify_external_scitt.py", "scripts/verify_external_statements.py", "scripts/register_scitt_statements.py", "scripts/cbor_min.py", "tests/test_scitt_bundle.py", "tests/test_external_ts.py",
     "scripts/audit_release.py", "results/heldout_v02.json", "results/rescore_v02.json",
@@ -37,6 +39,9 @@ def sha(p):
         for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
     return h.hexdigest()
 FILES = list(dict.fromkeys(FILES))
+missing = [f for f in FILES if not (ROOT / f).exists()]
+if missing:
+    raise SystemExit("release_manifest missing files: " + ", ".join(missing))
 for sub in ("results/lumi_online_evidence", "results/lumi_scitt", "results/external_scitt"):
     for p in sorted((ROOT / sub).rglob("*")):
         if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
@@ -44,13 +49,13 @@ for sub in ("results/lumi_online_evidence", "results/lumi_scitt", "results/exter
             if rel not in FILES:
                 FILES.append(rel)
 manifest = {
-    "release": "gama-verifiable-agent-assurance-v1.4",
-    "status": "local_unpublished_candidate",
+    "release": "gama-verifiable-agent-assurance-v1.7",
+    "status": "published_v1.7",
     "date": "2026-12-30",
     "candidate_model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",
     "oracle": "oracle-v0.2",
     "harness": "gama-assurance-0.2-lumi-calc",
-    "files": {f: {"sha256": sha(ROOT / f), "bytes": (ROOT / f).stat().st_size} for f in FILES if (ROOT / f).exists()},
+    "files": {f: {"sha256": sha(ROOT / f), "bytes": (ROOT / f).stat().st_size} for f in FILES},
     "artifact_hashes": {
         "heldout_tasks_sha256": sha(ROOT / "pilot/heldout_tasks.jsonl"),
         "dev_tasks_sha256": sha(ROOT / "pilot/tasks.jsonl"),
