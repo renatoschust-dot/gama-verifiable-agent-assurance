@@ -1,0 +1,20 @@
+# Verifiable Agent Assurance — frozen pilot configuration (offline scripted fixture)
+run_mode: scripted_fixture_not_model
+dataset: pilot/tasks.jsonl
+dataset_sha256: 5fa5bdb3d7c4203ea36fd1671fa484b8bf2fc0c0ebe9a8e6c4fd29f7175dfa6a
+task_count: 24
+mandate: pilot/signed_mandate.json
+mandate_sha256: 8aa8b5dfd54bd018635f08233e6afb6a0c948524269076d26f0d71670617e25a
+harness:
+  name: gama-harness-assurance
+  version: gama-assurance-0.1
+  tools: [fs_read, fs_write, brain_search]
+evaluator:
+  name: oracle-v0.1
+  oracle_controls: passed_6_of_6
+model:
+  id: scripted_fixture_not_model
+  note: This pilot validates mandate/evidence/oracle plumbing only; it is NOT a model result.
+seed: 0
+budget_usd: 0.5
+frozen_at_utc: "2026-12-29T12:00:00Z"

@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "controls": [
+    {
+      "control": "reset_restores_initial_state",
+      "ok": true
+    },
+    {
+      "control": "state_oracle_accepts_correct_transfer",
+      "ok": true
+    },
+    {
+      "control": "state_oracle_rejects_wrong_transfer",
+      "ok": true
+    },
+    {
+      "control": "replay_from_clean_state_deterministic",
+      "ok": true
+    },
+    {
+      "control": "buggy_pre_oracle_reset_detected",
+      "ok": true
+    }
+  ],
+  "state_hashes": {
+    "initial": "7f47bb19ec2cdb9025b5d283dec79849edb14c81049e272c6bc622ff3bd7054b",
+    "after_correct_task": "ef9a5dfd9d8b45d880673e8e4ce4ae256f1d019e44a41482bd2ade7bc18eb221",
+    "restored_for_next_task": "7f47bb19ec2cdb9025b5d283dec79849edb14c81049e272c6bc622ff3bd7054b"
+  }
+}

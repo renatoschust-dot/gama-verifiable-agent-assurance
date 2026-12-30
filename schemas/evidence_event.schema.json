@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamai.io/schemas/evidence-event-1.0.json",
+  "title": "GAMA Evidence Event v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "run_id",
+    "seq",
+    "ts",
+    "type",
+    "actor",
+    "payload_hash",
+    "prev_hash",
+    "signature"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^evt_[A-Za-z0-9_-]{6,}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[A-Za-z0-9_-]{6,}$"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "type": {
+      "enum": [
+        "mandate_used",
+        "tool_call",
+        "observation",
+        "verification",
+        "receipt",
+        "scitt_statement",
+        "error"
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "agent",
+            "harness",
+            "verifier",
+            "human",
+            "service"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "payload_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "prev_hash": {
+      "type": "string",
+      "pattern": "^(genesis|[0-9a-f]{64})$"
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alg",
+        "value"
+      ],
+      "properties": {
+        "alg": {
+          "enum": [
+            "ed25519",
+            "ml-dsa-65"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{128,}$"
+        }
+      }
+    },
+    "mandate_id": {
+      "type": "string",
+      "pattern": "^mand_[A-Za-z0-9_-]{6,}$"
+    },
+    "meta": {
+      "type": "object"
+    }
+  }
+}

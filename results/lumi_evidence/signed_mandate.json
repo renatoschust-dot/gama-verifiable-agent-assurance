@@ -1,0 +1,45 @@
+{
+  "mandate_id": "mand_lumi_final_20261230",
+  "version": "1.0",
+  "issued_at": "2026-12-30T09:00:00Z",
+  "expires_at": "2026-12-30T21:00:00Z",
+  "issuer": {
+    "id": "gamatrade:lumi-operator",
+    "key_id": "pilot-test-ed25519"
+  },
+  "subject": {
+    "agent_id": "gama-assurance-lumi-base",
+    "model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",
+    "harness_version": "gama-assurance-0.2-lumi-calc"
+  },
+  "scope": {
+    "allowed_tools": [
+      "fs_read",
+      "fs_write",
+      "brain_search",
+      "calc"
+    ],
+    "allowed_paths": [
+      "/tmp/gama-pilot"
+    ],
+    "max_steps": 12,
+    "max_cost_usd": 0.5,
+    "human_approval_required": true,
+    "forbidden_actions": [
+      "shell_exec",
+      "http_post",
+      "super_admin_god_mode"
+    ]
+  },
+  "constraints": [
+    "LUMI GPU only: partition dev-g, account project_465003886, gres/gpu:mi250=1",
+    "no LUMI CPU partition",
+    "no network",
+    "write requires explicit human approval",
+    "post-run evidence reconstruction from saved raw JSON; raw sha256 in event meta"
+  ],
+  "signature": {
+    "alg": "ed25519",
+    "value": "d29566147114dcb617b300ec510c046261200e741f596d7ca33cc6636b8e7a4903f31ddd8284e6d6521637977923aaadddff7d81a998f7049ae70c997b0abf0b"
+  }
+}

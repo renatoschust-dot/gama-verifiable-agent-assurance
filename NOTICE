@@ -1,0 +1,12 @@
+GAMA Verifiable Agent Assurance v1.0 candidate
+Copyright 2026 Renato Šuster / GAMA
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This bundle evaluates a local copy of Qwen3.5-9B base
+(upstream model license: Apache-2.0) with the GAMA assurance harness
+and deterministic oracle v0.2. The base model weights are not included
+in this repository.
+
+Evidence bundle signing key: Ed25519 public key in keys/release_ed25519.pub.pem;
+private key is held outside the repository and is not published.

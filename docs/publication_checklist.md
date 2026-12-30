@@ -1,0 +1,38 @@
+# Pre-publication checklist — v1.0 candidate (2026-12-30)
+
+## Done (technical)
+
+- [x] Frozen dev (24) + sealed held-out (8) with manifest sha256 `c03fa8f5…`; held-out run once.
+- [x] Oracle v0.2 frozen; v0.1 unchanged; rescore tables + unit tests (incl. oracle_v02 tests).
+- [x] Final candidate selected: Qwen3.5-9B base + `calc` + oracle v0.2; AgentMujo v2d rejected on held-out.
+- [x] Signed evidence bundle: 32 runs, 32 Ed25519 hash-linked chains, `validate_bundle.py` OK, signatures 32/32.
+- [x] Release signing key generated; public key in `keys/`, private key stored outside repo (`/root/.config/gama-assurance/`, 0600).
+- [x] Staging script excludes all private keys / `PRIVATE KEY` material (`scripts/make_release_staging.py`).
+- [x] Deterministic rebuild check of LUMI evidence bundle.
+- [x] Model card with model/config hashes, harness, results, limitations (`docs/model_card_candidate.md`).
+- [x] Provenance: raw JSON sha256 + SLURM job ids + sacct resource evidence (dev-g, gpu:mi250:1, AllocCPUS 8, no CPU partition).
+- [x] HUDERIA draft mapping + explicit non-certification claim (`docs/huderia-mapping.md`).
+- [x] Release gate + manifest (`reports/release_gate_v1.0.md`, `release_manifest.json`).
+- [x] Sanitized staging tree rebuilt (`dist/gama-assurance-v1.0-candidate/`, 145 files, no private keys).
+- [x] Clean-copy check of staging: `validate_bundle.py` ok (32/32 sigs) + 25/25 unit tests pass.
+- [x] Pre-publication audit ok (`reports/prepublication_audit.json`): validator, raw hashes, heldout manifest, release manifest, release key, staging hygiene.
+- [x] CPU-only independent verification script `scripts/reproduce.sh` + `scripts/verify_clean.py` (no GPU/private key) and docs `docs/independent_reproduction.md`.
+
+## Open before public release (owner decisions/actions)
+
+- [x] License chosen: **Apache-2.0** for our bundle code/docs (`LICENSE`, `NOTICE`; base model also Apache-2.0).
+- [ ] Public target: GitHub `renatoschust-dot/gama-verifiable-agent-assurance` (publish now); optional HF dataset / Zenodo DOI after.
+- [ ] Independent **third-party reproduction** on a clean machine (run validator/tests; verify raw hashes).
+- [ ] Production/HSM key + online signing inside the runner (current bundle is post-run reconstruction).
+- [ ] Optional: SCITT transparency-service registration (local SCITT-shaped fields only today).
+- [ ] Optional: more tasks / multi-seed variance / broader model comparison (current split is small).
+
+## Reproduce checks locally
+
+```bash
+cd /root/work/verifiable-agent-assurance
+python3 scripts/validate_bundle.py --json
+python3 -m unittest discover -s tests -v
+python3 scripts/audit_release.py
+python3 scripts/make_release_staging.py
+```

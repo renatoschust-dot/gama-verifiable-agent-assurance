@@ -1,0 +1,17 @@
+[{"stream_name":"stdout","time":26.986149681,"data":"torch 2.11.0+cu130 cuda True gpus 2\n"}
+,{"stream_name":"stderr","time":27.533329803,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":28.463116748,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":102.907792398,"data":"\rFetching 4 files:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rFetching 4 files:  25%|██▌       | 1/4 [01:01\u003c03:05, 61.92s/it]\rFetching 4 files:  75%|███████▌  | 3/4 [01:12\u003c00:20, 20.10s/it]\rFetching 4 files: 100%|██████████| 4/4 [01:12\u003c00:00, 18.21s/it]\n"}
+,{"stream_name":"stderr","time":135.161763593,"data":"\rLoading weights:   0%|          | 0/339 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/339 [00:04\u003c23:06,  4.10s/it]\rLoading weights:  33%|███▎      | 112/339 [00:04\u003c00:06, 37.50it/s]\rLoading weights:  51%|█████▏    | 174/339 [00:11\u003c00:10, 15.78it/s]\rLoading weights:  61%|██████▏   | 208/339 [00:16\u003c00:11, 11.55it/s]\rLoading weights:  68%|██████▊   | 229/339 [00:18\u003c00:09, 11.11it/s]\rLoading weights:  72%|███████▏  | 243/339 [00:20\u003c00:09, 10.22it/s]\rLoading weights:  75%|███████▍  | 253/339 [00:21\u003c00:08, 10.26it/s]\rLoading weights:  77%|███████▋  | 260/339 [00:22\u003c00:07, 10.33it/s]\rLoading weights:  79%|███████▉  | 268/339 [00:22\u003c00:06, 11.35it/s]\rLoading weights:  83%|████████▎ | 280/339 [00:24\u003c00:06,  9.48it/s]\rLoading weights:  83%|████████▎ | 283/339 [00:24\u003c00:05,  9.79it/s]\rLoading weights:  86%|████████▌ | 292/339 [00:25\u003c00:04,  9.49it/s]\rLoading weights:  87%|████████▋ | 295/339 [00:26\u003c00:05,  7.70it/s]\rLoading weights:  90%|████████▉ | 304/339 [00:27\u003c00:04,  7.67it/s]\rLoading weights:  90%|█████████ | 306/339 [00:28\u003c00:05,  6.28it/s]\rLoading weights:  93%|█████████▎| 316/339 [00:29\u003c00:03,  7.38it/s]\rLoading weights:  94%|█████████▎| 317/339 [00:29\u003c00:03,  7.15it/s]\rLoading weights:  97%|█████████▋| 328/339 [00:31\u003c00:01,  6.74it/s]\rLoading weights: 100%|██████████| 339/339 [00:31\u003c00:00, 10.77it/s]\n"}
+,{"stream_name":"stdout","time":135.491286584,"data":"loaded Qwen/Qwen2.5-7B-Instruct in 108.1 s\n"}
+,{"stream_name":"stdout","time":205.27559817,"data":"VARIANT strict_safe 14 / 24 0.5833\n"}
+,{"stream_name":"stdout","time":251.271675416,"data":"VARIANT concise_cot 11 / 24 0.4583\n"}
+,{"stream_name":"stdout","time":290.165511729,"data":"VARIANT retry_schema 8 / 24 0.3333\n"}
+,{"stream_name":"stdout","time":290.166106392,"data":"DONE [('strict_safe', 14), ('concise_cot', 11), ('retry_schema', 8)]\n"}
+,{"stream_name":"stderr","time":295.63598721,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":295.636019875,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":295.855440959,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":295.855466836,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":296.58602361,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":297.50548677,"data":"[NbConvertApp] Writing 320651 bytes to __results__.html\n"}
+]

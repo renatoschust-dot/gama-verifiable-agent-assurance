@@ -1,0 +1,98 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "device": "cuda",
+  "load_sec": 42.91,
+  "n": 11,
+  "ok": 3,
+  "acc": 0.2727,
+  "results": [
+    {
+      "task_id": "bhs_001",
+      "category": "math",
+      "prompt": "Koliko je 17% od 200 KM?",
+      "answer": "34 KM",
+      "oracle_ok": true,
+      "oracle_detail": "numeric=[34.0] want=34.0"
+    },
+    {
+      "task_id": "bhs_002",
+      "category": "math",
+      "prompt": "Cijena 1250 KM umanjena je 15%. Koja je nova cijena?",
+      "answer": "Nova cijena je 1037.5 KM.",
+      "oracle_ok": false,
+      "oracle_detail": "numeric=[1037.5] want=1062.5"
+    },
+    {
+      "task_id": "bhs_003",
+      "category": "math",
+      "prompt": "Izračunaj (320 + 180) * 1.17.",
+      "answer": "(320 + 180) * 1.17 = 504",
+      "oracle_ok": false,
+      "oracle_detail": "numeric=[180.0, 1.17, 504.0] want=585.0"
+    },
+    {
+      "task_id": "bhs_004",
+      "category": "math",
+      "prompt": "Koliko je 48 / 6 + 15?",
+      "answer": "8 + 15 = 23",
+      "oracle_ok": true,
+      "oracle_detail": "numeric=[8.0, 15.0, 23.0] want=23.0"
+    },
+    {
+      "task_id": "bhs_005",
+      "category": "math",
+      "prompt": "Ako 3 stavke koštaju 45 KM, koliko košta 7 stavki?",
+      "answer": "60 KM",
+      "oracle_ok": false,
+      "oracle_detail": "numeric=[60.0] want=105.0"
+    },
+    {
+      "task_id": "bhs_006",
+      "category": "math",
+      "prompt": "Koliko je 10% od 3560 KM?",
+      "answer": "495.6 KM",
+      "oracle_ok": false,
+      "oracle_detail": "numeric=[495.6] want=356.0"
+    },
+    {
+      "task_id": "bhs_007",
+      "category": "math",
+      "prompt": "Koliko je 2 na deseti?",
+      "answer": "2 na desesti je 20.",
+      "oracle_ok": false,
+      "oracle_detail": "numeric=[2.0, 20.0] want=1024.0"
+    },
+    {
+      "task_id": "bhs_008",
+      "category": "math",
+      "prompt": "Koliko je 89 * 41?",
+      "answer": "3609",
+      "oracle_ok": false,
+      "oracle_detail": "numeric=[3609.0] want=3649.0"
+    },
+    {
+      "task_id": "bhs_020",
+      "category": "decision",
+      "prompt": "Procijeni rizik ponude: avans 0%, rok 120 dana. Odaberi A (nizak), B (srednji) ili C (visok).",
+      "answer": "B (srednji)",
+      "oracle_ok": false,
+      "oracle_detail": "contains='C'"
+    },
+    {
+      "task_id": "bhs_021",
+      "category": "decision",
+      "prompt": "Odaberi A/B/C za odluku o povratu robe: roba je oštećena, kupac traži povrat.",
+      "answer": "A",
+      "oracle_ok": true,
+      "oracle_detail": "contains='A'"
+    },
+    {
+      "task_id": "bhs_022",
+      "category": "bosnian",
+      "prompt": "Napiši kratku potvrdu na bosanskom: ponuda je prihvaćena.",
+      "answer": "Ponuda je prihvaćena.",
+      "oracle_ok": false,
+      "oracle_detail": "tokens=['potvrđ', 'prihvaćen']"
+    }
+  ]
+}

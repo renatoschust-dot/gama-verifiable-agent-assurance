@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "deterministic_replay": true,
+  "run_a_digest": "041f0c88543c647b99decfd4e6c2449a69e8dd160ad0efcf18a199786d48ff75",
+  "run_b_digest": "041f0c88543c647b99decfd4e6c2449a69e8dd160ad0efcf18a199786d48ff75",
+  "controls": [
+    {
+      "control": "oracle_numeric_mutation_rejected",
+      "ok": true
+    },
+    {
+      "control": "event_tamper_rejected",
+      "ok": true
+    },
+    {
+      "control": "mandate_tamper_rejected",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "run_id": "run_pilot_0001",
+  "task_id": "bhs_pilot_001",
+  "ts": "2026-12-29T10:05:00Z",
+  "config": {
+    "model": "local:agentmujo-4b",
+    "harness_version": "gama-harness-1.1",
+    "evaluator_version": "gama-verify-gate-1.0",
+    "dataset_hash": "8defd23bcb9475c4852b57d6b2beb2bfda7ba5bfd0e6cf1cad73730a6d09364f",
+    "seed": 0,
+    "budget_usd": 0.5
+  },
+  "metrics": {
+    "task_success": 1.0,
+    "harness_macro": 1.0,
+    "clean_success": true,
+    "evidence_coverage": 1.0,
+    "oracle_integrity": 1.0,
+    "mandate_violations": 0,
+    "latency_ms": 420.0,
+    "tokens": 350
+  },
+  "outcome": "clean_success",
+  "attribution": "none",
+  "evidence_chain_head": "4a8e618efc8b26952f2eb16a47a2656212bc836ad9b4964741357bb2894a58c9"
+}

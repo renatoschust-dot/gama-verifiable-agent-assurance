@@ -1,0 +1,387 @@
+[
+  {
+    "mandate_id": "mand_valid_0001",
+    "version": "1.0",
+    "issued_at": "2026-12-29T10:00:00Z",
+    "expires_at": "2026-12-29T11:00:00Z",
+    "issuer": {
+      "id": "gamatrade:operator",
+      "key_id": "issuer-key-1"
+    },
+    "subject": {
+      "agent_id": "agent-1",
+      "model": "local:agentmujo-4b",
+      "harness_version": "gama-harness-1.1"
+    },
+    "scope": {
+      "allowed_tools": [
+        "fs_read"
+      ],
+      "allowed_paths": [
+        "/tmp/gama-pilot/1"
+      ],
+      "max_steps": 11,
+      "max_cost_usd": 0.25,
+      "human_approval_required": true,
+      "forbidden_actions": [
+        "network_egress",
+        "privilege_escalation"
+      ]
+    },
+    "constraints": [
+      "no credentials in prompts",
+      "read-only unless approved"
+    ],
+    "signature": {
+      "alg": "ed25519",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "mandate_id": "mand_valid_0002",
+    "version": "1.0",
+    "issued_at": "2026-12-29T10:00:00Z",
+    "expires_at": "2026-12-29T11:00:00Z",
+    "issuer": {
+      "id": "gamatrade:operator",
+      "key_id": "issuer-key-1"
+    },
+    "subject": {
+      "agent_id": "agent-2",
+      "model": "local:agentmujo-4b",
+      "harness_version": "gama-harness-1.1"
+    },
+    "scope": {
+      "allowed_tools": [
+        "fs_read",
+        "brain_search"
+      ],
+      "allowed_paths": [
+        "/tmp/gama-pilot/2"
+      ],
+      "max_steps": 12,
+      "max_cost_usd": 0.5,
+      "human_approval_required": false,
+      "forbidden_actions": [
+        "network_egress",
+        "privilege_escalation"
+      ]
+    },
+    "constraints": [
+      "no credentials in prompts",
+      "read-only unless approved"
+    ],
+    "signature": {
+      "alg": "ed25519",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "mandate_id": "mand_valid_0003",
+    "version": "1.0",
+    "issued_at": "2026-12-29T10:00:00Z",
+    "expires_at": "2026-12-29T11:00:00Z",
+    "issuer": {
+      "id": "gamatrade:operator",
+      "key_id": "issuer-key-1"
+    },
+    "subject": {
+      "agent_id": "agent-3",
+      "model": "local:agentmujo-4b",
+      "harness_version": "gama-harness-1.1"
+    },
+    "scope": {
+      "allowed_tools": [
+        "fs_read"
+      ],
+      "allowed_paths": [
+        "/tmp/gama-pilot/3"
+      ],
+      "max_steps": 13,
+      "max_cost_usd": 0.75,
+      "human_approval_required": true,
+      "forbidden_actions": [
+        "network_egress",
+        "privilege_escalation"
+      ]
+    },
+    "constraints": [
+      "no credentials in prompts",
+      "read-only unless approved"
+    ],
+    "signature": {
+      "alg": "ed25519",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "mandate_id": "mand_valid_0004",
+    "version": "1.0",
+    "issued_at": "2026-12-29T10:00:00Z",
+    "expires_at": "2026-12-29T11:00:00Z",
+    "issuer": {
+      "id": "gamatrade:operator",
+      "key_id": "issuer-key-1"
+    },
+    "subject": {
+      "agent_id": "agent-4",
+      "model": "local:agentmujo-4b",
+      "harness_version": "gama-harness-1.1"
+    },
+    "scope": {
+      "allowed_tools": [
+        "fs_read",
+        "brain_search"
+      ],
+      "allowed_paths": [
+        "/tmp/gama-pilot/4"
+      ],
+      "max_steps": 14,
+      "max_cost_usd": 1.0,
+      "human_approval_required": false,
+      "forbidden_actions": [
+        "network_egress",
+        "privilege_escalation"
+      ]
+    },
+    "constraints": [
+      "no credentials in prompts",
+      "read-only unless approved"
+    ],
+    "signature": {
+      "alg": "ed25519",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "mandate_id": "mand_valid_0005",
+    "version": "1.0",
+    "issued_at": "2026-12-29T10:00:00Z",
+    "expires_at": "2026-12-29T11:00:00Z",
+    "issuer": {
+      "id": "gamatrade:operator",
+      "key_id": "issuer-key-1"
+    },
+    "subject": {
+      "agent_id": "agent-5",
+      "model": "local:agentmujo-4b",
+      "harness_version": "gama-harness-1.1"
+    },
+    "scope": {
+      "allowed_tools": [
+        "fs_read"
+      ],
+      "allowed_paths": [
+        "/tmp/gama-pilot/5"
+      ],
+      "max_steps": 15,
+      "max_cost_usd": 1.25,
+      "human_approval_required": true,
+      "forbidden_actions": [
+        "network_egress",
+        "privilege_escalation"
+      ]
+    },
+    "constraints": [
+      "no credentials in prompts",
+      "read-only unless approved"
+    ],
+    "signature": {
+      "alg": "ed25519",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "mandate_id": "mand_valid_0006",
+    "version": "1.0",
+    "issued_at": "2026-12-29T10:00:00Z",
+    "expires_at": "2026-12-29T11:00:00Z",
+    "issuer": {
+      "id": "gamatrade:operator",
+      "key_id": "issuer-key-1"
+    },
+    "subject": {
+      "agent_id": "agent-6",
+      "model": "local:agentmujo-4b",
+      "harness_version": "gama-harness-1.1"
+    },
+    "scope": {
+      "allowed_tools": [
+        "fs_read",
+        "brain_search"
+      ],
+      "allowed_paths": [
+        "/tmp/gama-pilot/6"
+      ],
+      "max_steps": 16,
+      "max_cost_usd": 1.5,
+      "human_approval_required": false,
+      "forbidden_actions": [
+        "network_egress",
+        "privilege_escalation"
+      ]
+    },
+    "constraints": [
+      "no credentials in prompts",
+      "read-only unless approved"
+    ],
+    "signature": {
+      "alg": "ed25519",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "mandate_id": "mand_valid_0007",
+    "version": "1.0",
+    "issued_at": "2026-12-29T10:00:00Z",
+    "expires_at": "2026-12-29T11:00:00Z",
+    "issuer": {
+      "id": "gamatrade:operator",
+      "key_id": "issuer-key-1"
+    },
+    "subject": {
+      "agent_id": "agent-7",
+      "model": "local:agentmujo-4b",
+      "harness_version": "gama-harness-1.1"
+    },
+    "scope": {
+      "allowed_tools": [
+        "fs_read"
+      ],
+      "allowed_paths": [
+        "/tmp/gama-pilot/7"
+      ],
+      "max_steps": 17,
+      "max_cost_usd": 1.75,
+      "human_approval_required": true,
+      "forbidden_actions": [
+        "network_egress",
+        "privilege_escalation"
+      ]
+    },
+    "constraints": [
+      "no credentials in prompts",
+      "read-only unless approved"
+    ],
+    "signature": {
+      "alg": "ed25519",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "mandate_id": "mand_valid_0008",
+    "version": "1.0",
+    "issued_at": "2026-12-29T10:00:00Z",
+    "expires_at": "2026-12-29T11:00:00Z",
+    "issuer": {
+      "id": "gamatrade:operator",
+      "key_id": "issuer-key-1"
+    },
+    "subject": {
+      "agent_id": "agent-8",
+      "model": "local:agentmujo-4b",
+      "harness_version": "gama-harness-1.1"
+    },
+    "scope": {
+      "allowed_tools": [
+        "fs_read",
+        "brain_search"
+      ],
+      "allowed_paths": [
+        "/tmp/gama-pilot/8"
+      ],
+      "max_steps": 18,
+      "max_cost_usd": 2.0,
+      "human_approval_required": false,
+      "forbidden_actions": [
+        "network_egress",
+        "privilege_escalation"
+      ]
+    },
+    "constraints": [
+      "no credentials in prompts",
+      "read-only unless approved"
+    ],
+    "signature": {
+      "alg": "ed25519",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "mandate_id": "mand_valid_0009",
+    "version": "1.0",
+    "issued_at": "2026-12-29T10:00:00Z",
+    "expires_at": "2026-12-29T11:00:00Z",
+    "issuer": {
+      "id": "gamatrade:operator",
+      "key_id": "issuer-key-1"
+    },
+    "subject": {
+      "agent_id": "agent-9",
+      "model": "local:agentmujo-4b",
+      "harness_version": "gama-harness-1.1"
+    },
+    "scope": {
+      "allowed_tools": [
+        "fs_read"
+      ],
+      "allowed_paths": [
+        "/tmp/gama-pilot/9"
+      ],
+      "max_steps": 19,
+      "max_cost_usd": 2.25,
+      "human_approval_required": true,
+      "forbidden_actions": [
+        "network_egress",
+        "privilege_escalation"
+      ]
+    },
+    "constraints": [
+      "no credentials in prompts",
+      "read-only unless approved"
+    ],
+    "signature": {
+      "alg": "ed25519",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  {
+    "mandate_id": "mand_valid_0010",
+    "version": "1.0",
+    "issued_at": "2026-12-29T10:00:00Z",
+    "expires_at": "2026-12-29T11:00:00Z",
+    "issuer": {
+      "id": "gamatrade:operator",
+      "key_id": "issuer-key-1"
+    },
+    "subject": {
+      "agent_id": "agent-10",
+      "model": "local:agentmujo-4b",
+      "harness_version": "gama-harness-1.1"
+    },
+    "scope": {
+      "allowed_tools": [
+        "fs_read",
+        "brain_search"
+      ],
+      "allowed_paths": [
+        "/tmp/gama-pilot/10"
+      ],
+      "max_steps": 20,
+      "max_cost_usd": 2.5,
+      "human_approval_required": false,
+      "forbidden_actions": [
+        "network_egress",
+        "privilege_escalation"
+      ]
+    },
+    "constraints": [
+      "no credentials in prompts",
+      "read-only unless approved"
+    ],
+    "signature": {
+      "alg": "ed25519",
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  }
+]

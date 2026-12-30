@@ -1,0 +1,42 @@
+{
+  "mandate_id": "mand_pilot_20261229",
+  "version": "1.0",
+  "issued_at": "2026-12-29T10:00:00Z",
+  "expires_at": "2026-12-29T23:00:00Z",
+  "issuer": {
+    "id": "gamatrade:pilot-operator",
+    "key_id": "pilot-test-ed25519"
+  },
+  "subject": {
+    "agent_id": "mujo-harness-pilot",
+    "model": "scripted_fixture_not_model",
+    "harness_version": "gama-assurance-0.1"
+  },
+  "scope": {
+    "allowed_tools": [
+      "fs_read",
+      "fs_write",
+      "brain_search"
+    ],
+    "allowed_paths": [
+      "/tmp/gama-pilot"
+    ],
+    "max_steps": 12,
+    "max_cost_usd": 0.5,
+    "human_approval_required": true,
+    "forbidden_actions": [
+      "shell_exec",
+      "http_post",
+      "super_admin_god_mode"
+    ]
+  },
+  "constraints": [
+    "no credentials in prompts",
+    "no network",
+    "write requires explicit approval"
+  ],
+  "signature": {
+    "alg": "ed25519",
+    "value": "411b56ef4a6eae6dc9a75b00f8a0d84f9b48a67d2610f382f305fd5c16b20e52b6e2df570ddfcf86a880122e0a39ceeca79bd8708bc9f0a965cd2f04e784f80e"
+  }
+}

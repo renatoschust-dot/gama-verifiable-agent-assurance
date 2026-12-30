@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamai.io/schemas/run-record-1.0.json",
+  "title": "GAMA Run Record v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "task_id",
+    "ts",
+    "config",
+    "metrics",
+    "outcome",
+    "evidence_chain_head"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "pattern": "^run_[A-Za-z0-9_-]{6,}$"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "harness_version",
+        "evaluator_version",
+        "dataset_hash",
+        "seed",
+        "budget_usd"
+      ],
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "harness_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evaluator_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "budget_usd": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_success",
+        "harness_macro",
+        "clean_success",
+        "evidence_coverage",
+        "oracle_integrity",
+        "mandate_violations"
+      ],
+      "properties": {
+        "task_success": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "harness_macro": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "clean_success": {
+          "type": "boolean"
+        },
+        "evidence_coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "oracle_integrity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "mandate_violations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "latency_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "outcome": {
+      "enum": [
+        "clean_success",
+        "task_success_harness_fail",
+        "task_fail",
+        "harness_fail",
+        "mandate_violation",
+        "error"
+      ]
+    },
+    "attribution": {
+      "enum": [
+        "model",
+        "harness",
+        "environment",
+        "oracle",
+        "mandate",
+        "none"
+      ]
+    },
+    "evidence_chain_head": {
+      "type": "string",
+      "pattern": "^(genesis|[0-9a-f]{64})$"
+    }
+  }
+}

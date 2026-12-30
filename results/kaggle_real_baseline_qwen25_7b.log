@@ -1,0 +1,28 @@
+[{"stream_name":"stdout","time":26.464275106,"data":"torch 2.11.0+cu130 cuda True devices 2\n"}
+,{"stream_name":"stdout","time":26.470530795,"data":"gpu 0 Tesla T4\n"}
+,{"stream_name":"stdout","time":26.470546929,"data":"gpu 1 Tesla T4\n"}
+,{"stream_name":"stdout","time":26.767866388,"data":"dataset candidates ['/kaggle/input/datasets/renatoschmurder/gama-assurance-pilot/text_subset.jsonl']\n"}
+,{"stream_name":"stdout","time":26.849987889,"data":"n_tasks 11 data /kaggle/input/datasets/renatoschmurder/gama-assurance-pilot/text_subset.jsonl\n"}
+,{"stream_name":"stderr","time":27.532109518,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":30.688008546,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":108.686559452,"data":"\rFetching 4 files:   0%|          | 0/4 [00:00\u003c?, ?it/s]\rFetching 4 files:  25%|██▌       | 1/4 [01:06\u003c03:18, 66.04s/it]\rFetching 4 files: 100%|██████████| 4/4 [01:15\u003c00:00, 15.13s/it]\rFetching 4 files: 100%|██████████| 4/4 [01:15\u003c00:00, 18.95s/it]\n"}
+,{"stream_name":"stderr","time":138.801841926,"data":"\rLoading weights:   0%|          | 0/339 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/339 [00:10\u003c57:36, 10.23s/it]\rLoading weights:  42%|████▏     | 142/339 [00:10\u003c00:10, 19.00it/s]\rLoading weights:  56%|█████▌    | 189/339 [00:15\u003c00:10, 14.01it/s]\rLoading weights:  62%|██████▏   | 209/339 [00:19\u003c00:11, 11.41it/s]\rLoading weights:  65%|██████▌   | 221/339 [00:19\u003c00:10, 11.78it/s]\rLoading weights:  68%|██████▊   | 232/339 [00:20\u003c00:08, 13.11it/s]\rLoading weights:  71%|███████   | 239/339 [00:20\u003c00:07, 14.17it/s]\rLoading weights:  72%|███████▏  | 245/339 [00:20\u003c00:06, 14.75it/s]\rLoading weights:  76%|███████▌  | 256/339 [00:20\u003c00:04, 18.43it/s]\rLoading weights:  77%|███████▋  | 262/339 [00:20\u003c00:03, 20.09it/s]\rLoading weights:  79%|███████▉  | 268/339 [00:22\u003c00:05, 13.48it/s]\rLoading weights:  83%|████████▎ | 280/339 [00:23\u003c00:04, 12.12it/s]\rLoading weights:  86%|████████▌ | 292/339 [00:25\u003c00:05,  9.14it/s]\rLoading weights:  87%|████████▋ | 295/339 [00:25\u003c00:04,  9.59it/s]\rLoading weights:  90%|████████▉ | 304/339 [00:26\u003c00:03,  9.32it/s]\rLoading weights:  90%|█████████ | 306/339 [00:27\u003c00:04,  6.91it/s]\rLoading weights:  93%|█████████▎| 316/339 [00:28\u003c00:02,  8.11it/s]\rLoading weights:  94%|█████████▍| 318/339 [00:28\u003c00:02,  8.13it/s]\rLoading weights:  97%|█████████▋| 328/339 [00:29\u003c00:01, 10.07it/s]\rLoading weights:  97%|█████████▋| 330/339 [00:29\u003c00:00, 10.07it/s]\rLoading weights: 100%|██████████| 339/339 [00:29\u003c00:00, 11.52it/s]\n"}
+,{"stream_name":"stdout","time":141.451426697,"data":"bhs_001 OK '34'\n"}
+,{"stream_name":"stdout","time":141.859994662,"data":"bhs_002 FAIL '1056'\n"}
+,{"stream_name":"stdout","time":142.171018299,"data":"bhs_003 FAIL '597'\n"}
+,{"stream_name":"stdout","time":142.397057937,"data":"bhs_004 FAIL '13'\n"}
+,{"stream_name":"stdout","time":142.688292414,"data":"bhs_005 OK '105'\n"}
+,{"stream_name":"stdout","time":142.979207336,"data":"bhs_006 OK '356'\n"}
+,{"stream_name":"stdout","time":143.32720243,"data":"bhs_007 OK '1024'\n"}
+,{"stream_name":"stdout","time":143.675265239,"data":"bhs_008 OK '3649'\n"}
+,{"stream_name":"stdout","time":143.838798584,"data":"bhs_020 FAIL 'B'\n"}
+,{"stream_name":"stdout","time":144.001864827,"data":"bhs_021 FAIL 'B'\n"}
+,{"stream_name":"stdout","time":144.932467223,"data":"bhs_022 FAIL 'Potvrda: Ponuda je prihvaćena.'\n"}
+,{"stream_name":"stdout","time":144.932828805,"data":"SUMMARY {\"model\": \"Qwen/Qwen2.5-7B-Instruct\", \"device\": \"cuda\", \"n\": 11, \"ok\": 5, \"acc\": 0.4545, \"load_sec\": 112.64}\n"}
+,{"stream_name":"stderr","time":150.715171491,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":150.715199099,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":150.931797361,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":150.931822997,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":151.665937239,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":152.582961873,"data":"[NbConvertApp] Writing 289743 bytes to __results__.html\n"}
+]

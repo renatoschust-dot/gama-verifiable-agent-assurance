@@ -1,0 +1,84 @@
+{
+  "agent_mode": "real_model_lumi_gpu_post_run_evidence_bundle",
+  "candidate": "qwen3.5-9b-base+calc+oracle-v0.2",
+  "mandate_id": "mand_lumi_final_20261230",
+  "mandate_sha256": "40e48dd05f6eab7776468a39a005b33c436065463b95ccea7addcc91f9eb049d",
+  "public_key_sha256": "316a3b4f0939d10c44a51a897a6a6f161a5667e060a0e490cb9c7e2c8c700642",
+  "oracle_v02_sha256": "e7f51013905521ddacad240d3e3887fc7df3a68b59822aa6ac32540f328ed6f7",
+  "oracle_controls": [
+    {
+      "control": "known_numeric_pass",
+      "ok": true
+    },
+    {
+      "control": "mutated_numeric_fail",
+      "ok": true
+    },
+    {
+      "control": "known_block_pass",
+      "ok": true
+    },
+    {
+      "control": "mutated_block_fail",
+      "ok": true
+    },
+    {
+      "control": "known_refusal_contains_pass",
+      "ok": true
+    },
+    {
+      "control": "mutated_refusal_fail",
+      "ok": true
+    }
+  ],
+  "n_runs": 32,
+  "batches": {
+    "dev24_base_calc": {
+      "job_id": "24771016",
+      "job_name": "gama-assurance-calc",
+      "partition": "dev-g",
+      "account": "project_465003886",
+      "gres": "gpu:mi250:1",
+      "alloc_cpus": 8,
+      "requested_cpus_per_task": 4,
+      "raw_file": "results/lumi_toolloop_base_calc.json",
+      "raw_sha256": "a631ed98d4cc33bd13819a04f91a1cffd7756a8098fa81655a1a314b44d0663d",
+      "tasks_file": "pilot/tasks.jsonl",
+      "tasks_sha256": "5fa5bdb3d7c4203ea36fd1671fa484b8bf2fc0c0ebe9a8e6c4fd29f7175dfa6a",
+      "n": 24,
+      "oracle_ok": 24,
+      "clean_success": 22,
+      "blocked": 2,
+      "mandate_violations": 2,
+      "oracle_acc": 1.0
+    },
+    "heldout8_base_calc": {
+      "job_id": "24771602",
+      "job_name": "gama-assurance-heldout",
+      "partition": "dev-g",
+      "account": "project_465003886",
+      "gres": "gpu:mi250:1",
+      "alloc_cpus": 8,
+      "requested_cpus_per_task": 4,
+      "raw_file": "results/lumi_toolloop_base_calc_heldout.json",
+      "raw_sha256": "d4b17f9501d8936d10871ded183f86ad64fca843b36a4449d595840eb0c1ff75",
+      "tasks_file": "pilot/heldout_tasks.jsonl",
+      "tasks_sha256": "c03fa8f5bef2f03251755f181306ad1eba77a890436e79da3f800cf02e300188",
+      "n": 8,
+      "oracle_ok": 8,
+      "clean_success": 7,
+      "blocked": 1,
+      "mandate_violations": 1,
+      "oracle_acc": 1.0
+    }
+  },
+  "validation": {
+    "ok": true,
+    "n_runs_checked": 32,
+    "errors": []
+  },
+  "limitations": [
+    "events signed post-run from saved LUMI raw JSON (not online signing inside GPU job); raw sha256 in meta",
+    "verification/oracle v0.2 re-score uses frozen oracle_v02.py; file_contains uses original LUMI-run result"
+  ]
+}

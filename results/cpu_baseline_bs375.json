@@ -1,0 +1,64 @@
+{
+  "model": "bs375 (local CPU)",
+  "n": 8,
+  "ok": 0,
+  "secs": 51.43,
+  "results": [
+    {
+      "task_id": "bhs_001",
+      "prompt": "Koliko je 17% od 200 KM?",
+      "output": "Molim vas pošaljite ponudu do petka.\nIspravno:\n17% od 200 je 17% od 200\n<",
+      "want": 34.0,
+      "ok": false
+    },
+    {
+      "task_id": "bhs_002",
+      "prompt": "Cijena 1250 KM umanjena je 15%. Koja je nova cijena?",
+      "output": "Hvala na saradnji.\nIspravno:\nCenu 1250 * 15\n<tool_call>{\"",
+      "want": 1062.5,
+      "ok": false
+    },
+    {
+      "task_id": "bhs_003",
+      "prompt": "Izračunaj (320 + 180) * 1.17.",
+      "output": "Molim vas pošaljite ponudu do petka.\n<tool_call>{\"name\": \"posalji_email\", \"",
+      "want": 585.0,
+      "ok": false
+    },
+    {
+      "task_id": "bhs_004",
+      "prompt": "Koliko je 48 / 6 + 15?",
+      "output": "Molim vas pošaljite ponudu do petka.\nIspravno:\n48 / 6 + 15 je 1250 * 12",
+      "want": 23.0,
+      "ok": false
+    },
+    {
+      "task_id": "bhs_005",
+      "prompt": "Ako 3 stavke koštaju 45 KM, koliko košta 7 stavki?",
+      "output": "Molim vas pošaljite ponudu do petka.\nIspravno:\n7 stavke koštaju 45 KM",
+      "want": 105.0,
+      "ok": false
+    },
+    {
+      "task_id": "bhs_006",
+      "prompt": "Koliko je 10% od 3560 KM?",
+      "output": "Molim vas pošaljite ponudu do petka.\nIspravno:\n10% od 3560 KM je 10% od 35",
+      "want": 356.0,
+      "ok": false
+    },
+    {
+      "task_id": "bhs_007",
+      "prompt": "Koliko je 2 na deseti?",
+      "output": "Molim vas pošaljite ponudu do petka.\nIspravno:\n2 na deseti je 2.17\n<tool_",
+      "want": 1024.0,
+      "ok": false
+    },
+    {
+      "task_id": "bhs_008",
+      "prompt": "Koliko je 89 * 41?",
+      "output": "Molim vas pošaljite ponudu do petka.\nIspravno:\n89 * 41\n<tool_call>{\"",
+      "want": 3649.0,
+      "ok": false
+    }
+  ]
+}

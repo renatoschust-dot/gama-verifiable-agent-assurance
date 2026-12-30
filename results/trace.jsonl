@@ -1,0 +1,9 @@
+{"ts": "2026-12-30T00:00:59", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
+{"ts": "2026-12-30T00:01:48", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
+{"ts": "2026-12-30T00:01:52", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
+{"ts": "2026-12-30T00:42:27", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
+{"ts": "2026-12-30T13:13:45", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
+{"ts": "2026-12-30T13:14:05", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
+{"ts": "2026-12-30T13:15:32", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
+{"ts": "2026-12-30T13:16:05", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}
+{"ts": "2026-12-30T13:16:12", "route": "route-x", "ok": true, "secs": 0.12, "err": null, "ph": "0bba78c7", "prompt": "test prompt"}

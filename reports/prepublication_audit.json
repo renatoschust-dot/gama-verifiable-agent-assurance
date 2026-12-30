@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "validator_lumi": {
+    "ok": true,
+    "n_runs": 32,
+    "sig_ok": 32,
+    "errors": []
+  },
+  "heldout_sha256": "c03fa8f5bef2f03251755f181306ad1eba77a890436e79da3f800cf02e300188",
+  "errors": [],
+  "checked": [
+    "validator",
+    "raw_hashes",
+    "heldout_manifest",
+    "release_manifest",
+    "release_key",
+    "staging_hygiene"
+  ]
+}

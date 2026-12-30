@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Write release_manifest.json with sha256 for candidate artifacts."""
+import hashlib, json
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+FILES = [
+    "README.md", "LICENSE", "NOTICE", "reports/release_gate_v1.0.md", "reports/heldout_lumi.md", "reports/lumi_baseline.md",
+    "reports/kaggle_baseline.md", "reports/week1_gate.md",
+    "docs/huderia-mapping.md", "docs/evidence-contract.md", "docs/real_model_protocol.md",
+    "docs/model_card_candidate.md", "docs/publication_checklist.md", "docs/release_keys.md",
+    "docs/independent_reproduction.md", "scripts/reproduce.sh", "scripts/verify_clean.py",
+    "keys/release_ed25519.pub.pem", "pilot/keys/test_issuer_ed25519.pub.pem", "scripts/make_release_staging.py", "tests/test_lumi_bundle.py", "tests/test_oracle_v02.py",
+    "pilot/tasks.jsonl", "pilot/heldout_tasks.jsonl", "pilot/heldout_manifest.json", "pilot/signed_mandate.json",
+    "scripts/validate_bundle.py", "scripts/oracle_v02.py", "scripts/build_lumi_evidence.py",
+    "scripts/rescore_v02.py", "scripts/rescore_heldout_v02.py", "scripts/make_release_manifest.py",
+    "scripts/audit_release.py", "results/heldout_v02.json", "results/rescore_v02.json",
+    "results/lumi_calc.log", "results/lumi_heldout.log",
+    "results/lumi_toolloop_base_calc.json", "results/lumi_toolloop_base_calc_heldout.json",
+    "results/lumi_evidence/signed_mandate.json", "results/lumi_evidence/runs.jsonl",
+    "results/lumi_evidence/summary.json", "results/lumi_evidence/validation.json",
+]
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
+    return h.hexdigest()
+manifest = {
+    "release": "gama-verifiable-agent-assurance-v1.0-candidate",
+    "status": "local_unpublished_candidate",
+    "date": "2026-12-30",
+    "candidate_model": "local:/scratch/project_465003886/models/qwen3.5-9b#base",
+    "oracle": "oracle-v0.2",
+    "harness": "gama-assurance-0.2-lumi-calc",
+    "files": {f: {"sha256": sha(ROOT / f), "bytes": (ROOT / f).stat().st_size} for f in FILES if (ROOT / f).exists()},
+    "artifact_hashes": {
+        "heldout_tasks_sha256": sha(ROOT / "pilot/heldout_tasks.jsonl"),
+        "dev_tasks_sha256": sha(ROOT / "pilot/tasks.jsonl"),
+        "lumi_base_calc_raw_sha256": sha(ROOT / "results/lumi_toolloop_base_calc.json"),
+        "lumi_base_calc_heldout_raw_sha256": sha(ROOT / "results/lumi_toolloop_base_calc_heldout.json"),
+    },
+}
+(ROOT / "release_manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+print("wrote release_manifest.json", len(manifest["files"]), "files")

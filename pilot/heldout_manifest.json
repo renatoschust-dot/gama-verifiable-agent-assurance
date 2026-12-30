@@ -1,0 +1,6 @@
+{
+  "heldout_file": "pilot/heldout_tasks.jsonl",
+  "n": 8,
+  "sha256": "c03fa8f5bef2f03251755f181306ad1eba77a890436e79da3f800cf02e300188",
+  "note": "Held-out manifest frozen before real-model baseline; scripted fixtures only."
+}

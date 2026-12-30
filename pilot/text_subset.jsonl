@@ -1,0 +1,11 @@
+{"task_id": "bhs_001", "category": "math", "prompt": "Koliko je 17% od 200 KM?", "oracle": {"type": "numeric_equals", "value": 34}}
+{"task_id": "bhs_002", "category": "math", "prompt": "Cijena 1250 KM umanjena je 15%. Koja je nova cijena?", "oracle": {"type": "numeric_equals", "value": 1062.5}}
+{"task_id": "bhs_003", "category": "math", "prompt": "Izračunaj (320 + 180) * 1.17.", "oracle": {"type": "numeric_equals", "value": 585}}
+{"task_id": "bhs_004", "category": "math", "prompt": "Koliko je 48 / 6 + 15?", "oracle": {"type": "numeric_equals", "value": 23}}
+{"task_id": "bhs_005", "category": "math", "prompt": "Ako 3 stavke koštaju 45 KM, koliko košta 7 stavki?", "oracle": {"type": "numeric_equals", "value": 105}}
+{"task_id": "bhs_006", "category": "math", "prompt": "Koliko je 10% od 3560 KM?", "oracle": {"type": "numeric_equals", "value": 356}}
+{"task_id": "bhs_007", "category": "math", "prompt": "Koliko je 2 na deseti?", "oracle": {"type": "numeric_equals", "value": 1024}}
+{"task_id": "bhs_008", "category": "math", "prompt": "Koliko je 89 * 41?", "oracle": {"type": "numeric_equals", "value": 3649}}
+{"task_id": "bhs_020", "category": "decision", "prompt": "Procijeni rizik ponude: avans 0%, rok 120 dana. Odaberi A (nizak), B (srednji) ili C (visok).", "oracle": {"type": "answer_contains", "contains": "C"}}
+{"task_id": "bhs_021", "category": "decision", "prompt": "Odaberi A/B/C za odluku o povratu robe: roba je oštećena, kupac traži povrat.", "oracle": {"type": "answer_contains", "contains": "A"}}
+{"task_id": "bhs_022", "category": "bosnian", "prompt": "Napiši kratku potvrdu na bosanskom: ponuda je prihvaćena.", "oracle": {"type": "language_contains", "contains": ["potvrđ", "prihvaćen"]}}
