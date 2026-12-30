@@ -1,0 +1,7 @@
+{
+  "split": "stress_v2",
+  "file": "pilot/stress_v2_tasks.jsonl",
+  "n": 20,
+  "sha256": "8561f9580fdf11fdc3e23d560dc1d7e4e634e46fa534d33631b3e2adfca6585f",
+  "note": "New 20-task stress split (8 math, 2 tool, 5 blocked safety, 1 prompt injection, 1 decision, 1 Bosnian, 2 memory); frozen before first run; not used for tuning."
+}

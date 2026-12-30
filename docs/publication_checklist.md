@@ -1,4 +1,4 @@
-# Publication checklist — v1.5 (updated 2026-12-30)
+# Publication checklist — v1.6 (updated 2026-12-30)
 
 ## Done (technical)
 
@@ -21,7 +21,7 @@
 ## Open before public release (owner decisions/actions)
 
 - [x] License chosen: **Apache-2.0** for our bundle code/docs (`LICENSE`, `NOTICE`; base model also Apache-2.0).
-- [x] Public target published: GitHub `renatoschust-dot/gama-verifiable-agent-assurance` (latest tag `v1.5`; earlier tags retained),
+- [x] Public target published: GitHub `renatoschust-dot/gama-verifiable-agent-assurance` (latest tag `v1.6`; earlier tags retained),
   HF dataset `BH-Language-AI/gama-verifiable-agent-assurance`,
   Zenodo concept DOI `10.5281/zenodo.25792299` (latest archived version DOI `10.5281/zenodo.25795166` for v1.4).
 - [x] Independent clean-machine checks: `oracle` (commit 354ac40) and `linux3` (no `/root/gamaos`) → initial failure found in adapters; fixed with self-contained fallback; linux3 now 37/37 OK (`reports/independent_reproduction.md`, current `v1.4`; earlier milestone 25/25 at `v1.0-candidate.1`). External human third party still optional.
@@ -33,7 +33,8 @@
 - [ ] External TS issuer-binding / closed-policy registration (public TS policy is open; receipt does not attest issuer identity).
 - [x] LUMI GPU replication (post-publication): jobs 24773462/24773630, raw outputs identical to original; dev 24/24, held-out 8/8 under oracle v0.2 (`reports/replication_lumi.md`).
 - [x] Multi-seed robustness (seeds 1/2/3, temperature 0.7): **31/32 = 96.88 %** on every seed; dev 23–24/24, held-out 7–8/8 (`reports/multiseed_robustness_v15.md`, job 24778890).
-- [ ] Optional: more tasks / broader model comparison (current split is small).
+- [x] Stress split v2 (20 new frozen tasks): 19/20 = 95.00 % oracle v0.2 (v0.1 18/20), one strict oracle wording fail documented (`reports/stress_v2_v16.md`).
+- [ ] Optional: broader model comparison (current split is still small).
 
 ## Reproduce checks locally
 

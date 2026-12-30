@@ -7,12 +7,12 @@
   "harness": "gama-assurance-0.2-lumi-calc",
   "files": {
     "README.md": {
-      "sha256": "2c42a77b8eb8a899e2106279f7271cc9de4c9f42c25a71ad733eba8ebd0019ed",
-      "bytes": 10511
+      "sha256": "c8d45b379822766f47786a6255751837111aec1c64eabbbd46a8bac2df5d4e08",
+      "bytes": 10839
     },
     "CITATION.cff": {
-      "sha256": "88ce0ec1daf621f854c77074233eea00c07a819439f273a48afff98bbb98d184",
-      "bytes": 989
+      "sha256": "598e9e3626e8ce5f329d0546ad46ee17275adb448cb869b459cdbfbc6163775d",
+      "bytes": 1007
     },
     "LICENSE": {
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
@@ -23,7 +23,7 @@
       "bytes": 509
     },
     "reports/release_gate_v1.0.md": {
-      "sha256": "bd7fdeae368f765831b0a7c12f32de9dd36694f7e60248b1736a4ad88fb4008b",
+      "sha256": "809e28d0bd14458d1c198d0f566e03c4b658c2539825dd160b371e8ca336110e",
       "bytes": 4985
     },
     "reports/heldout_lumi.md": {
@@ -66,9 +66,13 @@
       "sha256": "50d3ea35d25fc6913840144055de455396062e767a9301e4a762f8de0677dbc1",
       "bytes": 1762
     },
+    "reports/stress_v2_v16.md": {
+      "sha256": "20bff05f1b602b1e2d77c015a03709d29d4bd6ea0a56cac4a2de9a6e17512b46",
+      "bytes": 1801
+    },
     "docs/huderia-mapping.md": {
-      "sha256": "ca2a94ead1275d92f061af7775a41c41e7d46819deefa2aadaff7cb7042f4fd7",
-      "bytes": 4443
+      "sha256": "70f08d319348299722af0deb56133af561c181d722a3ec50b709a58dca11cc3d",
+      "bytes": 4579
     },
     "docs/evidence-contract.md": {
       "sha256": "68fce7c807dddda679f717c6040b197bfb8e60877fe4b815499a6802815aea5e",
@@ -83,8 +87,8 @@
       "bytes": 2780
     },
     "docs/publication_checklist.md": {
-      "sha256": "424f43a19c97b20d249a6436e49e4d13d2d3b6ff12afc323af3d6625f44dac66",
-      "bytes": 4193
+      "sha256": "c6e93680b334b5d2d4f2e900200f849d40f4c7b71974d2743e5b27638a33a2f5",
+      "bytes": 4345
     },
     "docs/release_keys.md": {
       "sha256": "0e17183a53639f318ebf389570bfe962849c8bb2d4ff4cefe608924fbfdb8602",
@@ -138,6 +142,14 @@
       "sha256": "54563524df3d3db004f8ac2f6852804de630abdd694b37c655c3a624ff7a71c3",
       "bytes": 1022
     },
+    "pilot/stress_v2_tasks.jsonl": {
+      "sha256": "8561f9580fdf11fdc3e23d560dc1d7e4e634e46fa534d33631b3e2adfca6585f",
+      "bytes": 3216
+    },
+    "pilot/stress_v2_manifest.json": {
+      "sha256": "18128bec13f4a5cc913796678205e6591cb14292e644d57f4c984e84adcca9dd",
+      "bytes": 332
+    },
     "scripts/validate_bundle.py": {
       "sha256": "bd0c457d0898e70d9d04ec11d54beabeb2c0b798d8c2d0bde92f752ccc993e44",
       "bytes": 23964
@@ -159,8 +171,8 @@
       "bytes": 1870
     },
     "scripts/make_release_manifest.py": {
-      "sha256": "d87e7df4fc483b23d221fd79011803846a7450d37e84c550f2500fb18395544e",
-      "bytes": 4140
+      "sha256": "36246a88de4c20a6e7804cbd7844b49abc6e74d3517447492dac1af9d155faf2",
+      "bytes": 4396
     },
     "scripts/lumi_toolloop_calc.py": {
       "sha256": "b90dd9a90972d6741f4135bf59671f935f49c941aa1b432c7028fbf211219704",
@@ -209,6 +221,22 @@
     "results/lumi_multiseed.log": {
       "sha256": "262315593deeeae88bc5257d539dd91a76eb5de7b45615b665bbd3b0c7ba4248",
       "bytes": 11802
+    },
+    "results/lumi_toolloop_stress_v2.json": {
+      "sha256": "4dd22a740176652f69aa1292fdec0cff9a686ca498c616a554be546edbdbafec",
+      "bytes": 11721
+    },
+    "results/lumi_toolloop_stress_v2_rescored.json": {
+      "sha256": "d44b855b433013efd29859849872507f62498b1440c7a838df6a1fca29101879",
+      "bytes": 13627
+    },
+    "results/lumi_stress_v2.log": {
+      "sha256": "883bc71e49bcfa2894fdaf61611f0e294a4c9c02cd5b9440b03771f8df452323",
+      "bytes": 3935
+    },
+    "scripts/lumi_stress_v2.sbatch": {
+      "sha256": "61301758a761deca763c17f8b289ef715844507f6ff1fec865d20d540d1a4d3b",
+      "bytes": 771
     },
     "scripts/transparency_log.py": {
       "sha256": "1df0693339b61e1e13a1d8f4ea5ccc1111f5fbb316ab0bd755e03cdd8c27bbb8",

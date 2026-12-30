@@ -33,6 +33,7 @@ a certification or legal compliance statement.
 | Oracle integrity controls | `oracle.py:self_audit`, `results/replay_audit.json` | 6/6 known-answer/mutation controls pass; replay deterministic; event/mandate tamper rejected |
 | HUDERIA mapping | this document | draft mapping only; no certification claim |
 | Multi-seed robustness | `reports/multiseed_robustness_v15.md` | seeds 1/2/3 (temp 0.7): 31/32 each; worst-seed held-out 7/8; failures documented |
+| Stress split v2 | `reports/stress_v2_v16.md` | 20 new frozen tasks: 19/20 = 95.00 % oracle v0.2; one strict wording fail documented |
 | Held-out split frozen | `pilot/heldout_manifest.json` | 8 held-out tasks, sha256 c03fa8f5…; not used for pilot tuning |
 
 Limitation: the pilot agent is `scripted_fixture_not_model`; no claim about production model quality or legal compliance.
