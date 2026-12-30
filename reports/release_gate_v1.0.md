@@ -3,8 +3,12 @@
 ## Decision
 
 **Candidate frozen:** `qwen3.5-9b-base` + `calc` tool + mandate enforcement + **oracle v0.2** + signed evidence bundle.
-Published as public GitHub repository: `https://github.com/renatoschust-dot/gama-verifiable-agent-assurance`
-(tag `v1.0-candidate`), Apache-2.0 licensed. Sanitized staging artifact; no private keys published.
+Published (2026-12-30), Apache-2.0 licensed:
+- GitHub: `https://github.com/renatoschust-dot/gama-verifiable-agent-assurance` (tag `v1.0-candidate`)
+- Hugging Face dataset: `https://huggingface.co/datasets/BH-Language-AI/gama-verifiable-agent-assurance`
+- Zenodo DOI: `10.5281/zenodo.25792300` (concept `10.5281/zenodo.25792299`)
+
+Sanitized staging artifact; no private keys published.
 
 AgentMujo v2d adapter was **rejected** on sealed held-out (4/8 = 50 % vs base 8/8 = 100 %).
 

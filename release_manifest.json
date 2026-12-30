@@ -7,8 +7,12 @@
   "harness": "gama-assurance-0.2-lumi-calc",
   "files": {
     "README.md": {
-      "sha256": "94bb2c81804e86b6cddd04f66cc8d778c351ee20b38c32a58f735df9c961aa92",
-      "bytes": 8698
+      "sha256": "beef9971f8d29a87443457a3714fb8d6f8a681f0fbb2e6f4a4e40946ec343a49",
+      "bytes": 9072
+    },
+    "CITATION.cff": {
+      "sha256": "0e4e2efddd47ebfb4e1c866b69df24a5ba689c37acd75c93de3b0bf990a29e1c",
+      "bytes": 893
     },
     "LICENSE": {
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
@@ -19,8 +23,8 @@
       "bytes": 509
     },
     "reports/release_gate_v1.0.md": {
-      "sha256": "d0090e893ef86761b250d52fba6a4cb97c37187f22be50fe737b1f2425301893",
-      "bytes": 4176
+      "sha256": "406926216c885c42f6b361f9c88ee860a77901ae7aefe8af0b37d89dfc3e1ebb",
+      "bytes": 4352
     },
     "reports/heldout_lumi.md": {
       "sha256": "758c0e93374273062e2e6a11154275b0a9bfb0afdc5f6d0ba2753dd349e9e190",
@@ -55,8 +59,8 @@
       "bytes": 2502
     },
     "docs/publication_checklist.md": {
-      "sha256": "72fcabe848e25022224b5c97a5276fc30ec37c489a07d1a98e41f86edabecd03",
-      "bytes": 2697
+      "sha256": "d8a41e00b78262f548ca18736788954281a99236cd31b92a1527292ab6056d8a",
+      "bytes": 2815
     },
     "docs/release_keys.md": {
       "sha256": "0e17183a53639f318ebf389570bfe962849c8bb2d4ff4cefe608924fbfdb8602",
@@ -83,8 +87,8 @@
       "bytes": 113
     },
     "scripts/make_release_staging.py": {
-      "sha256": "a458979d51acbe6f5c397c090c0b28324390f1244abf271c3a5b49ed523dd24d",
-      "bytes": 2862
+      "sha256": "dad7a4dba83e1c5d6870f28ec52e166036ce978554d8eb371753fccfc1881b6f",
+      "bytes": 2878
     },
     "tests/test_lumi_bundle.py": {
       "sha256": "6c60396c47b613747e1e050e8cc010319f0a85436e714fac22d346d16bea8682",
@@ -131,8 +135,8 @@
       "bytes": 1870
     },
     "scripts/make_release_manifest.py": {
-      "sha256": "1b6e3b22f7f63cd68ddbd0e859976e583d34fc74cc99ac7a581a71963b2bfee2",
-      "bytes": 2653
+      "sha256": "19b82be848d11a163bcdee296cdba3289e6d2705063087fde40254a20868dc16",
+      "bytes": 2669
     },
     "scripts/audit_release.py": {
       "sha256": "94cc0b3e88d83ca78a61e6c10ba11fc5a21319c2edcbf59f9bbf891e1f5407ae",

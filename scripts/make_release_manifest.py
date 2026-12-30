@@ -4,7 +4,7 @@ import hashlib, json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FILES = [
-    "README.md", "LICENSE", "NOTICE", "reports/release_gate_v1.0.md", "reports/heldout_lumi.md", "reports/lumi_baseline.md",
+    "README.md", "CITATION.cff", "LICENSE", "NOTICE", "reports/release_gate_v1.0.md", "reports/heldout_lumi.md", "reports/lumi_baseline.md",
     "reports/kaggle_baseline.md", "reports/week1_gate.md",
     "docs/huderia-mapping.md", "docs/evidence-contract.md", "docs/real_model_protocol.md",
     "docs/model_card_candidate.md", "docs/publication_checklist.md", "docs/release_keys.md",

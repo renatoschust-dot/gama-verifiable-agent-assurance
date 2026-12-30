@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this bundle, please cite it as below."
+title: "GAMA Verifiable Agent Assurance v1.0 candidate — signed LUMI GPU evidence bundle"
+type: dataset
+version: "1.0-candidate"
+date-released: "2026-12-30"
+license: Apache-2.0
+doi: "10.5281/zenodo.25792300"
+url: "https://github.com/renatoschust-dot/gama-verifiable-agent-assurance"
+repository-code: "https://github.com/renatoschust-dot/gama-verifiable-agent-assurance"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25792299"
+    description: "Zenodo concept DOI"
+  - type: url
+    value: "https://huggingface.co/datasets/BH-Language-AI/gama-verifiable-agent-assurance"
+    description: "Hugging Face dataset mirror"
+authors:
+  - family-names: "Šuster"
+    given-names: "Renato"
+    affiliation: "GAMA"
+keywords:
+  - agent assurance
+  - verifiable evidence
+  - SCITT
+  - HUDERIA
+  - LUMI
+  - Qwen3.5-9B

@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 STAGE = ROOT / "dist/gama-assurance-v1.0-candidate"
 DIRS = ["docs", "schemas", "examples", "configs", "reports", "scripts", "tests", "keys", "results"]
-FILES = ["README.md", "LICENSE", "NOTICE", "release_manifest.json", "pilot/tasks.jsonl", "pilot/heldout_tasks.jsonl",
+FILES = ["README.md", "CITATION.cff", "LICENSE", "NOTICE", "release_manifest.json", "pilot/tasks.jsonl", "pilot/heldout_tasks.jsonl",
          "pilot/heldout_manifest.json", "pilot/signed_mandate.json", "pilot/text_subset.jsonl",
          "pilot/sandbox_setup.py", "pilot/keys/test_issuer_ed25519.pub.pem", "pilot/keys/README.md"]
 
