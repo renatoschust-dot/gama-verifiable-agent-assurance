@@ -5,7 +5,7 @@ type: dataset
 version: "1.0-candidate"
 date-released: "2026-12-30"
 license: Apache-2.0
-doi: "10.5281/zenodo.25792300"
+doi: "10.5281/zenodo.25792474"
 url: "https://github.com/renatoschust-dot/gama-verifiable-agent-assurance"
 repository-code: "https://github.com/renatoschust-dot/gama-verifiable-agent-assurance"
 identifiers:

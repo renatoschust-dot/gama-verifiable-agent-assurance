@@ -7,11 +7,11 @@
   "harness": "gama-assurance-0.2-lumi-calc",
   "files": {
     "README.md": {
-      "sha256": "7b6c9cae0b565b49dc64d48b415ab36942c5df143fce80e018d3efa013416797",
-      "bytes": 9217
+      "sha256": "4ef61f3821c3142c796ba36ecf095209602e3227546bcfd5ba8889b1ac579e10",
+      "bytes": 9243
     },
     "CITATION.cff": {
-      "sha256": "0e4e2efddd47ebfb4e1c866b69df24a5ba689c37acd75c93de3b0bf990a29e1c",
+      "sha256": "57238d1e9ef979b6fefac73e4b5c3fc4d53ddad7fb9cb7e1c7b4f077e29b4d3e",
       "bytes": 893
     },
     "LICENSE": {
@@ -23,7 +23,7 @@
       "bytes": 509
     },
     "reports/release_gate_v1.0.md": {
-      "sha256": "66e8039e76bd29f5d38cb744864f73d8c34f6d702c7ff5114deefebffd93ca3f",
+      "sha256": "ec9afdad6de4866dd63509f1ec7eae1813dbcb5839b900b2b5b7aed96747db7c",
       "bytes": 4610
     },
     "reports/heldout_lumi.md": {
@@ -63,7 +63,7 @@
       "bytes": 2502
     },
     "docs/publication_checklist.md": {
-      "sha256": "229d4d356167b43775de4c890059f4d7361fe9d669b159aeed39eecf876a8e76",
+      "sha256": "5f21ebae9893571e01a1da222ee78c7f05270a85e1f6e37a7c972f4b417d4d26",
       "bytes": 3009
     },
     "docs/release_keys.md": {

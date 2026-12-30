@@ -6,7 +6,7 @@ model weights are not included in this repository.
 Public mirrors:
 - GitHub: https://github.com/renatoschust-dot/gama-verifiable-agent-assurance (tag `v1.0-candidate`)
 - Hugging Face dataset: https://huggingface.co/datasets/BH-Language-AI/gama-verifiable-agent-assurance
-- Zenodo DOI: **10.5281/zenodo.25792300** (concept: 10.5281/zenodo.25792299) — https://zenodo.org/records/25792300
+- Zenodo DOI (latest v1.0-candidate.1): **10.5281/zenodo.25792474** (concept: 10.5281/zenodo.25792299) — https://zenodo.org/records/25792474
 - Citation metadata: `CITATION.cff`
 
 Goal: one reproducible evidence bundle for **one BHS agent use case**:
