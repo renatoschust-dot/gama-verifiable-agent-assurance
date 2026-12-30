@@ -1,0 +1,12 @@
+{
+  "ts_url": "https://witness.agentactioncapsule.org",
+  "endpoint": "POST /register",
+  "capsule_id": "8dfaa3183b72d1550572b2fde7bd70fddc577c12e89540a9cd2eff48805f3603",
+  "receipt_b64": "0oRYjaQBMhkBiwEPowF4JmRpZDp3ZWI6d2l0bmVzcy5hZ2VudGFjdGlvbmNhcHN1bGUub3JnAnhANmQ4MjNkYzUxNjdiODRlZWZiNzk2MzJmNWIxOGEwNjMyY2YyZDgwMjNjNWY2MTA2MTRlNTNjY2M0MmE5MTNiMgYaazUHEgRQMTlhOWFiM2UwMmZhZDU1Y6EZAYyhIIFZAYKDGgABc3caAAFzdotYIJP0FiawnGXpjwUgxDe4sqyVPgQZOxK6MbWq5GAjyOuKWCDL6BJPtgJuDxjj1WQn9iyd4IevlsQChvO7/D23YDcF/1ggIDWjPAwwtP7TeqHeyKp/mXgMvFqSfJWKh1MSKaaA23dYIMDxzh18NSErYECezHkxGG5VjLx5KTIkT3Sm/4+J8gX5WCAbl1GIQp/1PUF3TRpH/KlVHvjc4KLB7uXsRrmAXXs0XlggEsu0TY/zlLRWTja4Mrn/JjMs7Vcif4mePrKz/BAB2wdYICWSL/EMbmBP1De/HeoHyYUv2WYZRLtDXbsK8cTiMTb3WCBDQ0H9XZ9F2dRCPUNyQjLGJaLFtrr5v/JZ++PIddZTFVggUvOqRWDx30Dv7iyCLDKwk4GMqZTfj2cSfhGtDxvFzfRYIEXzd/yQpATX70emypzI1pwf2xiaFVrDmFKt87Gfvb46WCCAbWKGeoIfWw7HlZ7AhrFOP+IOeLX88WsyiOqsuA3oTvZYQNcSiazGUyjcv02sJHd9r3q/wB/nzoO1j3XKXQ061hZf+dcTmA+m1pz6Q+/QEKUgSkx7uJmiedoA7hU4mQTBSgY=",
+  "entry_hash": "6d823dc5167b84eefb79632f5b18a0632cf2d8023c5f610614e53ccc42a913b2",
+  "entry_hash_scheme": "legacy",
+  "leaf_index": 95094,
+  "tree_size": 95095,
+  "checkpoint_witness": null,
+  "subject": null
+}

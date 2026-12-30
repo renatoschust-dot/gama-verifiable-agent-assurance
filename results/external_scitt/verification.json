@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "ts_url": "https://witness.agentactioncapsule.org",
+  "capsule_id": "8dfaa3183b72d1550572b2fde7bd70fddc577c12e89540a9cd2eff48805f3603",
+  "entry_hash": "6d823dc5167b84eefb79632f5b18a0632cf2d8023c5f610614e53ccc42a913b2",
+  "leaf_hash": "7855499eb979c632452185ec90500473d10ac1b6727ea602651588c703bd0994",
+  "leaf_index": 95094,
+  "tree_size": 95095,
+  "root_hash": "9e6020791351dc0531f0ed18d1f5e291928541267211a0773e318393a2fda0d9",
+  "inclusion_proof_ok": true,
+  "sth_signature_ok": true,
+  "cose_receipt_ok": true,
+  "log_key_id": "19a9ab3e02fad55c",
+  "sth_timestamp": "2026-12-30T13:28:52.294660+00:00",
+  "errors": []
+}

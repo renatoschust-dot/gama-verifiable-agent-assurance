@@ -112,8 +112,20 @@ def main() -> int:
         "issuer_pubkey_sha256": sha_bytes(REL_PUB.read_bytes()),
         "n_statements": len(statements),
         "n_receipts": len(receipts),
-        "note": "Merkle inclusion receipts signed by local log key; external SCITT TS registration still open",
+        "note": "local Merkle inclusion receipts signed by local log key; root digest anchored externally at witness.agentactioncapsule.org (public open policy; attests inclusion, not issuer identity)",
     }
+    ext_v = ROOT / "results/external_scitt/verification.json"
+    if ext_v.exists():
+        ev = json.loads(ext_v.read_text())
+        if ev.get("ok") and ev.get("capsule_id") == root:
+            summary["external_ts_registered"] = True
+            summary["external_ts"] = {
+                "ts_url": ev.get("ts_url"), "leaf_index": ev.get("leaf_index"),
+                "tree_size": ev.get("tree_size"), "root_hash": ev.get("root_hash"),
+                "entry_hash": ev.get("entry_hash"), "sth_timestamp": ev.get("sth_timestamp"),
+                "log_key_id": ev.get("log_key_id"),
+                "note": "public open registration policy; receipt attests inclusion of our local log root, not issuer identity",
+            }
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2, ensure_ascii=False))
     return 0

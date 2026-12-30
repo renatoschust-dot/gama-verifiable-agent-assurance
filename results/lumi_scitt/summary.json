@@ -1,6 +1,6 @@
 {
   "scitt_layer": "local_transparency_log_v1",
-  "external_ts_registered": false,
+  "external_ts_registered": true,
   "log_id": "gama-ts-local-20261230",
   "tree_size": 32,
   "root_hash": "8dfaa3183b72d1550572b2fde7bd70fddc577c12e89540a9cd2eff48805f3603",
@@ -9,5 +9,15 @@
   "issuer_pubkey_sha256": "316a3b4f0939d10c44a51a897a6a6f161a5667e060a0e490cb9c7e2c8c700642",
   "n_statements": 32,
   "n_receipts": 32,
-  "note": "Merkle inclusion receipts signed by local log key; external SCITT TS registration still open"
+  "note": "local Merkle inclusion receipts signed by local log key; root digest anchored externally at witness.agentactioncapsule.org (public open policy; attests inclusion, not issuer identity)",
+  "external_ts": {
+    "ts_url": "https://witness.agentactioncapsule.org",
+    "leaf_index": 95094,
+    "tree_size": 95095,
+    "root_hash": "9e6020791351dc0531f0ed18d1f5e291928541267211a0773e318393a2fda0d9",
+    "entry_hash": "6d823dc5167b84eefb79632f5b18a0632cf2d8023c5f610614e53ccc42a913b2",
+    "sth_timestamp": "2026-12-30T13:28:52.294660+00:00",
+    "log_key_id": "19a9ab3e02fad55c",
+    "note": "public open registration policy; receipt attests inclusion of our local log root, not issuer identity"
+  }
 }

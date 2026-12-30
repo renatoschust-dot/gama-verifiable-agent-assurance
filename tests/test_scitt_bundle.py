@@ -16,7 +16,7 @@ class TestScittBundle(unittest.TestCase):
         self.assertEqual(rep["n_receipts"], 32)
         self.assertEqual(rep["tree_size"], 32)
         self.assertTrue(rep["checkpoint_sig_ok"])
-        self.assertFalse(rep["external_ts_registered"])
+        self.assertTrue(rep["external_ts_registered"])
 
     def test_checkpoint_signature(self):
         ck = json.loads((SCITT / "checkpoint.json").read_text())

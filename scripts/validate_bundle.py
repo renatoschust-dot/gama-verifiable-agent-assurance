@@ -276,12 +276,86 @@ def validate_scitt_bundle(base: Path, online_base: Path | None = None) -> dict:
     return rep
 
 
+def validate_external_scitt(base: Path, scitt_base: Path | None = None) -> dict:
+    """Offline verification of external public SCITT TS anchor (registration/inclusion/STH/COSE receipt)."""
+    rep = {"ok": True, "ts_url": None, "capsule_id": None, "leaf_index": None, "tree_size": None,
+           "root_hash": None, "inclusion_proof_ok": False, "sth_signature_ok": False,
+           "cose_receipt_ok": False, "external_ts_registered": False, "errors": []}
+    import base64, hashlib
+    import verify_external_scitt as EXT
+    try:
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+        import cbor2
+    except Exception as exc:
+        rep["ok"] = False; rep["errors"].append("missing dependency: " + str(exc)); return rep
+    for name in ["registration.json", "inclusion.json", "sth.json", "log_pubkey.json"]:
+        if not (base / name).exists():
+            rep["ok"] = False; rep["errors"].append("missing " + name); return rep
+    reg = json.loads((base / "registration.json").read_text())
+    inc = json.loads((base / "inclusion.json").read_text())
+    sth = json.loads((base / "sth.json").read_text())
+    logpub = json.loads((base / "log_pubkey.json").read_text())
+    digest = reg["capsule_id"]
+    rep.update({"ts_url": reg.get("ts_url"), "capsule_id": digest, "leaf_index": inc.get("leaf_index"),
+                "tree_size": inc.get("tree_size"), "root_hash": inc.get("root_hash"), "external_ts_registered": True})
+    if scitt_base is not None and (scitt_base / "summary.json").exists():
+        sc = json.loads((scitt_base / "summary.json").read_text())
+        if sc.get("root_hash") != digest:
+            rep["ok"] = False; rep["errors"].append("external capsule_id != local SCITT root_hash")
+        if not sc.get("external_ts_registered"):
+            rep["ok"] = False; rep["errors"].append("scitt summary external_ts_registered is false")
+    entry = hashlib.sha256(bytes.fromhex(digest)).hexdigest()
+    if entry != reg.get("entry_hash") or digest != inc.get("capsule_id"):
+        rep["ok"] = False; rep["errors"].append("entry_hash/capsule_id mismatch")
+    leaf = hashlib.sha256(b"\x00" + bytes.fromhex(entry)).hexdigest()
+    if leaf != inc.get("leaf_hash"):
+        rep["ok"] = False; rep["errors"].append("leaf_hash mismatch")
+    inc_ok = EXT.ct_verify(inc["leaf_hash"], inc["leaf_index"], inc["tree_size"], inc["audit_path"], inc["root_hash"])
+    rep["inclusion_proof_ok"] = bool(inc_ok)
+    if not inc_ok:
+        rep["ok"] = False; rep["errors"].append("RFC9162 inclusion proof invalid")
+    pub = Ed25519PublicKey.from_public_bytes(bytes.fromhex(logpub["pubkey_hex"]))
+    sth_input = json.dumps({"root_hash": sth["root_hash"], "timestamp": sth["signed_timestamp"],
+                            "tree_size": sth["tree_size"]}, sort_keys=True, separators=(",", ":")).encode()
+    try:
+        pub.verify(bytes.fromhex(sth["signature"]["signature"]), sth_input)
+        rep["sth_signature_ok"] = True
+    except Exception:
+        rep["ok"] = False; rep["errors"].append("STH signature invalid")
+    if not (sth["root_hash"] == inc["root_hash"] and sth["tree_size"] == inc["tree_size"]):
+        rep["ok"] = False; rep["errors"].append("STH root/tree mismatch")
+    if reg.get("leaf_index") != inc.get("leaf_index") or reg.get("tree_size") != inc.get("tree_size"):
+        rep["ok"] = False; rep["errors"].append("registration/inclusion leaf mismatch")
+    try:
+        raw = base64.b64decode(reg.get("receipt_b64") or inc.get("receipt_b64"))
+        tag = cbor2.loads(raw)
+        arr = tag.value if hasattr(tag, "value") else tag
+        protected, unprot, payload, sig = arr
+        prot = cbor2.loads(protected)
+        kid = prot.get(4); kid_s = kid.decode("ascii", "replace") if isinstance(kid, (bytes, bytearray)) else str(kid)
+        ok_hdr = prot.get(1) == -19 and prot.get(395) == 1 and kid_s == logpub["key_id"]
+        ss = cbor2.dumps(["Signature1", protected, b"", bytes.fromhex(inc["root_hash"])])
+        pub.verify(sig, ss)
+        rep["cose_receipt_ok"] = bool(ok_hdr)
+        if not ok_hdr:
+            rep["ok"] = False; rep["errors"].append("COSE protected header mismatch")
+    except Exception as exc:
+        rep["ok"] = False; rep["errors"].append("COSE receipt verification failed: " + str(exc)[:100])
+    vp = base / "verification.json"
+    if vp.exists():
+        v = json.loads(vp.read_text())
+        if not v.get("ok"):
+            rep["ok"] = False; rep["errors"].append("verification.json not ok")
+    return rep
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=str(ROOT))
     ap.add_argument("--lumi-dir", default=str(ROOT / "results/lumi_evidence"))
     ap.add_argument("--online-dir", default=str(ROOT / "results/lumi_online_evidence"))
     ap.add_argument("--scitt-dir", default=str(ROOT / "results/lumi_scitt"))
+    ap.add_argument("--external-ts-dir", default=str(ROOT / "results/external_scitt"))
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     base = Path(args.dir)
@@ -327,6 +401,12 @@ def main() -> int:
         scitt = validate_scitt_bundle(scitt_dir, online_dir if (online_dir / "runs.jsonl").exists() else None)
         report["scitt"] = scitt
         if not scitt["ok"]:
+            report["ok"] = False
+    ext_dir = Path(args.external_ts_dir)
+    if (ext_dir / "registration.json").exists():
+        ext = validate_external_scitt(ext_dir, scitt_dir if (scitt_dir / "statements.jsonl").exists() else None)
+        report["external_ts"] = ext
+        if not ext["ok"]:
             report["ok"] = False
     print(json.dumps(report, indent=2, ensure_ascii=False) if args.json else ("OK" if report["ok"] else "FAILED"))
     return 0 if report["ok"] else 1

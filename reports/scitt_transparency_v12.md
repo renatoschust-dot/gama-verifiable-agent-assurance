@@ -2,7 +2,7 @@
 
 **Important honesty note:** this is a **self-hosted local Merkle transparency log**
 (`gama-ts-local-20261230`), not an external SCITT transparency-service registration.
-`external_ts_registered = false`. It implements the SCITT-shaped parts we can run
+`external_ts_registered = false` in v1.2; **update v1.3: root digest registered externally** — see `reports/external_scitt_anchor_v13.md`. It implements the SCITT-shaped parts we can run
 offline today: signed statements, Merkle inclusion receipts, signed checkpoint, offline verifier.
 
 ## What was built
